@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+lang: de
+title: Seite nicht gefunden
+description: "Diese Seite gibt es nicht mehr."
+permalink: /404.html
+eleventyExcludeFromCollections: true
+c:
+  hero:
+    title: Diese Seite gibt es nicht (mehr).
+    lead: "Vielleicht hilft Ihnen einer dieser Wege weiter. This page does not exist; the English site starts at <a href=\"/en/\">/en/</a>."
+    actions:
+      - { label: Zur Startseite, url: /, primary: true }
+      - { label: Veranstaltungen, url: /veranstaltungen/ }
+      - { label: Neuigkeiten, url: /neuigkeiten/ }
+---
+{% include "partials/page-hero.njk" %}

@@ -1,0 +1,37 @@
+---
+layout: layouts/base.njk
+---
+{%- set newer = collections.posts | getPreviousCollectionItem(page) -%}
+{%- set older = collections.posts | getNextCollectionItem(page) -%}
+<article>
+  <header class="article-head">
+    <div class="container">
+      <p class="crumb"><a href="/neuigkeiten/">Neuigkeiten</a></p>
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | longDate('de') }}</time>
+      <h1>{{ title }}</h1>
+    </div>
+  </header>
+  <div class="container article-body">
+    <div class="prose">
+      {{ content | safe }}
+      {%- if images and images.length %}
+      <div class="gallery{% if images.length == 1 %} gallery--one{% endif %}">
+        {%- asyncEach img in images %}
+        <figure class="photo{% if img.doc %} photo--doc{% endif %}{% if images.length == 1 %} photo--wide{% endif %}">
+          {% photo img.file, { alt: img.alt, sizes: "(max-width: 60rem) 100vw, 40vw" if images.length > 1 else "(max-width: 60rem) 100vw, 60vw", widths: [480, 800, 1200] } %}
+        </figure>
+        {%- endeach %}
+      </div>
+      {%- endif %}
+    </div>
+    <aside>
+      <p>Der Nautische Verein Rostock lädt jeden Monat zu einem Vortrag ein. Gäste sind willkommen.</p>
+      <a class="link" href="/veranstaltungen/">Zu den Veranstaltungen</a>
+      <a class="link" href="/mitglied-werden/">Mitglied werden</a>
+    </aside>
+  </div>
+  <nav class="container pager" aria-label="Weitere Beiträge">
+    {%- if older %}<a class="pager__prev" href="{{ older.url }}"><span>{{ i18n.de.older }}</span><b>{{ older.data.title }}</b></a>{% endif %}
+    {%- if newer %}<a class="pager__next" href="{{ newer.url }}"><span>{{ i18n.de.newer }}</span><b>{{ newer.data.title }}</b></a>{% endif %}
+  </nav>
+</article>

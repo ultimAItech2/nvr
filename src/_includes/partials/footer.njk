@@ -1,0 +1,26 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-about">
+      <a class="wordmark wordmark--footer" href="{{ t.home }}" aria-label="{{ t.homeLabel }}">
+        <img class="wordmark__logo" src="/assets/logo/logo-nv-rostock.png" width="192" height="259" alt="" loading="lazy">
+        <span class="wordmark__name"><b>Nautischer Verein</b> <span>Rostock e.V.</span></span>
+      </a>
+      <p>{{ t.footer.about }}</p>
+    </div>
+    <nav class="footer-links" aria-label="{{ t.footer.linksLabel }}">
+      <ul>
+        {%- for item in t.footer.links %}
+        <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <address class="footer-contact">
+      <a class="footer-contact__mail" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a href="{{ site.instagram }}" rel="noopener">{{ t.footer.instagram }}</a>
+    </address>
+    <p class="colophon" data-credits>
+      {{ site.name }} {{ t.footer.register }}
+      {{ t.footer.photos }}: {{ t.footer.photosOwn }}.
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,36 @@
+{%- from "macros.njk" import progRow -%}
+{% include "partials/page-hero.njk" %}
+<section class="section section--flush-top" aria-labelledby="next-title">
+  <div class="container grid12">
+    <div class="programme__head head-block">
+      <h2 id="next-title">{{ c.next.title }}</h2>
+      <p class="lead">{{ c.next.lead }}</p>
+    </div>
+    <ul class="programme__list">
+      {%- if events.upcoming.length %}
+        {%- for e in events.upcoming %}{{ progRow(e, lang, loop.first) }}{% endfor %}
+      {%- else %}
+      <li class="prog-row prog-row--empty">
+        <p class="prog-row__when">{{ c.next.emptyLabel }}</p>
+        <div>
+          <h3>{{ c.next.emptyTitle }}</h3>
+          <p>{{ c.next.emptyText }} <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+        </div>
+      </li>
+      {%- endif %}
+    </ul>
+  </div>
+</section>
+<section class="section well" aria-labelledby="past-title">
+  <div class="container grid12">
+    <h2 id="past-title" class="archive-title">{{ c.past.title }}</h2>
+  </div>
+  {%- for group in events.past | groupByYear %}
+  <div class="container grid12 archive">
+    <p class="archive__year" aria-hidden="true">{{ group.year }}</p>
+    <ul class="archive__list" aria-label="{{ group.year }}">
+      {%- for e in group.list %}{{ progRow(e, lang) }}{% endfor %}
+    </ul>
+  </div>
+  {%- endfor %}
+</section>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nv-rostock.de/sitemap.xml

@@ -1,0 +1,23 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.name }}: Neuigkeiten</title>
+    <link>{{ site.url }}/neuigkeiten/</link>
+    <atom:link href="{{ site.url }}/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Neuigkeiten aus dem Nautischen Verein Rostock</description>
+    <language>de</language>
+    {%- for p in collections.posts %}
+    <item>
+      <title>{{ p.data.title | escape }}</title>
+      <link>{{ p.url | absoluteUrl(site.url) }}</link>
+      <guid>{{ p.url | absoluteUrl(site.url) }}</guid>
+      <pubDate>{{ p.date.toUTCString() }}</pubDate>
+      <description>{{ p.data.summary | escape }}</description>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

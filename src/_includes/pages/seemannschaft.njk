@@ -1,0 +1,57 @@
+{% include "partials/page-hero.njk" %}
+<section class="section section--flush-top" aria-labelledby="why-title">
+  <div class="container grid12 split">
+    <div class="split__media">
+      <figure>
+        <div class="photo" data-slot="students">
+          {% photo "WhatsApp-Image-2026-07-08-at-11.08.26.jpeg", { alt: c.why.alt, sizes: "(max-width: 60rem) 100vw, 46vw", widths: [480, 800, 1200, 1600], priority: false } %}
+        </div>
+        <figcaption class="caption">{{ c.why.caption }}</figcaption>
+      </figure>
+    </div>
+    <div class="split__text">
+      <h2 id="why-title">{{ c.why.title }}</h2>
+      {%- for para in c.why.text %}<p>{{ para }}</p>{% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section well" aria-labelledby="learn-title">
+  <div class="container grid12">
+    <h2 id="learn-title" class="archive-title">{{ c.learn.title }}</h2>
+    <ol class="steps">
+      {%- for s in c.learn.steps %}
+      <li><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+<section class="section" aria-labelledby="boat-title">
+  <div class="container grid12 split split--flip">
+    <div class="split__media">
+      <figure>
+        <div class="photo" data-slot="bridge">
+          {% photo "20241019_105603.jpg", { alt: c.boat.alt, sizes: "(max-width: 60rem) 100vw, 46vw", widths: [480, 800, 1200] } %}
+        </div>
+        <figcaption class="caption">{{ c.boat.caption }}</figcaption>
+      </figure>
+    </div>
+    <div class="split__text">
+      <h2 id="boat-title">{{ c.boat.title }}</h2>
+      <p>{{ c.boat.text | safe }}</p>
+      <dl class="facts">
+        {%- for fact in c.boat.facts %}<div><dt>{{ fact.k }}</dt><dd>{{ fact.v }}</dd></div>{% endfor %}
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="section field" aria-labelledby="help-title">
+  <div class="container grid12">
+    <div class="close__text">
+      <h2 id="help-title">{{ c.help.title }}</h2>
+      <p class="lead">{{ c.help.lead }}</p>
+    </div>
+    <div class="close__contact">
+      <a class="close__mail" href="mailto:{{ site.email }}?subject={{ c.help.subject | urlencode }}">{{ site.email }}</a>
+    </div>
+  </div>
+</section>

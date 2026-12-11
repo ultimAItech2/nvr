@@ -1,0 +1,35 @@
+{%- from "form-macros.njk" import field, honeypot -%}
+{%- set f = c.form -%}
+{% include "partials/page-hero.njk" %}
+<section class="section section--flush-top">
+  <div class="container grid12">
+    <div class="form-layout__aside">
+      <a class="close__mail" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <address class="contact-address">
+        {{ site.name }}<br>
+        c/o Dr.-Ing. Thomas Böcker<br>
+        Hortensienhof 9<br>
+        18107 Elmenhorst/Lichtenhagen
+      </address>
+      <div class="actions"><a class="link" href="{{ site.instagram }}" rel="noopener">Instagram</a><a class="link" href="{{ c.boardUrl }}">{{ c.board }}</a></div>
+    </div>
+    <div class="form-layout__form">
+      <form class="form" data-form action="mailto:{{ site.email }}" method="post" enctype="text/plain"
+        data-endpoint="{{ site.formEndpoint }}" data-mailto="{{ site.email }}" data-subject="{{ f.subject }}"
+        data-messages="{{ f.messages | dump | escape }}">
+        {{ honeypot(f.honeypot) }}
+        <div class="form-row">
+          {{ field("family-name", "name", f.familyName, { required: true, autocomplete: "family-name", size: "half" }) }}
+          {{ field("given-name", "vorname", f.givenName, { autocomplete: "given-name", size: "half", optional: f.optional }) }}
+          {{ field("email", "email", f.email, { type: "email", required: true, autocomplete: "email", mismatch: f.emailMismatch }) }}
+          {{ field("message", "nachricht", f.message, { type: "textarea", rows: 7, required: true }) }}
+        </div>
+        <div class="form__submit">
+          <button class="btn" type="submit">{{ f.submit }}</button>
+          <p class="hint">{{ f.privacy | safe }}</p>
+          <p class="form__status" data-status role="status">{% if not site.formEndpoint %}{{ f.mailtoNote }}{% endif %}</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

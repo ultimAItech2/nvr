@@ -1,0 +1,21 @@
+{
+  "name": "nv-rostock",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website des Nautischen Vereins Rostock e.V.",
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "clean": "rm -rf _site"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-img": "^6.0.4",
+    "@fontsource-variable/radio-canada": "^5.3.1",
+    "@fontsource-variable/radio-canada-big": "^5.3.1"
+  }
+}

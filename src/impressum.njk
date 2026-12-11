@@ -1,0 +1,37 @@
+---
+layout: layouts/base.njk
+lang: de
+key: impressum
+title: Impressum und Datenschutz
+description: "Impressum und Datenschutzhinweise des Nautischen Vereins Rostock e.V."
+permalink: /impressum/
+c:
+  hero:
+    title: Impressum
+---
+{% include "partials/page-hero.njk" %}
+<section class="section section--flush-top">
+  <div class="container grid12">
+    <div class="legal">
+      <div class="prose">
+        <h2>Anbieter</h2>
+        <p>{{ site.name }}<br>c/o Dr.-Ing. Thomas Böcker<br>Hortensienhof 9<br>18107 Elmenhorst/Lichtenhagen</p>
+        <p>Vereinsregister: VR 486<br>Registergericht: Amtsgericht Rostock</p>
+        <h2>Vertreten durch</h2>
+        <p>Vorstandsvorsitzender<br>Dirk Kahnke<br><a href="mailto:dirk.kahnke@nv-rostock.de">dirk.kahnke@nv-rostock.de</a></p>
+        <h2>Kontakt</h2>
+        <p>Telefon: <a href="tel:+4938196984576">+49 381 9698 4576</a><br>E-Mail: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+        <h2>Verantwortlich nach § 18 Abs. 2 MStV</h2>
+        <p>Alexander Oemler<br>Albrecht-Tischbein-Straße 36<br>18109 Rostock</p>
+        <h2>Bankverbindung</h2>
+        <p>{{ site.bank.holder }}<br>IBAN: {{ site.bank.iban }}<br>SWIFT: {{ site.bank.bic }}<br>{{ site.bank.name }}</p>
+        <h2>Haftung für Links</h2>
+        <p>Trotz sorgfältiger inhaltlicher Kontrolle übernehmen wir keine Haftung für die Inhalte externer Links. Für den Inhalt der verlinkten Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
+        <h2 id="datenschutz">Datenschutz</h2>
+        <p>Im Rahmen der Nutzung unseres Kontaktformulars werden gewisse personenbezogene Daten erhoben. Diese Daten werden ausschließlich zum Zweck der Beantwortung Ihres Anliegens bzw. für die Kontaktaufnahme gespeichert und verwendet. Rechtsgrundlage für die Verarbeitung dieser Daten ist unser berechtigtes Interesse an der Beantwortung Ihres Anliegens gemäß Art. 6 Abs. 1 lit. f DSGVO. Ihre Daten werden nach abschließender Bearbeitung Ihrer Anfrage gelöscht. Dies ist der Fall, wenn sich aus den Umständen entnehmen lässt, dass der betroffene Sachverhalt abschließend geklärt ist und sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+        <h2>Bilder</h2>
+        <p>Alle Fotos: Nautischer Verein Rostock e.V.</p>
+      </div>
+    </div>
+  </div>
+</section>

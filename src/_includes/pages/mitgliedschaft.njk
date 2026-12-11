@@ -1,0 +1,40 @@
+{% include "partials/page-hero.njk" %}
+<section class="section section--flush-top" aria-labelledby="benefits-title">
+  <div class="container grid12">
+    <h2 id="benefits-title" class="visually-hidden">{{ c.benefitsTitle }}</h2>
+    <ol class="steps">
+      {%- for b in c.benefits %}
+      <li><h3>{{ b.title }}</h3><p>{{ b.text | safe }}</p></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+<section class="section field" aria-labelledby="tiers-title">
+  <div class="container grid12">
+    <div class="tiers__head">
+      <h2 id="tiers-title">{{ c.tiers.title }}</h2>
+      <p class="lead">{{ c.tiers.lead | safe }}</p>
+      <div class="actions"><a class="btn" href="{{ t.join.url }}">{{ t.join.label }}</a></div>
+    </div>
+    {% include "partials/tiers.njk" %}
+  </div>
+</section>
+<section class="section" aria-labelledby="pay-title">
+  <div class="container grid12 split">
+    <div class="split__text split__text--wide">
+      <h2 id="pay-title">{{ c.pay.title }}</h2>
+      <p class="lead">{{ c.pay.lead }}</p>
+      <dl class="bank">
+        <div><dt>{{ c.pay.holder }}</dt><dd>{{ site.bank.holder }}</dd></div>
+        <div><dt>IBAN</dt><dd>{{ site.bank.iban }}</dd></div>
+        <div><dt>BIC</dt><dd>{{ site.bank.bic }}</dd></div>
+        <div><dt>{{ c.pay.bank }}</dt><dd>{{ site.bank.name }}</dd></div>
+      </dl>
+    </div>
+    <div class="split__aside">
+      <h2>{{ c.statutes.title }}</h2>
+      <p class="muted">{{ c.statutes.text }}</p>
+      <div class="actions"><a class="link" href="{{ site.statutes }}">{{ c.statutes.link }}</a></div>
+    </div>
+  </div>
+</section>

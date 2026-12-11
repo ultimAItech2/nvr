@@ -1,0 +1,149 @@
+{%- from "macros.njk" import progRow, postRow -%}
+{%- set L = lang -%}
+<section class="hero" aria-labelledby="hero-title">
+  <figure class="photo hero__photo" data-slot="hero">
+    {% photo "20241019_135640.jpg", { alt: c.hero.alt, sizes: "100vw", widths: [640, 960, 1280, 1920, 2560], priority: true, position: "50% 62%" } %}
+  </figure>
+  <div class="hero__base">
+    <div class="container grid12">
+      <h1 class="poster" id="hero-title">{{ c.hero.title }}</h1>
+      <div class="hero__foot">
+        <p class="lead">{{ c.hero.lead }}</p>
+        <div class="actions">
+          <a class="btn" href="{{ t.join.url }}">{{ t.join.label }}</a>
+          <a class="link" href="{{ t.nav[1].url }}">{{ c.hero.secondary }}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="programme-title">
+  <div class="container grid12">
+    <div class="programme__head head-block">
+      <h2 id="programme-title">{{ c.programme.title }}</h2>
+      <p class="lead">{{ c.programme.lead }}</p>
+      <div class="actions"><a class="link" href="{{ t.nav[1].url }}">{{ c.programme.all }}</a></div>
+    </div>
+    <ul class="programme__list">
+      {%- if events.upcoming.length %}
+        {%- for e in events.upcoming | limit(4) %}
+        {{ progRow(e, L, loop.first, true) }}
+        {%- endfor %}
+      {%- else %}
+      <li class="prog-row prog-row--empty">
+        <p class="prog-row__when">{{ c.programme.nextLabel }}</p>
+        <div>
+          <h3>{{ c.programme.nextTitle }}</h3>
+          <p>{{ c.programme.nextText }} <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+        </div>
+      </li>
+      {%- endif %}
+      <li class="prog-sep">{{ c.programme.recent }}</li>
+      {%- for e in events.past | limit(2) %}
+      {{ progRow(e, L, false, true) }}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--flush-top" aria-labelledby="evening-title">
+  <div class="container grid12 stack" data-stack>
+    <div class="stack__pane">
+      <h2 id="evening-title">{{ c.evening.title }}</h2>
+      <ol class="stack__steps">
+        {%- for s in c.evening.steps %}
+        <li data-step><div><h3>{{ s.title }}</h3><p>{{ s.text }}</p></div></li>
+        {%- endfor %}
+      </ol>
+    </div>
+    <div class="stack__frames">
+      {%- asyncEach s in c.evening.steps %}
+      <figure data-frame>
+        <div class="photo" data-slot="evening-{{ loop.index }}">
+          {% photo s.photo, { alt: s.alt, sizes: "(max-width: 60rem) 100vw, 46vw", widths: [480, 800, 1200], position: s.position } %}
+        </div>
+        <figcaption class="caption">{{ s.caption }}</figcaption>
+      </figure>
+      {%- endeach %}
+    </div>
+  </div>
+</section>
+
+<section class="section well" aria-labelledby="commit-title">
+  <div class="container grid12">
+    <div class="rows__head head-block">
+      <h2 id="commit-title">{{ c.commit.title }}</h2>
+      <p class="lead">{{ c.commit.lead }}</p>
+    </div>
+    <ul class="rows__list">
+      {%- for r in c.commit.rows %}
+      <li><h3>{{ r.title }}</h3><p>{{ r.text | safe }}</p></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section field" aria-labelledby="tiers-title">
+  <div class="container grid12">
+    <div class="tiers__head">
+      <h2 id="tiers-title">{{ c.tiers.title }}</h2>
+      <p class="lead">{{ c.tiers.lead }}</p>
+      <div class="actions">
+        <a class="btn" href="{{ t.join.url }}">{{ t.join.label }}</a>
+        <a class="link" href="{{ c.tiers.moreUrl }}">{{ c.tiers.more }}</a>
+      </div>
+    </div>
+    {% include "partials/tiers.njk" %}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="sea-title">
+  <div class="container grid12 split">
+    <div class="split__media">
+      <figure>
+        <div class="photo" data-slot="flb">
+          {% photo "WhatsApp-Image-2026-07-08-at-11.08.26.jpeg", { alt: c.sea.alt, sizes: "(max-width: 60rem) 100vw, 46vw", widths: [480, 800, 1200] } %}
+        </div>
+        <figcaption class="caption">{{ c.sea.caption }}</figcaption>
+      </figure>
+    </div>
+    <div class="split__text">
+      <h2 id="sea-title">{{ c.sea.title }}</h2>
+      <p class="lead">{{ c.sea.lead }}</p>
+      <div class="actions"><a class="link" href="{{ t.nav[3].url }}">{{ c.sea.link }}</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section well" aria-labelledby="news-title">
+  <div class="container grid12">
+    <div class="news__head">
+      <h2 id="news-title">{{ c.news.title }}</h2>
+      <a class="link" href="{{ t.nav[2].url }}">{{ t.allNews }}</a>
+    </div>
+    {%- if c.news.note %}<p class="news__note muted">{{ c.news.note }}</p>{% endif %}
+    <ul class="news__list">
+      {%- for p in collections.posts | limit(3) %}
+      <li class="news-item" lang="de">
+        <time datetime="{{ p.date | isoDate }}">{{ p.date | longDate(L) }}</time>
+        <h3><a href="{{ p.url }}"{% if L == 'en' %} hreflang="de"{% endif %}>{{ p.data.title }}</a></h3>
+        {%- if L == 'de' %}<p>{{ p.data.summary }}</p>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--l" aria-labelledby="close-title">
+  <div class="container grid12">
+    <div class="close__text">
+      <h2 id="close-title">{{ c.close.title }}</h2>
+      <p class="lead">{{ c.close.lead }}</p>
+    </div>
+    <div class="close__contact">
+      <a class="close__mail" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a class="link" href="{{ t.nav[4].url }}">{{ c.close.contact }}</a>
+    </div>
+  </div>
+</section>

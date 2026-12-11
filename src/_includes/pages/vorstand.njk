@@ -1,0 +1,40 @@
+{% include "partials/page-hero.njk" %}
+<section class="section section--flush-top" aria-labelledby="board-title">
+  <div class="container grid12">
+    <div class="people-head">
+      <h2 id="board-title">{{ c.board }}</h2>
+    </div>
+    <ul class="people">
+      {%- for p in board.vorstand %}
+      <li class="person">
+        <h3>{{ p.name }}</h3>
+        <p class="person__role">{{ p.role[lang] }}</p>
+        <a class="person__mail link" href="mailto:{{ p.email }}">{{ p.email }}</a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+<section class="section well" aria-labelledby="council-title">
+  <div class="container grid12">
+    <div class="people-head">
+      <h2 id="council-title">{{ c.council }}</h2>
+      <p>{{ c.councilNote }}</p>
+    </div>
+    <ul class="names">
+      {%- for p in board.beirat %}
+      <li><b>{{ p.name }}</b>{% if p.role %}<span>{{ p.role[lang] }}</span>{% endif %}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+  <div class="container grid12 board-audit">
+    <div class="people-head">
+      <h2 id="audit-title">{{ c.audit }}</h2>
+    </div>
+    <ul class="names" aria-labelledby="audit-title">
+      {%- for p in board.kassenpruefer %}
+      <li><b>{{ p.name }}</b></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

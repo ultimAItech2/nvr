@@ -1,0 +1,24 @@
+{#- One dated row of the programme. `e` is an entry from _data/events.js -#}
+{% macro progRow(e, lang, next = false, compact = false) -%}
+<li class="prog-row{% if next %} prog-row--next{% endif %}">
+  <p class="prog-row__when">
+    <time datetime="{{ e.date }}">{% if e.precision == 'month' %}{{ e.date | monthYear(lang) }}{% else %}{{ e.date | longDate(lang) }}{% endif %}</time>
+    {%- if e.time %}<br>{{ e.time }}{% if lang == 'de' and ':' in e.time %} Uhr{% endif %}{% endif %}
+  </p>
+  <div>
+    <h3>{% if e.url %}<a href="{{ e.url }}"{% if lang == 'en' and e.url.startsWith('/2') %} hreflang="de"{% endif %}>{{ e.title[lang] }}</a>{% else %}{{ e.title[lang] }}{% endif %}{% if e.kind == 'partner' %}<span class="tag">{{ 'partner event' if lang == 'en' else 'Partnerveranstaltung' }}</span>{% endif %}</h3>
+    <p>{{ e.speaker[lang] }}{% if not compact %}<br>{{ e.place[lang] }}{% endif %}</p>
+  </div>
+</li>
+{%- endmacro %}
+
+{#- A news post as a row (archive) -#}
+{% macro postRow(p, lang) -%}
+<li class="prog-row">
+  <p class="prog-row__when"><time datetime="{{ p.date | isoDate }}">{{ p.date | longDate(lang) }}</time></p>
+  <div lang="de">
+    <h3><a href="{{ p.url }}"{% if lang == 'en' %} hreflang="de"{% endif %}>{{ p.data.title }}</a></h3>
+    <p>{{ p.data.summary }}</p>
+  </div>
+</li>
+{%- endmacro %}

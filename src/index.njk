@@ -1,0 +1,81 @@
+---
+layout: layouts/base.njk
+lang: de
+key: home
+title: Nautischer Verein Rostock e.V.
+description: "Der Nautische Verein Rostock e.V. lädt seit 1990 zu Vorträgen, Gesprächen und zum Nautischen Essen ein. Offen für alle, die die Seefahrt bewegt."
+bodyClass: home
+jsonld:
+  "@context": "https://schema.org"
+  "@type": "Organization"
+  name: "Nautischer Verein Rostock e.V."
+  url: "https://nv-rostock.de/"
+  logo: "https://nv-rostock.de/assets/logo/icon-192x192.png"
+  email: "info@nv-rostock.de"
+  foundingDate: "1990"
+  parentOrganization: { "@type": "Organization", name: "Deutscher Nautischer Verein von 1868 e.V.", url: "https://dnvev.de/" }
+  sameAs: ["https://www.instagram.com/nautischer_verein_rostock/"]
+c:
+  hero:
+    title: Treffpunkt der Seefahrt in Rostock
+    lead: Vorträge, Gespräche und Nautisches Essen für alle Freunde der Seefahrt.
+    secondary: Zum Programm
+    alt: Das rote Feuerlöschboot FLB 40-3 an der Kaimauer im Rostocker Stadthafen, auf der Promenade ein Spaziergänger, dahinter die Warnow.
+  programme:
+    title: Jeden Monat ein Vortrag
+    lead: Offen für alle, ob Mitglied oder nicht.
+    all: Alle Veranstaltungen
+    recent: Zuletzt im Programm
+    nextLabel: Als Nächstes
+    nextTitle: Der nächste Termin steht hier, sobald er feststeht.
+    nextText: "Bis dahin erreichen Sie uns hier:"
+  evening:
+    title: Ein Abend im Verein
+    steps:
+      - title: Der Vortrag
+        text: Fachleute aus Reederei, Behörde und Forschung berichten aus ihrer Arbeit.
+        photo: IMG_20250424_193507_193.jpg
+        alt: Vortrag im Vereinsraum unter einer Decke voller Signalflaggen, die Zuhörer an Tischen vor der Leinwand.
+        caption: Henning Gramann von GSR Services über Schiffsrecycling, April 2025.
+        position: "50% 50%"
+      - title: Das Gespräch
+        text: Danach folgt ein offener Austausch über aktuelle maritime Themen.
+        photo: 20240709_185101.jpg
+        alt: Mitglieder im Gespräch an den Tischen des Vereinsraums nach einem Vortrag.
+        caption: Nach dem Vortrag über die Vertiefung des Seekanals, Juli 2024.
+        position: "40% 50%"
+      - title: Das Nautische Essen
+        text: Einmal im Jahr treffen sich Mitglieder, Branche und Lokalpolitik an einem Tisch.
+        photo: WhatsApp-Image-2026-07-08-at-11.11.05.jpeg
+        alt: Festlich gedeckte Tische beim Nautischen Essen, Gäste im Gespräch.
+        caption: Nautisches Essen 2026 bei AIDA Cruises im Rostocker Stadthafen.
+        position: "50% 50%"
+  commit:
+    title: Wofür wir eintreten
+    lead: Als Teil des Deutschen Nautischen Vereins.
+    rows:
+      - title: Sicherheit auf See
+        text: Sichere Schiffe und sicheres Arbeiten an Bord.
+      - title: Ausbildung der Seeleute
+        text: Wir begleiten Studierende der Seefahrt zu ihrer ersten Fahrt.
+      - title: Schifffahrtsstandort Rostock
+        text: Regionaler Sachverstand, über den <a href="https://dnvev.de/" rel="noopener">DNV</a> in die Politik getragen.
+  tiers:
+    title: Dabei sein ab 30 € im Jahr
+    lead: Mitglieder treffen Gleichgesinnte und haben Zugang zu den Veranstaltungen des Deutschen Nautischen Vereins.
+    more: Alles zur Mitgliedschaft
+    moreUrl: /mitgliedschaft/
+  sea:
+    title: Seemannschaft lernen, bevor es an Bord geht
+    lead: Knoten, Ausguck und Rudergehen, geübt an Bord des FLB 40-3.
+    link: Seemannschaft für Studierende
+    alt: Studierende auf dem Vordeck des Feuerlöschboots hören einer Einweisung zu.
+    caption: Studierende der Hochschule Wismar an Bord des FLB 40-3, März 2026.
+  news:
+    title: Aus dem Verein
+  close:
+    title: Kommen Sie zum nächsten Vortrag
+    lead: Gäste sind willkommen. Schreiben Sie uns für Termin und Ort.
+    contact: Zum Kontaktformular
+---
+{% include "pages/home.njk" %}

@@ -1,0 +1,66 @@
+{%- from "form-macros.njk" import field, honeypot -%}
+{%- set f = c.form -%}
+{% include "partials/page-hero.njk" %}
+<section class="section section--flush-top">
+  <div class="container grid12">
+    <div class="form-layout__aside">
+      <h2>{{ c.aside.title }}</h2>
+      <p class="muted">{{ c.aside.text }}</p>
+      <div class="actions"><a class="link" href="{{ site.statutes }}">{{ c.aside.statutes }}</a></div>
+      <div class="actions"><a class="link" href="{{ c.aside.membershipUrl }}">{{ c.aside.membership }}</a></div>
+    </div>
+    <div class="form-layout__form">
+      <form class="form" data-form action="mailto:{{ site.email }}" method="post" enctype="text/plain"
+        data-endpoint="{{ site.formEndpoint }}" data-mailto="{{ site.email }}" data-subject="{{ f.subject }}"
+        data-messages="{{ f.messages | dump | escape }}">
+        {{ honeypot(f.honeypot) }}
+        <fieldset>
+          <legend>{{ f.statusLegend }}</legend>
+          <div class="choices" role="radiogroup" aria-describedby="status-error">
+            {%- for s in f.statuses %}
+            <label class="choice">
+              <input type="radio" name="status" value="{{ s.value }}" data-label="{{ f.statusLegend }}" data-missing="{{ f.statusMissing }}" required{% if loop.first %} id="status-first"{% endif %}>
+              <span class="choice__label"><b>{{ s.label }}</b><span class="choice__note">{{ s.note }}</span></span>
+              <span class="choice__price">{{ s.price }}</span>
+            </label>
+            {%- endfor %}
+          </div>
+          <p class="error" id="status-error" aria-live="polite"></p>
+        </fieldset>
+        <fieldset>
+          <legend>{{ f.personLegend }}</legend>
+          <div class="form-row">
+            {{ field("family-name", "nachname", f.familyName, { required: true, autocomplete: "family-name", size: "half" }) }}
+            {{ field("given-name", "vorname", f.givenName, { required: true, autocomplete: "given-name", size: "half" }) }}
+            {{ field("org", "firma", f.org, { autocomplete: "organization", optional: f.optional, hint: f.orgHint }) }}
+            {{ field("email", "email", f.email, { type: "email", required: true, autocomplete: "email", size: "half", mismatch: f.emailMismatch }) }}
+            {{ field("tel", "telefon", f.tel, { type: "tel", autocomplete: "tel", size: "half", optional: f.optional }) }}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>{{ f.addressLegend }}</legend>
+          <div class="form-row">
+            {{ field("street", "strasse", f.street, { autocomplete: "address-line1", size: "two-thirds", optional: f.optional }) }}
+            {{ field("house", "hausnummer", f.house, { size: "third", optional: f.optional }) }}
+            {{ field("postcode", "plz", f.postcode, { autocomplete: "postal-code", size: "third", optional: f.optional, inputmode: "numeric" }) }}
+            {{ field("city", "ort", f.city, { autocomplete: "address-level2", size: "two-thirds", optional: f.optional }) }}
+          </div>
+        </fieldset>
+        <div class="form-row">
+          {{ field("message", "nachricht", f.message, { type: "textarea", rows: 4, optional: f.optional }) }}
+        </div>
+        <div class="fieldbox">
+          <label class="check">
+            <input type="checkbox" id="consent" name="einverstaendnis" value="{{ f.consentValue }}" data-label="{{ f.consentLabel }}" required aria-describedby="consent-error" data-missing="{{ f.consentMissing }}">
+            <span>{{ f.consent | safe }}</span>
+          </label>
+          <p class="error" id="consent-error" aria-live="polite"></p>
+        </div>
+        <div class="form__submit">
+          <button class="btn" type="submit">{{ f.submit }}</button>
+          <p class="form__status" data-status role="status">{% if not site.formEndpoint %}{{ f.mailtoNote }}{% endif %}</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

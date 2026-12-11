@@ -1,0 +1,58 @@
+---
+layout: layouts/base.njk
+lang: en
+key: join
+navKey: join
+title: Become a member
+description: "Join the Rostock Nautical Association. Individual members €30 a year, trainees and students free, corporate members €75."
+permalink: /en/join/
+c:
+  hero:
+    title: Become a member
+    lead: A few details are enough. We will be in touch to confirm your membership.
+  aside:
+    title: What happens next
+    text: Once you have sent your application, we will contact you to confirm your admission to the association.
+    statutes: Read the statutes (PDF, German)
+    membership: Fees and benefits
+    membershipUrl: /en/membership/
+  form:
+    subject: Membership application
+    honeypot: Please leave this field empty
+    optional: (optional)
+    statusLegend: Type of membership
+    statusMissing: Please choose a type of membership.
+    statuses:
+      - { value: "Individual member (30 euros)", label: Individual member, note: Annual fee, price: "€30" }
+      - { value: "Trainee or student (free)", label: Trainee or student, note: With proof of enrolment, price: free }
+      - { value: "Corporate member (75 euros)", label: Corporate member, note: "Associations, organisations, companies", price: "€75" }
+    personLegend: Your details
+    familyName: Family name
+    givenName: Given name
+    org: Company or organisation
+    orgHint: For corporate members
+    email: E-mail address
+    emailMismatch: Please enter an e-mail address such as name@example.com.
+    tel: Phone number
+    addressLegend: Address
+    street: Street
+    house: House number
+    postcode: Postcode
+    city: Town or city
+    message: Anything else you would like to tell us?
+    consent: I declare my wish to become a member of the Nautischer Verein Rostock e.V. I have read and accept the <a href="/assets/docs/Sz_NVHRO.pdf">statutes</a>.
+    consentLabel: Declaration
+    consentValue: Statutes read and accepted
+    consentMissing: Please confirm that you have read the statutes.
+    submit: Send application
+    mailtoNote: Sending opens your e-mail program with the application to info@nv-rostock.de ready to go.
+    messages:
+      missing: Please fill in this field.
+      mismatch: Please check this entry.
+      fix: Please check the highlighted fields.
+      mailto: Your e-mail program is opening with the application ready. It reaches us once you send that e-mail.
+      sending: Sending …
+      sent: Thank you. Your application has arrived and we will be in touch.
+      failed: Sending did not work. Please write to us at info@nv-rostock.de.
+---
+{% include "pages/join.njk" %}

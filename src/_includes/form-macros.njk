@@ -1,0 +1,17 @@
+{#- A labelled input. o: { type, required, autocomplete, size, hint, rows, inputmode, req } -#}
+{% macro field(id, name, label, o = {}) -%}
+<div class="fieldbox{% if o.size %} fieldbox--{{ o.size }}{% endif %}">
+  <label for="{{ id }}">{{ label }}{% if not o.required %} <span class="req">{{ o.optional }}</span>{% endif %}</label>
+  {%- if o.hint %}<span class="hint" id="{{ id }}-hint">{{ o.hint }}</span>{% endif %}
+  {%- if o.type == 'textarea' %}
+  <textarea class="input" id="{{ id }}" name="{{ name }}" rows="{{ o.rows or 5 }}" data-label="{{ label }}"{% if o.required %} required{% endif %}{% if o.autocomplete %} autocomplete="{{ o.autocomplete }}"{% endif %} aria-describedby="{{ id }}-error{% if o.hint %} {{ id }}-hint{% endif %}"></textarea>
+  {%- else %}
+  <input class="input" id="{{ id }}" name="{{ name }}" type="{{ o.type or 'text' }}" data-label="{{ label }}"{% if o.required %} required{% endif %}{% if o.autocomplete %} autocomplete="{{ o.autocomplete }}"{% endif %}{% if o.inputmode %} inputmode="{{ o.inputmode }}"{% endif %}{% if o.pattern %} pattern="{{ o.pattern }}"{% endif %}{% if o.mismatch %} data-mismatch="{{ o.mismatch }}"{% endif %} aria-describedby="{{ id }}-error{% if o.hint %} {{ id }}-hint{% endif %}">
+  {%- endif %}
+  <p class="error" id="{{ id }}-error" aria-live="polite"></p>
+</div>
+{%- endmacro %}
+
+{% macro honeypot(label) -%}
+<div class="hp" aria-hidden="true"><label for="website">{{ label }}</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+{%- endmacro %}

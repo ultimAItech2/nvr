@@ -1,0 +1,45 @@
+{%- set t = i18n[lang or "de"] -%}
+{%- set altUrl = collections.all | alternate(key, lang or "de") -%}
+<!doctype html>
+<html lang="{{ t.htmlLang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title and page.url != t.home %}{{ title }} | {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ page.url | absoluteUrl(site.url) }}">
+  {%- if altUrl %}
+  <link rel="alternate" hreflang="{{ lang or 'de' }}" href="{{ page.url | absoluteUrl(site.url) }}">
+  <link rel="alternate" hreflang="{{ t.switchTo.lang }}" href="{{ altUrl | absoluteUrl(site.url) }}">
+  <link rel="alternate" hreflang="x-default" href="{{ (altUrl if lang == 'en' else page.url) | absoluteUrl(site.url) }}">
+  {%- endif %}
+  <meta property="og:type" content="{{ 'article' if ogType == 'article' else 'website' }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ page.url | absoluteUrl(site.url) }}">
+  <meta property="og:locale" content="{{ 'en_GB' if lang == 'en' else 'de_DE' }}">
+  <meta name="theme-color" content="#02569b">
+  <link rel="icon" href="/assets/logo/icon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/assets/logo/icon-192x192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/logo/icon-180x180.png">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/feed.xml">
+  <link rel="preload" href="/assets/fonts/radio-canada-big-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/radio-canada-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/fonts.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="module" src="/assets/js/site.js"></script>
+  {%- if jsonld %}
+  <script type="application/ld+json">{{ jsonld | dump | safe }}</script>
+  {%- endif %}
+</head>
+<body class="page-{{ bodyClass or key or 'default' }}">
+  <a class="skip" href="#main">{{ t.skip }}</a>
+  {% include "partials/header.njk" %}
+  <main id="main" tabindex="-1">
+    {{ content | safe }}
+  </main>
+  {% include "partials/footer.njk" %}
+</body>
+</html>

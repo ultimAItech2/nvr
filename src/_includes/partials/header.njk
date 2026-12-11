@@ -1,0 +1,22 @@
+{%- set navKey = navKey or key -%}
+<header class="site-header" data-header>
+  <div class="container header-inner" data-header-inner>
+    <a class="wordmark" href="{{ t.home }}" aria-label="{{ t.homeLabel }}">
+      <img class="wordmark__logo" src="/assets/logo/logo-nv-rostock.png" width="192" height="259" alt="">
+      <span class="wordmark__name"><b>Nautischer Verein</b> <span>Rostock</span></span>
+    </a>
+    <nav class="site-nav" aria-label="{{ t.primaryNav }}">
+      <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+        <svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+        <span data-menu-label data-close="{{ t.close }}">{{ t.menu }}</span>
+      </button>
+      <ul id="site-menu" class="site-menu" popover="auto">
+        {%- for item in t.nav %}
+        <li><a class="site-menu__link" href="{{ item.url }}"{% if item.key == navKey %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {%- endfor %}
+        <li class="site-menu__lang"><a class="site-menu__link" href="{{ altUrl or t.switchTo.fallback }}" hreflang="{{ t.switchTo.lang }}" lang="{{ t.switchTo.lang }}"><abbr title="{{ t.switchTo.label }}">{{ t.switchTo.short }}</abbr><span class="visually-hidden"> {{ t.switchTo.label }}</span></a></li>
+        <li class="site-menu__join"><a class="nav-join" href="{{ t.join.url }}"{% if navKey == 'join' %} aria-current="page"{% endif %}>{{ t.join.label }}</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

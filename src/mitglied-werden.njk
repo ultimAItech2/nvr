@@ -1,0 +1,58 @@
+---
+layout: layouts/base.njk
+lang: de
+key: join
+navKey: join
+title: Mitglied werden
+description: "Werden Sie Mitglied im Nautischen Verein Rostock e.V. Einzelmitglied 30 Euro im Jahr, in Ausbildung oder Studium frei, korporativ 75 Euro."
+permalink: /mitglied-werden/
+c:
+  hero:
+    title: Mitglied werden
+    lead: Ein paar Angaben genügen. Wir melden uns, um Ihre Aufnahme zu bestätigen.
+  aside:
+    title: So geht es weiter
+    text: Nach Ihrer Kontaktaufnahme setzen wir uns mit Ihnen in Verbindung, um Ihre Aufnahme in den Verein zu bestätigen.
+    statutes: Vereinssatzung lesen (PDF)
+    membership: Beiträge und Leistungen
+    membershipUrl: /mitgliedschaft/
+  form:
+    subject: Antrag auf Mitgliedschaft
+    honeypot: Dieses Feld bitte leer lassen
+    optional: (optional)
+    statusLegend: Art der Mitgliedschaft
+    statusMissing: Bitte wählen Sie eine Art der Mitgliedschaft.
+    statuses:
+      - { value: "Einzelmitglied (30 Euro)", label: Einzelmitglied, note: Jährlicher Beitrag, price: "30 €" }
+      - { value: "In Ausbildung oder Studium (frei)", label: In Ausbildung oder Studium, note: Mit Bescheinigung, price: frei }
+      - { value: "Korporatives Mitglied (75 Euro)", label: Korporatives Mitglied, note: "Vereine, Organisationen, Unternehmen", price: "75 €" }
+    personLegend: Ihre Angaben
+    familyName: Nachname
+    givenName: Vorname
+    org: Firma oder Organisation
+    orgHint: Für korporative Mitglieder
+    email: E-Mail-Adresse
+    emailMismatch: Bitte geben Sie eine E-Mail-Adresse wie name@beispiel.de an.
+    tel: Telefonnummer
+    addressLegend: Anschrift
+    street: Straße
+    house: Hausnummer
+    postcode: Postleitzahl
+    city: Ort
+    message: Möchten Sie uns noch etwas mitteilen?
+    consent: Ich erkläre meine Bereitschaft, Mitglied des Nautischen Vereins Rostock e.V. zu werden. Ich habe die <a href="/assets/docs/Sz_NVHRO.pdf">Vereinssatzung</a> gelesen und akzeptiert.
+    consentLabel: Erklärung
+    consentValue: Satzung gelesen und akzeptiert
+    consentMissing: Bitte bestätigen Sie, dass Sie die Satzung gelesen haben.
+    submit: Antrag absenden
+    mailtoNote: Beim Absenden öffnet sich Ihr E-Mail-Programm mit dem vorbereiteten Antrag an info@nv-rostock.de.
+    messages:
+      missing: Bitte füllen Sie dieses Feld aus.
+      mismatch: Bitte prüfen Sie diese Angabe.
+      fix: Bitte prüfen Sie die markierten Felder.
+      mailto: Ihr E-Mail-Programm öffnet sich mit dem vorbereiteten Antrag. Erst mit dem Senden der E-Mail erreicht er uns.
+      sending: Wird gesendet …
+      sent: Vielen Dank. Ihr Antrag ist eingegangen, wir melden uns bei Ihnen.
+      failed: Das Senden hat nicht geklappt. Bitte schreiben Sie uns an info@nv-rostock.de.
+---
+{% include "pages/join.njk" %}

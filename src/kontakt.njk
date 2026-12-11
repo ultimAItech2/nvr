@@ -1,0 +1,35 @@
+---
+layout: layouts/base.njk
+lang: de
+key: kontakt
+title: Kontakt
+description: "Schreiben Sie dem Nautischen Verein Rostock e.V.: per E-Mail an info@nv-rostock.de oder über das Kontaktformular."
+permalink: /kontakt/
+c:
+  hero:
+    title: Kontakt
+    lead: Wir freuen uns über Ihre Nachricht, ob Frage, Vortragsidee oder Unterstützung für die Ausbildung.
+  board: Ansprechpartner im Vorstand
+  boardUrl: /vorstand/
+  form:
+    subject: Nachricht über nv-rostock.de
+    honeypot: Dieses Feld bitte leer lassen
+    optional: (optional)
+    familyName: Name
+    givenName: Vorname
+    email: E-Mail-Adresse
+    emailMismatch: Bitte geben Sie eine E-Mail-Adresse wie name@beispiel.de an.
+    message: Ihre Nachricht
+    submit: Nachricht senden
+    privacy: Mit Absenden Ihrer Nachricht stimmen Sie der Verarbeitung Ihrer Daten gemäß <a href="/impressum/#datenschutz">Datenschutzerklärung</a> zu.
+    mailtoNote: Beim Absenden öffnet sich Ihr E-Mail-Programm mit der vorbereiteten Nachricht an info@nv-rostock.de.
+    messages:
+      missing: Bitte füllen Sie dieses Feld aus.
+      mismatch: Bitte prüfen Sie diese Angabe.
+      fix: Bitte prüfen Sie die markierten Felder.
+      mailto: Ihr E-Mail-Programm öffnet sich mit der vorbereiteten Nachricht. Erst mit dem Senden der E-Mail erreicht sie uns.
+      sending: Wird gesendet …
+      sent: Vielen Dank. Ihre Nachricht ist eingegangen.
+      failed: Das Senden hat nicht geklappt. Bitte schreiben Sie uns an info@nv-rostock.de.
+---
+{% include "pages/kontakt.njk" %}

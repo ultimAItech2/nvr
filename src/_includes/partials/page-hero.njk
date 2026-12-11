@@ -1,0 +1,12 @@
+<header class="page-hero">
+  <div class="container grid12">
+    {%- if c.hero.crumb %}<p class="crumb"><a href="{{ c.hero.crumb.url }}">{{ c.hero.crumb.label }}</a></p>{% endif %}
+    <h1>{{ c.hero.title }}</h1>
+    {%- if c.hero.lead %}<p class="lead">{{ c.hero.lead | safe }}</p>{% endif %}
+    {%- if c.hero.actions %}
+    <div class="actions">
+      {%- for a in c.hero.actions %}<a class="{{ 'btn' if loop.first and a.primary else 'link' }}" href="{{ a.url }}">{{ a.label }}</a>{% endfor %}
+    </div>
+    {%- endif %}
+  </div>
+</header>

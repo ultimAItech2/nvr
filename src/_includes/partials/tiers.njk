@@ -1,0 +1,21 @@
+{%- set tiers = {
+  de: [
+    { name: "Einzelmitglied", note: "Für Privatpersonen", price: "30 €", per: "im Jahr" },
+    { name: "In Ausbildung oder Studium", note: "Mit Bescheinigung an " + site.email, price: "frei", per: "" },
+    { name: "Korporatives Mitglied", note: "Vereine und Unternehmen", price: "75 €", per: "im Jahr" }
+  ],
+  en: [
+    { name: "Individual member", note: "For individuals", price: "€30", per: "a year" },
+    { name: "Trainee or student", note: "Send proof of enrolment to " + site.email, price: "free", per: "" },
+    { name: "Corporate member", note: "Associations and companies", price: "€75", per: "a year" }
+  ]
+} -%}
+<ul class="tiers__list">
+  {%- for tier in tiers[lang] %}
+  <li class="tier">
+    <h3>{{ tier.name }}</h3>
+    <p>{{ tier.note }}</p>
+    <div class="tier__price">{{ tier.price }}{% if tier.per %}<small>{{ tier.per }}</small>{% endif %}</div>
+  </li>
+  {%- endfor %}
+</ul>

@@ -1,0 +1,35 @@
+---
+layout: layouts/base.njk
+lang: en
+key: kontakt
+title: Contact
+description: "Write to the Rostock Nautical Association at info@nv-rostock.de or through the contact form."
+permalink: /en/contact/
+c:
+  hero:
+    title: Contact
+    lead: We are glad to hear from you, whether with a question, an idea for a talk or support for training.
+  board: Board contacts
+  boardUrl: /en/board/
+  form:
+    subject: Message via nv-rostock.de
+    honeypot: Please leave this field empty
+    optional: (optional)
+    familyName: Family name
+    givenName: Given name
+    email: E-mail address
+    emailMismatch: Please enter an e-mail address such as name@example.com.
+    message: Your message
+    submit: Send message
+    privacy: By sending your message you agree to the processing of your data as described in our <a href="/impressum/#datenschutz" hreflang="de">privacy notice (German)</a>.
+    mailtoNote: Sending opens your e-mail program with the message to info@nv-rostock.de ready to go.
+    messages:
+      missing: Please fill in this field.
+      mismatch: Please check this entry.
+      fix: Please check the highlighted fields.
+      mailto: Your e-mail program is opening with the message ready. It reaches us once you send that e-mail.
+      sending: Sending …
+      sent: Thank you. Your message has arrived.
+      failed: Sending did not work. Please write to us at info@nv-rostock.de.
+---
+{% include "pages/kontakt.njk" %}

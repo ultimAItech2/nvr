@@ -1,0 +1,6 @@
+{
+  "layout": "layouts/post.njk",
+  "lang": "de",
+  "navKey": "neuigkeiten",
+  "ogType": "article"
+}
