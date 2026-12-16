@@ -1,0 +1,23 @@
+    <header class="page-head plain">
+      <div class="container">
+        <h1>Neuigkeiten</h1>
+        <p>Neues aus dem Verein und Berichte von vergangenen Veranstaltungen.</p>
+      </div>
+    </header>
+
+    <section class="container lead-section" aria-label="Neuester Bericht">
+{{news_lead}}
+    </section>
+
+    <section class="journal" aria-labelledby="weitere">
+      <div class="container spread">
+        <div>
+          <h2 id="weitere">Weitere Berichte</h2>
+          <p class="prose">Nachrichten aus der internationalen Seefahrt sammelt der <a href="https://www.ndr.de/nachrichten/info/Schifffahrt,schifffahrt131.html">NDR</a>.</p>
+          {{newsletter_form}}
+        </div>
+        <ul class="news detailed">
+{{news_archive}}
+        </ul>
+      </div>
+    </section>

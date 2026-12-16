@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#131331">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <link rel="icon" href="{{root}}assets/kompass.png">
+  <link rel="stylesheet" href="{{root}}style.css?v={{version}}">
+  <script defer src="{{root}}site.js?v={{version}}"></script>
+</head>
+<body id="anfang">
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <svg class="symbols" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <filter id="reverse-mark" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1 0 0 1 0"/></filter>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+  </svg>
+  <header class="mast">
+    <nav class="bar" aria-label="Hauptnavigation">
+      <a class="brand" href="{{home}}" aria-label="Nautischer Verein Rostock e.V., Startseite">
+        <span class="mark"><img src="{{root}}assets/kompass.png" width="1200" height="867" alt=""></span>
+        <span class="word"><img src="{{root}}assets/schriftzug.png" width="3125" height="1875" alt=""></span>
+      </a>
+      <details class="navigation" open>
+        <summary aria-label="Menü"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></summary>
+        <div class="links">
+          <details class="club">
+            <summary>Der Verein <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <div class="subnav">
+              <a href="{{root}}verein/">Über den Verein</a>
+              <a href="{{root}}mitgliedschaft/">Mitgliedschaft</a>
+              <a href="{{root}}vorstand/">Vorstand</a>
+            </div>
+          </details>
+          <a href="{{root}}veranstaltungen/">Veranstaltungen</a>
+          <a href="{{root}}neuigkeiten/">Neuigkeiten</a>
+          <a href="{{root}}seemannschaft-lernen/">Seemannschaft</a>
+          <a href="{{root}}kontakt/">Kontakt</a>
+        </div>
+      </details>
+      <a class="button join" href="{{root}}mitglied-werden/">Mitglied werden <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+  <main id="inhalt">
+{{content}}
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="contact">
+        <a class="footer-logo" href="{{home}}" aria-label="Nautischer Verein Rostock e.V., Startseite"><img src="{{root}}assets/vereinslogo.png" width="3125" height="1875" alt="" loading="lazy"></a>
+        <nav class="footer-links" aria-label="Alle Seiten">
+          <a href="{{root}}verein/">Über den Verein</a>
+          <a href="{{root}}mitgliedschaft/">Mitgliedschaft</a>
+          <a href="{{root}}vorstand/">Vorstand</a>
+          <a href="{{root}}veranstaltungen/">Veranstaltungen</a>
+          <a href="{{root}}neuigkeiten/">Neuigkeiten</a>
+          <a href="{{root}}seemannschaft-lernen/">Seemannschaft lernen</a>
+        </nav>
+        <div>
+          <h2>Kontakt</h2>
+          <a href="mailto:info@nv-rostock.de">info@nv-rostock.de</a>
+          <a href="{{root}}kontakt/">Nachricht schreiben</a>
+          <a href="https://www.instagram.com/nautischer_verein_rostock/">Instagram</a>
+        </div>
+      </div>
+      <div class="legal">
+        <span>© Nautischer Verein Rostock e.V.</span>
+        <a href="{{root}}impressum/">Impressum</a>
+        <a href="{{root}}impressum/#datenschutz">Datenschutz</a>
+        <a href="{{root}}impressum/#bildnachweise">Bildnachweise</a>
+      </div>
+    </div>
+  </footer>
+{{tail}}</body>
+</html>

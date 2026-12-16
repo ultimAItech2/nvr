@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "nvr",
+      "runtimeExecutable": "docker",
+      "runtimeArgs": ["compose", "-f", "dev/compose.yaml", "up", "web", "mail"],
+      "port": 48170,
+      "url": "http://127.0.0.1:48170"
+    }
+  ]
+}

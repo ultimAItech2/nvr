@@ -1,0 +1,90 @@
+    <section class="hero" aria-labelledby="name">
+      <div class="scene">
+        <img class="view active" src="{{root}}assets/nils-holgersson.webp" width="1774" height="887" fetchpriority="high" alt="Illustration der TT-Line-Fähre Nils Holgersson vor Warnemünde bei Abendlicht" data-place="Rostock-Warnemünde">
+        <img class="view" src="{{root}}assets/hafen.webp" width="1740" height="1160" fetchpriority="low" alt="Blick über die Hafenbecken an der Unterwarnow" data-place="Rostocker Überseehafen" aria-hidden="true">
+        <img class="view" src="{{root}}assets/warnemuende.webp" width="2560" height="1440" fetchpriority="low" alt="Die Nils Holgersson passiert das grüne Molenfeuer" data-place="Hafeneinfahrt Warnemünde" aria-hidden="true">
+      </div>
+      <div class="container intro">
+        <h1 id="name">Nautischer Verein<br>Rostock</h1>
+        <p data-pretext>Treffpunkt für Seefahrende und Seefahrtbegeisterte seit 1990.</p>
+        <a href="{{root}}verein/" class="button explore">Verein entdecken <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="container horizon">
+        <div class="controls" role="group" aria-label="Bilder aus Rostock" hidden>
+          <button type="button" aria-label="Vorheriges Bild"><svg class="icon back" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button type="button" aria-label="Nächstes Bild"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <span class="progress" aria-hidden="true"><b>01</b><span></span>03</span>
+        </div>
+        <div class="location" role="status" aria-atomic="true">
+          <svg class="icon" aria-hidden="true"><use href="#pin"/></svg>
+          <span>Rostock-Warnemünde</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="container spread about" id="verein" aria-labelledby="verein-titel">
+      <h2 id="verein-titel">Der Verein</h2>
+      <div>
+        <p class="statement">Bei uns treffen sich Seeleute, Studierende und alle, die sich für die Schifffahrt in Rostock interessieren.</p>
+        <p class="prose" data-pretext>Im Fachausschuss des Deutschen Nautischen Vereins vertreten wir Rostock und setzen uns für Schiffssicherheit und Ausbildung ein.</p>
+        <div class="references">
+          <a href="{{root}}verein/">Über den Verein</a>
+          <a href="{{root}}vorstand/">Vorstand und Beirat</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="journal" aria-label="Termine und Berichte">
+      <div class="container spread">
+        <div role="region" id="veranstaltungen" aria-labelledby="termine-titel">
+          <h2 id="termine-titel">Veranstaltungen</h2>
+          <p class="prose" data-pretext>Ein Fachvortrag eröffnet den Vereinsabend. Diskutieren Sie mit uns.</p>
+          {{events_short}}
+          <a class="text-link" href="{{root}}veranstaltungen/">Termine und Rückblick</a>
+        </div>
+        <div role="region" id="neuigkeiten" aria-labelledby="news-titel">
+          <h2 id="news-titel">Neuigkeiten</h2>
+          <ul class="news">
+{{news_latest}}
+          </ul>
+          <a class="text-link" href="{{root}}neuigkeiten/">Alle Neuigkeiten</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="seemannschaft" class="container training" aria-labelledby="praxis-titel">
+      <figure>
+        <img src="{{root}}assets/bruecke.webp" alt="Fahrstand mit Steuerrad und Instrumenten an Bord des Feuerlöschboots" fetchpriority="low" width="1600" height="1200">
+        <figcaption>Auf der Brücke des Feuerlöschboots FLB 40‑3</figcaption>
+      </figure>
+      <div>
+        <h2 id="praxis-titel">Seemannschaft lernen</h2>
+        <p class="prose" data-pretext>Wie belege ich eine Leine? Was muss ich beim Ausguck beachten? Auf dem Feuerlöschboot FLB 40‑3 üben Studierende mit erfahrenen Seeleuten, bevor sie ihr erstes Bordpraktikum antreten.</p>
+        <a class="text-link" href="{{root}}seemannschaft-lernen/">Zum Ausbildungsangebot</a>
+      </div>
+    </section>
+
+    <section class="membership" id="mitgliedschaft" aria-labelledby="mitglied-titel">
+      <div class="container spread">
+        <div>
+          <h2 id="mitglied-titel">Mitglied werden</h2>
+          <p class="prose" data-pretext>Mitglieder nehmen an unseren monatlichen Vorträgen, dem Nautischen Essen und den Veranstaltungen des Deutschen Nautischen Vereins teil.</p>
+        </div>
+        <div>
+          <table>
+            <caption>Jahresbeiträge</caption>
+            <tbody>
+              <tr><th scope="row">Einzelmitglied</th><td>30 €</td></tr>
+              <tr><th scope="row">In Ausbildung oder Studium</th><td>Beitragsfrei</td></tr>
+              <tr><th scope="row">Vereine, Organisationen und Unternehmen</th><td>75 €</td></tr>
+            </tbody>
+          </table>
+          <p>Für die beitragsfreie Mitgliedschaft schicken Sie bitte einen Nachweis an <a href="mailto:info@nv-rostock.de">info@nv-rostock.de</a>.</p>
+          <div class="apply">
+            <a class="button" href="{{root}}mitglied-werden/">Zum Mitgliedsantrag <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="text-link" href="{{root}}mitgliedschaft/">Details zur Mitgliedschaft</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  

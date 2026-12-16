@@ -1,52 +1,205 @@
-# Design system: Nautischer Verein Rostock
+---
+name: Nautischer Verein Rostock e.V.
+description: Light lettering and a soft starboard green over the Warnemünde approach.
+colors:
+  main: "#000080"
+  accent: "#b1f296"
+  light: "#8080cf"
+  dark: "#131331"
+  deep: "#1e1e4f"
+  white: "#ffffff"
+typography:
+  display:
+    fontFamily: "Manrope, sans-serif"
+    fontSize: "clamp(4rem, 6.85vw, 7.5rem)"
+    fontWeight: 520
+    lineHeight: 1.015
+    letterSpacing: "-.04em"
+  section:
+    fontFamily: "Manrope, sans-serif"
+    fontSize: "clamp(2.25rem, 4vw, 4.5rem)"
+    fontWeight: 550
+    lineHeight: 1.05
+    letterSpacing: "-.04em"
+  title:
+    fontFamily: "Manrope, sans-serif"
+    fontSize: "clamp(1.375rem, 2vw, 2.25rem)"
+    fontWeight: 520
+    lineHeight: 1.55
+  lead:
+    fontFamily: "Manrope, sans-serif"
+    fontSize: "clamp(1.125rem, 1.51vw, 1.5rem)"
+    fontWeight: 400
+    lineHeight: 1.65
+  body:
+    fontFamily: "Manrope, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  action:
+    fontFamily: "Manrope, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 640
+    lineHeight: 1.55
+  date:
+    fontFamily: "Manrope, sans-serif"
+    fontSize: ".875rem"
+    fontWeight: 500
+    lineHeight: 1.55
+rounded:
+  pill: "100px"
+  subnav: "20px"
+  menu: "24px"
+  circle: "50%"
+spacing:
+  3xs: "2px"
+  2xs: "4px"
+  xs: "8px"
+  sm: "12px"
+  md: "16px"
+  lg: "24px"
+  xl: "40px"
+  2xl: "64px"
+  3xl: "96px"
+  gap-columns: "32px"
+  gutter: "clamp(40px, 7vw, 124px)"
+  section-gap: "clamp(88px, 8.5vw, 144px)"
+components:
+  button:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.dark}"
+    typography: "{typography.action}"
+    rounded: "{rounded.pill}"
+    padding: "12px 24px"
+  button-join:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.dark}"
+    rounded: "{rounded.pill}"
+    padding: "12px 24px"
+  button-explore:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.dark}"
+    typography: "{typography.action}"
+    rounded: "{rounded.pill}"
+    padding: "12px 24px"
+  bar:
+    backgroundColor: "{colors.deep}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.pill}"
+    padding: "8px 16px 8px 24px"
+  bar-solid:
+    backgroundColor: "{colors.dark}"
+  image-control:
+    backgroundColor: "{colors.dark}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.circle}"
+    size: "48px"
+  image-control-hover:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.dark}"
+  image-control-disabled:
+    backgroundColor: "{colors.dark}"
+    textColor: "{colors.light}"
+  news-row:
+    textColor: "{colors.dark}"
+    padding: "24px 0"
+  disclosure:
+    textColor: "{colors.dark}"
+    padding: "20px 0"
+  text-link:
+    typography: "{typography.action}"
+  fees:
+    backgroundColor: "{colors.dark}"
+    textColor: "{colors.white}"
+    width: "100%"
+---
+# Design System: Nautischer Verein Rostock e.V.
 
-The site should feel like a serious maritime institution with a working club behind it: a harbour chart's clarity, the club's own blue, one signal yellow. Nothing moves for effect. Photographs of real evenings, boats and people carry the warmth.
+## Overview
 
-All values live in `src/assets/css/tokens.css`. Components and pages use only these tokens; no colour or font literal appears below the token block.
+**Creative North Star: "Warnemünde at dusk"**
 
-## Colour
+The club name sits against open sky, with the supplied compass and wordmark in white above it.
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--color-paper` | oklch(98.4% 0.003 245) | Page background |
-| `--color-paper-2` | oklch(95.4% 0.007 245) | Wells (alternate sections), inputs, footer |
-| `--color-paper-3` | oklch(91.6% 0.011 245) | Hover on wells and inputs, tags |
-| `--color-ink` | oklch(21% 0.04 255) | Text, primary buttons, heavy rules |
-| `--color-ink-2` | oklch(33% 0.045 255) | Secondary text, button hover |
-| `--color-muted` | oklch(46% 0.03 255) | Captions, metadata (AA on paper and paper-2) |
-| `--color-rule` | oklch(87% 0.012 245) | Hairline rules between rows |
-| `--color-field` / `--color-accent` | oklch(45% 0.132 251.6), the club blue #02569b | The one full-bleed blue band per page (membership, support); link hover; current nav item |
-| `--color-mark` | oklch(89.7% 0.16 100.5), the club yellow #f5df4e | Signal only: the primary button (joining, sending a form), the next real event row, the active step. Never text on paper. |
-| `--color-duotone` / `--color-duotone-tint` | oklch(31% 0.1 253) / oklch(87% 0.05 247) | The two ends of the photo duotone: shadows and highlights. |
+Below the waterline, generous margins and fine rules give reports and figures room to breathe. The dark blue of the approach returns behind the membership table and deepens in the footer.
 
-Rules: one blue field section per page at most. Yellow is the action to take; an empty placeholder never wears it. On the blue field, text switches to paper; the yellow button stays yellow.
+**Key Characteristics**
 
-## Type
+- White Manrope lettering against a muted dark blue
+- Soft green actions on dark, brand blue actions on white, with fine directional arrows
+- Full-width colour bands and square-edged photographs
 
-- Display: Radio Canada Big (variable, 400 to 700), self-hosted. Headings at weight 700, tight tracking (−0.02 to −0.042em), one colour.
-- Body: Radio Canada (variable), 17px base (`--text-md`), line height 1.55 to 1.7 in prose.
-- Scale tokens: `--text-poster` (home headline only), `--text-display` (page titles), `--text-section` (h2), `--text-title` (h3, row titles), `--text-lead`.
-- Labels, dates, tags and nav are body face, sentence case, never tracked capitals.
+## Colors
+
+The palette comes from the brand blue `#000080` (HSB 240 / 100 / 50) by golden ratio and golden angle. `public/tokens.css` defines five colours. Everything else mixes them with white or black.
+
+| Role | Hex | HSB | Derivation |
+|---|---|---|---|
+| `main` | #000080 | 240 / 100 / 50 | Brand blue |
+| `accent` | #b1f296 | 102.5 / 38 / 95 | Hue 240 − 137.5, saturation 38.2 % |
+| `light` | #8080cf | 240 / 38 / 81 | Saturation 38.2 % |
+| `dark` | #131331 | 240 / 62 / 19 | Saturation 61.8 %, brightness × 0.382 |
+| `deep` | #1e1e4f | 240 / 62 / 31 | Saturation 61.8 %, brightness × 0.618 |
+
+- `dark` fills page headers, the membership section and the footer, and sets text on white. `deep` separates the navigation and its menus from them.
+- `main` is for small, strong marks on white: buttons, step numbers, focus. Never use it as a large background. At full saturation it is too harsh.
+- `accent` belongs on dark surfaces only: the main action, the current page, focus, the location pin. On white it has too little contrast for text or outlines.
+- Give the main action the fill. Keep supporting links in the colour of the surrounding text with an underline.
+- In dark mode the neutral roles and the action colour change together at the end of `public/style.css`.
+
+## Typography
+
+The embedded Manrope variable font carries every role with a sans-serif fallback. Fluid sizes scale independently.
+
+- **Display** sets the two-line club name. At 40rem and below, it scales to 11vw.
+- **Section** sets the largest section heading. Longer headings use smaller fluid sizes with the same tight tracking.
+- **Title** sets the annual fee caption. **Lead** sets explanatory paragraphs up to 55ch wide. The shorter hero introduction uses a tighter line height (1.52).
+- **Body** covers supporting details. **Action** distinguishes links and buttons. **Date** keeps report dates quiet.
 
 ## Layout
 
-- Container 1440px, gutters 64px (24px on phones), 12 columns with 32px gaps; grids use `minmax(0, 1fr)`.
-- Section rhythm: 112px (`--section-gap`), 96px small, 144px large.
-- Radius 0 everywhere. Hairline rules only for rows and tables; a 2px ink rule opens every list.
-- Compositions: a full-width photo hero with the headline below it on the home pages, a text-only title block on inner pages, dated rows (programme, archive), feature stack (sticky steps beside photographs), rows on a well, tiers on the blue field, split (photo and text), three-column news.
+Centre content within 1720px including the gutters. Use five columns for headings and seven for detail, with a 32px gap. Training pairs a photograph and text in equal halves.
 
-## Photographs
+The bar tightens at 75rem. At 66rem the menu collapses and the main split becomes four to five. Gutters narrow to 24px at 60rem. At 53rem sections stack and the ferry moves below the introduction. At 40rem gutters become 6% and section padding drops to 72px. The brand shrinks again at 23rem. At 22rem only the compass remains.
 
-All photographs are rendered as a deep-blue duotone (grayscale and brightened, shadows lifted to `--color-duotone`, everything multiplied by `--color-duotone-tint`), so phone snapshots from club evenings sit together as one set and read as the club's colour. Posters and programmes (`doc: true`) keep their own colours. Every photo has written alt text and, on content pages, a caption with what and when.
+Inner pages open with a dark header (`page-head`): title, short introduction and, where a photograph adds something, the picture fading in from the right (`backdrop`). Pages without a telling picture use `plain`. Photographs move below the text at 53rem.
 
-## Controls
+## Elevation & Depth
 
-- Primary button: yellow block with ink text, 52px tall, no radius, the same on paper and on the blue field. One primary style site-wide; the header join link is its compact form.
-- Text link with underline (`.link`) for secondary actions.
-- Menu button (narrow screens): ink block, reads "Menü" or "Schließen".
-- Every control has hover, active, focus-visible (2px outline), disabled and busy states.
-- Forms: labels above inputs, paper-2 fields with a bottom border, errors in text below the field (`aria-invalid`, `:user-invalid`), status messages in a `role="status"` line.
+Use tonal changes and thin borders without shadows. The fixed bar deepens to `dark` when the page header leaves view. Fades at the image edges keep white text legible.
 
-## Motion
+## Shapes
 
-Colour and opacity transitions under 200ms; the mobile menu fades in. Nothing else moves. Everything respects `prefers-reduced-motion`.
+Reserve full rounding for the bar and actions. Use circles for image controls and softer corners for menu panels. Keep photographs, tables and news rows square. Draw arrows with rounded strokes (1.65 units in a 24-unit view box).
+
+## Components
+
+- **Navigation** floats 24px from the top on desktop. Keep the brand left and the joining action right. Links turn green on hover. The current page carries a green underline. Escape closes the innermost open menu and restores focus.
+- **Actions** pair a label with an arrow. The application, header and discovery links have minimum desktop heights of 52px, 48px and 54px respectively. Brighten on hover, darken on press and inset a 3px focus outline.
+- **Image controls** step through views manually with buttons or left and right arrow keys. The location updates with the scene. The rings fill white on hover. At 40rem hide the counter and shrink controls to 44px.
+- **News rows** place a date above the headline with one arrow spanning both lines. Underline the headline on hover. Supporting text links thicken their underline on hover.
+- **Disclosures** place a plus opposite the label. Opening removes the vertical stroke. Keep the board between fine rules.
+- **Fees** align categories left and unbroken amounts right. Separate rows with translucent lines and 20px vertical padding.
+
+- **Dates** group by year, with day and time left, title and description in the middle, type and place right.
+- **Forms** use 52px fields with a 12px radius and a `light` outline. Labels sit above, optional fields say so. After sending, a calm panel with an action-coloured left edge replaces the form. Errors sit above the form in a 2px outlined box and mark the fields concerned.
+- **Board** shows portraits at 4:5. The chair takes the full width, portrait left and name large; the other board members follow four in a row (two on tablets and phones). Academic titles sit on their own small line above the name, the function above that in small capitals. Without a photo, a deep-blue tile shows the initials in the accent colour. Beirat and Kassenprüfer are compact ruled rows with 52px round portraits.
+- **Newsletter sign-up** is a single bordered panel: one e-mail field and the button side by side, wrapping on phones.
+
+## Administration
+
+The admin area (`public/admin/admin.css`) uses the same palette and Manrope at 15px, but quieter: a `dark` sidebar with the current section marked by an accent bar, white cards with 10px radius on a pale lilac page, tables with uppercase column labels. Primary buttons are `main` blue, destructive ones red outline and always ask once more. On screens under 900px the sidebar becomes a top bar with a sideways-scrolling menu. Status badges: blue for new, amber for in progress, green for done or accepted, grey for closed.
+
+## Do's and Don'ts
+
+### Do:
+
+- **Do** keep the supplied compass and wordmark together above 22rem.
+- **Do** preserve a 2px focus outline with 2px offset on ordinary links and controls.
+- **Do** respect reduced motion for image fades and scrolling.
+
+### Don't:
+
+- **Don't** run the club name across the illuminated hull.
+- **Don't** autoplay the harbour views.
+- **Don't** turn the ruled news list or fee table into raised cards.

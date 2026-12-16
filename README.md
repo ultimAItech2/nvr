@@ -1,33 +1,83 @@
-# nv-rostock.de
+# Nautischer Verein Rostock
 
-Website of the Nautischer Verein Rostock e.V., built with [Eleventy](https://www.11ty.dev/) as a static site. German at `/`, English at `/en/`. Old URLs from the WordPress site (`/verein/`, `/mitglied-werden/`, `/2024/12/03/besuch-aus-monaco/` and so on) are kept.
+Website of the Nautischer Verein Rostock e.V. with an administration area. Plain PHP 8 and SQLite, no framework and no build step, so it runs on the club's All-Inkl shared hosting as it is.
 
-## Work on it
+| Folder | Content | Reachable from the web |
+|---|---|---|
+| `public/` | Web root: `index.php`, styles, scripts, pictures, `uploads/` | yes |
+| `app/` | Code, page templates (`views/site`), starting content (`seed/`) | no |
+| `data/` | Database `nvr.sqlite`, `config.php`, a secret key. Created on first use | no |
+| `dev/`, `tests/` | Local test server and the end-to-end test | no |
+| `archive/` | The earlier static version, packed | no |
 
-```bash
-npm install
-npm start          # http://localhost:8080, rebuilds on save
-npm run build      # writes the site to _site/
-```
+`app/`, `data/`, `dev/`, `tests/` and `archive/` each hold an `.htaccess` that blocks all access, in case they ever end up inside the web root.
 
-Node 20 or newer. The first build converts every photo to AVIF, WebP and JPEG and takes a few minutes; later builds reuse the results.
+## Administration
 
-## Everyday edits
+Open `/admin/`. Two roles:
 
-| What | Where |
-| --- | --- |
-| Announce an event | `src/_data/events.js`, add an entry to `upcoming` (the format is described at the top of the file). The home page and the events page pick it up; the first upcoming entry is highlighted. Move it to `past` afterwards. |
-| Write a news post | Add `src/posts/YYYY-MM-DD-slug.md`. Copy the front matter of an existing post: `title`, `date`, `permalink`, a one-sentence `summary`, and optional `images` (files in `src/assets/img/src/`, each with an `alt` text; set `doc: true` for posters so they keep their colours). |
-| Board members | `src/_data/board.js` |
-| E-mail, bank details, register, social links | `src/_data/site.js` |
-| Navigation and footer labels | `src/_data/i18n.js` |
-| Page texts | The front matter (`c:`) of each page in `src/` and `src/en/`. The markup lives in `src/_includes/pages/`, shared by both languages. |
-| Colours, type, spacing | `src/assets/css/tokens.css` (see `DESIGN.md`) |
+- **Verwaltung** sees everything: Anfragen (applications and contact messages), Mitglieder, Zugänge, newsletter recipients.
+- **Redaktion** maintains Vorstand, Termine, Berichte and writes newsletters, but sees no personal data of members or applicants.
 
-## Forms
+What each area does:
 
-The contact and membership forms validate in the browser. While `formEndpoint` in `src/_data/site.js` is empty, sending opens the visitor's e-mail program with the message prepared for info@nv-rostock.de, and the page says so. To receive submissions directly, set `formEndpoint` to the URL of a form service (Formspree, Netlify Forms, a small script on the club's server) that accepts a `POST` of form data and answers with a 2xx status.
+- **Anfragen**: everything sent through the contact and membership forms. A membership application becomes a member with one click (next free number, joined today), optionally with a welcome e-mail. Add notes, set a status, delete finished requests.
+- **Mitglieder**: search and filter, edit, export as CSV for Excel, import an existing list (first row with column names such as Nachname, Vorname, E-Mail, Eintritt). An existing member number updates that member.
+- **Vorstand**: board, Beirat and Kassenprüfer. Upload a portrait, choose the 4:5 crop by dragging and zooming, change the order, hide people temporarily. The first board member is shown large on the website.
+- **Termine**: upcoming and past events. "Der genaue Tag steht noch nicht fest" shows only the month. Upcoming events get a calendar download on the website.
+- **Berichte**: reports with several pictures and a cover picture. Changing the date or address keeps links from events intact.
+- **Newsletter**: write, test to yourself, preview, then send. Goes to members who want it plus confirmed sign-ups from the website, each address once. "Vereinsmitteilung" goes to all active members with an e-mail address. Sending runs in batches of ten while the page is open and can be resumed. Every newsletter has an unsubscribe link (also one-click in mail programs).
+- **Zugänge**: invite people by e-mail. The invitation link sets the password and is valid for seven days. Forgotten passwords: link on the login page, valid one hour.
 
-## Deploy
+Text fields use a small format: blank line for a new paragraph, `**bold**`, `[link text](https://…)`, lines starting with `- ` for a list, `## ` for a heading.
 
-Upload the contents of `_site/` to any static host. `404.html`, `sitemap.xml`, `feed.xml` and `robots.txt` are generated.
+## Run it locally
+
+Needs Docker. From this folder:
+
+    docker compose -f dev/compose.yaml up -d web mail
+
+- Website: http://127.0.0.1:48170/
+- Administration: http://127.0.0.1:48170/admin/
+- Test mailbox (every e-mail the site sends ends up here, nothing leaves the computer): http://127.0.0.1:48171/
+
+On the first visit to `/admin/` you create the first account. The page asks for a setup code, which is in `data/einrichtungscode.txt`. The file disappears once the account exists.
+
+The database starts with the content of the previous website (board, events, reports). The member list starts empty on purpose: import the real list in the administration.
+
+To start over, stop the server and delete `data/nvr.sqlite` and `data/key`.
+
+## Tests
+
+    bash tests/smoke.sh
+
+Starts a second server with a throwaway database (port 48172) and checks 96 things over HTTP: every page, blocked files, forms, spam trap, newsletter sign-up and confirmation, first-time setup, login limit, form tokens, roles, applications becoming members, CSV import and export, upload checks (disguised and SVG files are refused), events, reports, sending a newsletter without duplicates, unsubscribing, password reset. Pictures it uploads are removed afterwards.
+
+## Publishing on All-Inkl
+
+Requirements: PHP 8.1 or newer with the extensions `pdo_sqlite`, `gd` (with WebP) and `mbstring`. All three are standard at All-Inkl. Set the PHP version in KAS under *Tools › PHP-Einstellungen*.
+
+1. **Back up the current WordPress site** (KAS › Tools › Backup, or download its folder and database).
+2. **Upload** `app/`, `public/` and the empty `data/` folder (with its `.htaccess`) by FTP into a new folder, for example `/nvr/`. Not needed on the server: `dev/`, `tests/`, `archive/`, the Markdown files, hidden folders.
+3. **Point the domain at `public/`**: KAS › Domain › nv-rostock.de › Bearbeiten › Pfad: `/nvr/public/`. Keep "SSL" on. Now `app/` and `data/` lie outside the web root.
+4. **Mail settings**: copy `app/config.example.php` to `data/config.php`. Sending through the club mailbox is most reliable:
+
+       'mail' => 'smtps://info%40nv-rostock.de:PASSWORT@w01ee58f.kasserver.com:465',
+
+   Write `@` in the user name as `%40`, and URL-encode special characters in the password. Without this line the site uses PHP's own mail function.
+5. **Open https://nv-rostock.de/admin/**, read the setup code from `data/einrichtungscode.txt` (FTP) and create the first account. Then invite the others under *Zugänge*.
+6. **Try it once**: send the contact form, apply for membership with your own address, sign up for the newsletter, send a newsletter test to yourself.
+7. Import the member list under *Mitglieder › Import*.
+
+At All-Inkl, PHP runs as the FTP user, so `data/` and `public/uploads/` are writable without changing permissions. If a save fails with a message about write permissions, set these two folders to 755.
+
+**Backups**: everything changeable lives in `data/nvr.sqlite` and `public/uploads/`. Download both regularly; All-Inkl's own backups include them too.
+
+## Before going live
+
+- Have the club check the privacy text on `/impressum/` (it now describes the forms, member administration, newsletter and abuse protection).
+- Confirm picture rights and the consent of the people shown (see [SOURCES.md](SOURCES.md)), and ask board members for consent before uploading their portraits.
+- Phone number: the site shows +49 381 9698 4576; the old site's telephone link used a different number.
+- Delete finished requests and former members' data in line with the club's retention rules.
+
+Design notes: [DESIGN.md](DESIGN.md). Product notes: [PRODUCT.md](PRODUCT.md). Picture sources: [SOURCES.md](SOURCES.md).

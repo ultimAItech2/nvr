@@ -1,0 +1,26 @@
+    <header class="page-head plain">
+      <div class="container">
+        <h1>Der Vorstand</h1>
+        <p>Ehrenamtlich und aus der maritimen Praxis: Diese Menschen führen den Verein.</p>
+      </div>
+    </header>
+
+    <section class="container board-section" aria-label="Vorstandsmitglieder">
+      <ul class="board">{{board}}</ul>
+    </section>
+
+    <div class="journal">
+      <div class="container spread even">
+        <section aria-labelledby="beirat">
+          <h2 id="beirat">Beirat</h2>
+          <p class="prose">Unterstützt den Vorstand mit Erfahrung und Rat.</p>
+          <ul class="council">{{council}}</ul>
+        </section>
+        <section aria-labelledby="pruefer">
+          <h2 id="pruefer">Kassenprüfer</h2>
+          <p class="prose">Kontrolliert die Kassenführung und berichtet der Mitgliederversammlung.</p>
+          <ul class="council">{{auditors}}</ul>
+          <p class="small-print">Wahl, Amtszeit und Aufgaben der Gremien regelt die <a href="{{root}}assets/satzung.pdf">Satzung (PDF, 78 KB)</a>.</p>
+        </section>
+      </div>
+    </div>

@@ -1,0 +1,13 @@
+[
+  {"section": "vorstand", "title": "M.Sc.", "name": "Dirk Kahnke", "role": "Vorsitzender", "email": "dirk.kahnke@nv-rostock.de"},
+  {"section": "vorstand", "title": "Prof. Dr.-Ing.", "name": "Thomas Böcker", "role": "Schatzmeister", "email": "thomas.boecker@nv-rostock.de"},
+  {"section": "vorstand", "title": "Dipl.-Ing.", "name": "Helmut Martin", "role": "Schriftführer", "email": "helmut.martin@nv-rostock.de"},
+  {"section": "vorstand", "name": "Finn Burchard", "role": "Vorstandsmitglied", "email": "finn.burchard@nv-rostock.de"},
+  {"section": "vorstand", "name": "Katharina Ernst", "role": "Vorstandsmitglied", "email": "katharina.ernst@nv-rostock.de"},
+  {"section": "beirat", "title": "Kpt. Dipl.-Ing.", "name": "Andreas Krüger", "role": "Vorsitzender des Beirats"},
+  {"section": "beirat", "title": "Kpt. Dipl.-Ing.", "name": "Joachim Rückert"},
+  {"section": "beirat", "title": "Kpt. Dipl.-Ing.", "name": "Günther Hanke"},
+  {"section": "beirat", "title": "Kpt. Dipl.-Ing.", "name": "Robert Lindenbeck"},
+  {"section": "beirat", "name": "Marco Rieck"},
+  {"section": "pruefer", "title": "Kpt. Dipl.-Ing.", "name": "Hans-Joachim Rückert"}
+]

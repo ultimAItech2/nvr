@@ -1,0 +1,10 @@
+DirectoryIndex index.php
+Options -Indexes
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L]
+# /admin and /uploads are real folders, so send their bare addresses to the site as well
+RewriteRule ^admin/?$ index.php [L]
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options nosniff
+</IfModule>

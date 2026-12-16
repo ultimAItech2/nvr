@@ -1,0 +1,6 @@
+# Pictures only. Nothing in this folder may ever run as code.
+Options -Indexes -ExecCGI
+RemoveHandler .php .phtml .phar .cgi .pl .py
+<FilesMatch "(?<!\.webp)$">
+  Require all denied
+</FilesMatch>

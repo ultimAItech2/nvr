@@ -1,3 +1,13 @@
-node_modules/
-_site/
-.cache/
+# Database, secret key, setup code and mail settings: never in git
+data/*
+!data/.htaccess
+# Uploaded portraits and report pictures live only on the server
+public/uploads/*/*
+# Local backup of the earlier static version
+archive/
+# Local tool state
+.gstack/
+.hallmark/
+.impeccable/
+.playwright-mcp/
+!public/uploads/*/.gitkeep
