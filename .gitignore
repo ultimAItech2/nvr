@@ -11,3 +11,5 @@ archive/
 .impeccable/
 .playwright-mcp/
 !public/uploads/*/.gitkeep
+# Static preview, built by dev/build-static.sh
+static-preview/

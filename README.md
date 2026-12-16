@@ -47,6 +47,12 @@ The database starts with the content of the previous website (board, events, rep
 
 To start over, stop the server and delete `data/nvr.sqlite` and `data/key`.
 
+## Static preview on GitHub Pages
+
+    bash dev/build-static.sh
+
+Copies the public pages from the local server into `static-preview/` with links for https://ultimaitech2.github.io/nvr/. Forms show a note instead of sending; the administration is not included. Publish the folder on the `gh-pages` branch.
+
 ## Tests
 
     bash tests/smoke.sh

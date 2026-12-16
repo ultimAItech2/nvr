@@ -101,15 +101,15 @@ function newsletter_html(string $subject, string $body, string $leave): string
 {
     $content = markup($body, config('url'));
     $content = str_replace(['<h2>', '<p>', '<ul>', '<a '], [
-        '<h2 style="font-size:20px;line-height:1.3;margin:32px 0 8px;color:#131331">', '<p style="margin:0 0 18px">',
-        '<ul style="margin:0 0 18px;padding-left:20px">', '<a style="color:#000080" '], $content);
+        '<h2 style="font-size:20px;line-height:1.3;margin:32px 0 8px;color:#081f3a">', '<p style="margin:0 0 18px">',
+        '<ul style="margin:0 0 18px;padding-left:20px">', '<a style="color:#0e2643" '], $content);
     $url = e(config('url'));
     return '<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>' . e($subject) . '</title></head>'
-        . '<body style="margin:0;background:#f0f0f9;font-family:Manrope,Arial,sans-serif;color:#131331"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">'
-        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff"><tr><td style="background:#131331;color:#fff;padding:22px 32px;font-size:15px;font-weight:600">Nautischer Verein Rostock e.V.</td></tr>'
+        . '<body style="margin:0;background:#eef4f7;font-family:Manrope,Arial,sans-serif;color:#081f3a"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff"><tr><td style="background:#061932;color:#efc078;padding:22px 32px;font-size:15px;font-weight:600">Nautischer Verein Rostock e.V.</td></tr>'
         . '<tr><td style="padding:36px 32px 24px;font-size:16px;line-height:1.65"><h1 style="font-size:27px;line-height:1.2;margin:0 0 22px;letter-spacing:-.02em">' . e($subject) . "</h1>$content</td></tr>"
-        . '<tr><td style="padding:20px 32px 28px;border-top:1px solid #d3d3ee;font-size:13px;line-height:1.6;color:#55556d">Nautischer Verein Rostock e.V., c/o Dr.-Ing. Thomas Böcker, Hortensienhof 9, 18107 Elmenhorst/Lichtenhagen<br>'
-        . "<a style=\"color:#55556d\" href=\"$url/impressum/\">Impressum</a> &nbsp; " . ($leave ? '<a style="color:#55556d" href="' . e($leave) . '">Newsletter abbestellen</a>' : 'Sie erhalten diese Mitteilung als Mitglied des Vereins.') . '</td></tr></table></td></tr></table></body></html>';
+        . '<tr><td style="padding:20px 32px 28px;border-top:1px solid #c9d6df;font-size:13px;line-height:1.6;color:#475b70">Nautischer Verein Rostock e.V., c/o Dr.-Ing. Thomas Böcker, Hortensienhof 9, 18107 Elmenhorst/Lichtenhagen<br>'
+        . "<a style=\"color:#475b70\" href=\"$url/impressum/\">Impressum</a> &nbsp; " . ($leave ? '<a style="color:#475b70" href="' . e($leave) . '">Newsletter abbestellen</a>' : 'Sie erhalten diese Mitteilung als Mitglied des Vereins.') . '</td></tr></table></td></tr></table></body></html>';
 }
 
 function newsletter_text(string $subject, string $body, string $leave): string

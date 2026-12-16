@@ -1,13 +1,13 @@
 ---
 name: Nautischer Verein Rostock e.V.
-description: Light lettering and a soft starboard green over the Warnemünde approach.
+description: Light lettering and warm gold over the Warnemünde approach at night.
 colors:
-  main: "#000080"
-  accent: "#b1f296"
-  light: "#8080cf"
-  dark: "#131331"
-  deep: "#1e1e4f"
-  white: "#ffffff"
+  main: "#057cb3"
+  accent: "#efc078"
+  light: "#7d93aa"
+  dark: "#061932"
+  deep: "#0e2643"
+  white: "#f9fcff"
 typography:
   display:
     fontFamily: "Manrope, sans-serif"
@@ -126,26 +126,30 @@ Below the waterline, generous margins and fine rules give reports and figures ro
 **Key Characteristics**
 
 - White Manrope lettering against a muted dark blue
-- Soft green actions on dark, brand blue actions on white, with fine directional arrows
+- Gold actions with dark ink on every surface, with fine directional arrows
 - Full-width colour bands and square-edged photographs
 
 ## Colors
 
-The palette comes from the brand blue `#000080` (HSB 240 / 100 / 50) by golden ratio and golden angle. `public/tokens.css` defines five colours. Everything else mixes them with white or black.
+Night navy with a warm gold accent and cool blue-grey neutrals, taken over from the earlier ChatGPT version of the site. `public/tokens.css` defines them; the admin area (`public/admin/admin.css`) and the newsletter e-mail (`app/mail.php`) use the same values.
 
-| Role | Hex | HSB | Derivation |
-|---|---|---|---|
-| `main` | #000080 | 240 / 100 / 50 | Brand blue |
-| `accent` | #b1f296 | 102.5 / 38 / 95 | Hue 240 − 137.5, saturation 38.2 % |
-| `light` | #8080cf | 240 / 38 / 81 | Saturation 38.2 % |
-| `dark` | #131331 | 240 / 62 / 19 | Saturation 61.8 %, brightness × 0.382 |
-| `deep` | #1e1e4f | 240 / 62 / 31 | Saturation 61.8 %, brightness × 0.618 |
+| Role | Hex | Use |
+|---|---|---|
+| `night` / `dark` | #061932 | Page headers, membership section, footer |
+| `bar-blue` / `deep` | #0e2643 | Navigation bar, portrait tiles, admin primary buttons |
+| `abyss` | #031125 | Deepest shade in the hero |
+| `accent` (gold) | #efc078 | Buttons with `accent-ink` #102137, current page, initials, highlights on dark |
+| `ink` | #081f3a | Text on light surfaces |
+| `muted` | #475b70 | Secondary text |
+| `paper` / `paper-2` | #fafcfd / #eef4f7 | Light backgrounds |
+| `rule` | #c9d6df | Hairlines |
+| `main` / `focus` | #057cb3 | Focus outlines and step numbers on light surfaces |
+| `light` | #7d93aa | Field outlines (3:1 on white) |
+| `mist`, `quiet` | #e1eaf5, #becbdc | Light text on dark surfaces |
 
-- `dark` fills page headers, the membership section and the footer, and sets text on white. `deep` separates the navigation and its menus from them.
-- `main` is for small, strong marks on white: buttons, step numbers, focus. Never use it as a large background. At full saturation it is too harsh.
-- `accent` belongs on dark surfaces only: the main action, the current page, focus, the location pin. On white it has too little contrast for text or outlines.
-- Give the main action the fill. Keep supporting links in the colour of the surrounding text with an underline.
-- In dark mode the neutral roles and the action colour change together at the end of `public/style.css`.
+- Buttons are gold with dark ink everywhere (9.6:1). Gold as text works only on navy (10.5:1), never on white.
+- Supporting links keep the colour of the surrounding text with an underline.
+- Dark mode (end of `public/style.css`): paper #091f36, paper-2 #102b46, ink #edf5fa, muted #c3d2e1, rule #3a526a, focus gold.
 
 ## Typography
 
@@ -174,7 +178,7 @@ Reserve full rounding for the bar and actions. Use circles for image controls an
 
 ## Components
 
-- **Navigation** floats 24px from the top on desktop. Keep the brand left and the joining action right. Links turn green on hover. The current page carries a green underline. Escape closes the innermost open menu and restores focus.
+- **Navigation** floats 24px from the top on desktop. Keep the brand left and the joining action right. Links turn gold on hover. The current page carries a gold underline. Escape closes the innermost open menu and restores focus.
 - **Actions** pair a label with an arrow. The application, header and discovery links have minimum desktop heights of 52px, 48px and 54px respectively. Brighten on hover, darken on press and inset a 3px focus outline.
 - **Image controls** step through views manually with buttons or left and right arrow keys. The location updates with the scene. The rings fill white on hover. At 40rem hide the counter and shrink controls to 44px.
 - **News rows** place a date above the headline with one arrow spanning both lines. Underline the headline on hover. Supporting text links thicken their underline on hover.
@@ -188,7 +192,7 @@ Reserve full rounding for the bar and actions. Use circles for image controls an
 
 ## Administration
 
-The admin area (`public/admin/admin.css`) uses the same palette and Manrope at 15px, but quieter: a `dark` sidebar with the current section marked by an accent bar, white cards with 10px radius on a pale lilac page, tables with uppercase column labels. Primary buttons are `main` blue, destructive ones red outline and always ask once more. On screens under 900px the sidebar becomes a top bar with a sideways-scrolling menu. Status badges: blue for new, amber for in progress, green for done or accepted, grey for closed.
+The admin area (`public/admin/admin.css`) uses the same palette and Manrope at 15px, but quieter: a `dark` sidebar with the current section marked by an accent bar, white cards with 10px radius on a pale blue-grey page, tables with uppercase column labels. Primary buttons are navy (`deep`) with a gold icon, destructive ones red outline and always ask once more. On screens under 900px the sidebar becomes a top bar with a sideways-scrolling menu. Status badges: blue for new, amber for in progress, green for done or accepted, grey for closed.
 
 ## Do's and Don'ts
 

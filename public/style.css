@@ -1,6 +1,6 @@
 /* Hallmark · shape: Marquee Hero · genre: editorial · theme: brand · redesign: full
- * paper: #fff · brand: #000080 · accent: #b1f296 (golden angle) · display: Manrope · body: Manrope · hero: Stage · nav: floating pill · footer: colophon · signature: TT-Line at dusk in the Warnemünde approach
- * axes: blue/sans/green · posture: Stage · contrast: pass · fold: pass · v2.0.0 */
+ * paper: #fafcfd · brand: #061932 · accent: #efc078 (gold) · display: Manrope · body: Manrope · hero: Stage · nav: floating pill · footer: colophon · signature: TT-Line at dusk in the Warnemünde approach
+ * axes: blue/sans/gold · posture: Stage · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, reserved a separate waterline on phones for the Nils Holgersson. */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -454,16 +454,16 @@ article .page-head h1 { font-size: clamp(1.875rem, 4.6vw, 5rem); line-height: 1.
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --tile: color-mix(in srgb, var(--color-light) 16%, var(--color-dark));
+    --tile: #16365a;
     --alarm: #ff9aae;
-    --color-paper: color-mix(in srgb, var(--color-deep) 40%, var(--color-dark));
-    --color-paper-2: var(--color-deep);
-    --color-ink: color-mix(in srgb, var(--color-light) 10%, var(--white));
-    --color-muted: color-mix(in srgb, var(--color-light) 42%, var(--white));
-    --color-rule: color-mix(in srgb, var(--color-light) 48%, var(--color-dark));
+    --color-paper: #091f36;
+    --color-paper-2: #102b46;
+    --color-ink: #edf5fa;
+    --color-muted: #c3d2e1;
+    --color-rule: #3a526a;
     --color-focus: var(--color-accent);
     --action: var(--color-accent);
     --action-ink: var(--color-accent-ink);
-    --step: var(--color-light);
+    --step: var(--color-accent);
   }
 }
