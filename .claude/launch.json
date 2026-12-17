@@ -4,9 +4,31 @@
     {
       "name": "nvr",
       "runtimeExecutable": "docker",
-      "runtimeArgs": ["compose", "-f", "dev/compose.yaml", "up", "web", "mail"],
+      "runtimeArgs": [
+        "compose",
+        "-f",
+        "dev/compose.yaml",
+        "up",
+        "web",
+        "mail"
+      ],
       "port": 48170,
       "url": "http://127.0.0.1:48170"
+    },
+    {
+      "name": "static",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "48190",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "static"
+      ],
+      "port": 48190,
+      "url": "http://127.0.0.1:48190"
     }
   ]
 }

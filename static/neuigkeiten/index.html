@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neuigkeiten | Nautischer Verein Rostock</title>
+  <meta name="description" content="Neues aus dem Verein und Berichte von vergangenen Veranstaltungen.">
+  <meta name="theme-color" content="#000080">
+  <meta name="color-scheme" content="light">
+  <meta property="og:title" content="Neuigkeiten | Nautischer Verein Rostock">
+  <meta property="og:description" content="Neues aus dem Verein und Berichte von vergangenen Veranstaltungen.">
+  <link rel="icon" href="/assets/kompass.png">
+  <link rel="stylesheet" href="/tokens.css?v=1797523729">
+  <link rel="stylesheet" href="/base.css?v=1797523729">
+  <link rel="stylesheet" href="/style.css?v=1797523729">
+  <script defer src="/site.js?v=1797523729"></script>
+  <script>try{if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-done')}catch(e){}</script>
+</head>
+<body id="anfang">
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <svg class="symbols" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <filter id="reverse-mark" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1 0 0 1 0"/></filter>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+  </svg>
+  <div class="intro" aria-hidden="true">
+    <video class="intro-film" autoplay muted playsinline preload="auto" width="1024" height="876" poster="/assets/intro.webp">
+      <source src="/assets/intro.webm" type="video/webm">
+      <source src="/assets/intro.mp4" type="video/mp4">
+    </video>
+    <img class="intro-logo" src="/assets/kompass.png" width="1200" height="867" alt="">
+    <img class="intro-logo" src="/assets/schriftzug.png" width="3125" height="1875" alt="">
+  </div>
+  <header class="mast">
+    <nav class="bar" aria-label="Hauptnavigation">
+      <a class="brand" href="/" aria-label="Nautischer Verein Rostock e.V., Startseite">
+        <span class="mark"><img src="/assets/kompass.png" width="1200" height="867" alt=""></span>
+        <span class="word"><img src="/assets/schriftzug.png" width="3125" height="1875" alt=""></span>
+      </a>
+      <details class="navigation" open>
+        <summary aria-label="Menü"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></summary>
+        <div class="links">
+          <details class="club">
+            <summary>Der Verein <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <div class="subnav">
+              <a href="/verein/">Über den Verein</a>
+              <a href="/mitgliedschaft/">Mitgliedschaft</a>
+              <a href="/vorstand/">Vorstand</a>
+            </div>
+          </details>
+          <a href="/veranstaltungen/">Veranstaltungen</a>
+          <a href="/neuigkeiten/" aria-current="page">Neuigkeiten</a>
+          <a href="/seemannschaft-lernen/">Seemannschaft</a>
+          <a href="/kontakt/">Kontakt</a>
+        </div>
+      </details>
+      <a class="button join" href="/mitglied-werden/">Mitglied werden <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+  <main id="inhalt">
+    <header class="page-head plain">
+      <div class="container">
+        <h1>Neuigkeiten</h1>
+        <p>Neues aus dem Verein und Berichte von vergangenen Veranstaltungen.</p>
+      </div>
+    </header>
+
+    <section class="container lead-section" aria-label="Neuester Bericht">
+<a class="lead-story" href="/2026/03/28/nautisches-essen-2026/"><img src="/assets/news/nautisches-essen-2026-vortrag.webp" width="1600" height="1200" alt="Ein Redner am Pult, hinter ihm die Folie „Aus dem Logbuch eines Kreuzfahrtkapitäns“"><div><time datetime="2026-03-28">28. März 2026</time><h2>Nautisches Essen 2026</h2><p>Im SILO4 von AIDA Cruises, mit Blick über den Stadthafen, berichtete ein Kreuzfahrtkapitän aus seinem Alltag.</p><b>Bericht lesen <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></b></div></a>
+    </section>
+
+    <section class="journal" aria-labelledby="weitere">
+      <div class="container spread">
+        <div>
+          <h2 id="weitere">Weitere Berichte</h2>
+          <p class="prose">Nachrichten aus der internationalen Seefahrt sammelt der <a href="https://www.ndr.de/nachrichten/info/Schifffahrt,schifffahrt131.html">NDR</a>.</p>
+          <form class="signup" id="newsletter" action="/newsletter/" method="post"><h3>Newsletter</h3><p>Termine und Berichte per E-Mail. Abmelden können Sie sich jederzeit.</p><div class="signup-row"><label class="visually-hidden" for="nl-email">E-Mail-Adresse</label><input id="nl-email" type="email" name="email" autocomplete="email" placeholder="E-Mail-Adresse" required><div class="trap" aria-hidden="true"><label>Dieses Feld bitte leer lassen<input name="website" tabindex="-1" autocomplete="off"></label></div><button class="button" type="submit">Anmelden</button></div><p class="hint">Hinweise zum <a href="/impressum/#datenschutz">Datenschutz</a></p></form>
+        </div>
+        <ul class="news detailed">
+<li><a href="/2026/03/08/studierende-zu-gast-auf-dem-flb-40-3/"><time datetime="2026-03-08">8. März 2026</time><span>Studierende zu Gast auf dem FLB&nbsp;40‑3</span><p>Eine Gruppe der Hochschule Wismar lernte an Bord die Grundlagen für Deck, Maschine und Arbeitssicherheit.</p><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="/2025/09/30/tag-der-offenen-tuer-beim-bsh-rostock-am-03-oktober/"><time datetime="2025-09-30">30. September 2025</time><span>Tag der offenen Tür beim BSH Rostock am 3. Oktober</span><p>Vorträge, Mitmachaktionen und Open Ship auf der Capella und der Deneb.</p><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="/2025/04/25/vortrag-schiffsrecycling/"><time datetime="2025-04-25">25. April 2025</time><span>Vortrag Schiffsrecycling</span><p>Henning Gramann von GSR Services erklärte, warum jedes Schiff einen Abwrackplan braucht.</p><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="/2025/01/06/veranstaltungen-2025/"><time datetime="2025-01-06">6. Januar 2025</time><span>Veranstaltungen 2025</span><p>Das Jahresprogramm steht. Alle Abende sind offen, ob Mitglied oder nicht.</p><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="/2024/12/04/29-schifffahrtskolleg-warnemuende/"><time datetime="2024-12-04">4. Dezember 2024</time><span>29. Schifffahrtskolleg Warnemünde</span><p>Integrierte Brückensysteme, sichere GPS-Navigation und die Zukunft der Verbrennungskraftmaschine.</p><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="/2024/12/03/3-lotsenkonferenz-in-warnemuende/"><time datetime="2024-12-03">3. Dezember 2024</time><span>3. Lotsenkonferenz in Warnemünde</span><p>Lotse studieren, wo geht denn sowas? Der Masterstudiengang Maritime Pilotage ist gestartet.</p><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="/2024/12/03/besuch-aus-monaco/"><time datetime="2024-12-03">3. Dezember 2024</time><span>Besuch aus Monaco</span><p>Dr. Mathias Jonas leitet die International Hydrographic Organization. An unserem Abend erzählte er, wie es dazu kam.</p><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="/2024/10/20/das-feuerloeschboot-40-3-beim-2-rostocker-blaulichttag/"><time datetime="2024-10-20">20. Oktober 2024</time><span>Das Feuerlöschboot 40‑3 beim 2. Rostocker Blaulichttag</span><p>Auf der Haedgehalbinsel konnten Besucher auch das Innere des Traditionsschiffs sehen.</p><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="/2024/09/03/aktionswochen-rostock-maritim-2024/"><time datetime="2024-09-03">3. September 2024</time><span>Aktionswochen Rostock Maritim 2024</span><p>Kostenfreie Veranstaltungen rund um die Schifffahrt, vom 8. September bis 3. Oktober.</p><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="/2024/07/09/vertiefung-des-rostocker-seekanals/"><time datetime="2024-07-09">9. Juli 2024</time><span>Vertiefung des Rostocker Seekanals</span><p>Früher fertig und im Budget: Susan Zimmermann vom WSA Ostsee berichtete über das Bauprojekt.</p><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+<li><a href="/2024/06/21/neue-website/"><time datetime="2024-06-21">21. Juni 2024</time><span>Neue Website</span><p>Der Verein geht mit einem neuen Auftritt online.</p><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="contact">
+        <a class="footer-logo" href="/" aria-label="Nautischer Verein Rostock e.V., Startseite"><img src="/assets/vereinslogo.png" width="3125" height="1875" alt="" loading="lazy"></a>
+        <nav class="footer-links" aria-label="Alle Seiten">
+          <a href="/verein/">Über den Verein</a>
+          <a href="/mitgliedschaft/">Mitgliedschaft</a>
+          <a href="/vorstand/">Vorstand</a>
+          <a href="/veranstaltungen/">Veranstaltungen</a>
+          <a href="/neuigkeiten/" aria-current="page">Neuigkeiten</a>
+          <a href="/seemannschaft-lernen/">Seemannschaft lernen</a>
+        </nav>
+        <div>
+          <h2>Kontakt</h2>
+          <a href="mailto:info@nv-rostock.de">info@nv-rostock.de</a>
+          <a href="/kontakt/">Nachricht schreiben</a>
+          <a href="https://www.instagram.com/nautischer_verein_rostock/">Instagram</a>
+        </div>
+      </div>
+      <div class="legal">
+        <span>© Nautischer Verein Rostock e.V.</span>
+        <a href="/impressum/">Impressum</a>
+        <a href="/impressum/#datenschutz">Datenschutz</a>
+        <a href="/impressum/#bildnachweise">Bildnachweise</a>
+      </div>
+    </div>
+  </footer>
+<script>document.addEventListener("submit",function(e){var f=e.target;if((f.method||"").toLowerCase()!=="post")return;e.preventDefault();var n=document.createElement("div");n.className="form-done";n.setAttribute("role","status");n.innerHTML="<h3>Nur eine Vorschau</h3><p>Hier wird nichts verschickt. Auf nv-rostock.de kommt das Formular direkt beim Verein an.</p>";f.replaceWith(n);});</script></body>
+</html>

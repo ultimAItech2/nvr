@@ -5,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{title}}</title>
   <meta name="description" content="{{description}}">
-  <meta name="theme-color" content="#061932">
+  <meta name="theme-color" content="#000080">
+  <meta name="color-scheme" content="light">
   <meta property="og:title" content="{{title}}">
   <meta property="og:description" content="{{description}}">
   <link rel="icon" href="{{root}}assets/kompass.png">
+  <link rel="stylesheet" href="{{root}}tokens.css?v={{version}}">
+  <link rel="stylesheet" href="{{root}}base.css?v={{version}}">
   <link rel="stylesheet" href="{{root}}style.css?v={{version}}">
   <script defer src="{{root}}site.js?v={{version}}"></script>
+  <script>try{if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-done')}catch(e){}</script>
 </head>
 <body id="anfang">
   <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -22,6 +26,14 @@
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
   </svg>
+  <div class="intro" aria-hidden="true">
+    <video class="intro-film" autoplay muted playsinline preload="auto" width="1024" height="876" poster="{{root}}assets/intro.webp">
+      <source src="{{root}}assets/intro.webm" type="video/webm">
+      <source src="{{root}}assets/intro.mp4" type="video/mp4">
+    </video>
+    <img class="intro-logo" src="{{root}}assets/kompass.png" width="1200" height="867" alt="">
+    <img class="intro-logo" src="{{root}}assets/schriftzug.png" width="3125" height="1875" alt="">
+  </div>
   <header class="mast">
     <nav class="bar" aria-label="Hauptnavigation">
       <a class="brand" href="{{home}}" aria-label="Nautischer Verein Rostock e.V., Startseite">

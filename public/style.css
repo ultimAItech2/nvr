@@ -1,9 +1,7 @@
 /* Hallmark · shape: Marquee Hero · genre: editorial · theme: brand · redesign: full
- * paper: #fafcfd · brand: #061932 · accent: #efc078 (gold) · display: Manrope · body: Manrope · hero: Stage · nav: floating pill · footer: colophon · signature: TT-Line at dusk in the Warnemünde approach
- * axes: blue/sans/gold · posture: Stage · contrast: pass · fold: pass · v2.0.0 */
+ * paper: #ffffff · brand: #000080 · accent: #d4af37 (metallic gold) · display: Manrope · body: Manrope · hero: Stage · nav: floating pill · footer: colophon · signature: TT-Line at dusk in the Warnemünde approach
+ * axes: navy/sans/gold · posture: Stage · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, reserved a separate waterline on phones for the Nils Holgersson. */
-@import url("./tokens.css");
-@import url("./base.css");
 
 html { scroll-behavior: smooth; scroll-padding-top: 112px; }
 .symbols { position: absolute; }
@@ -19,11 +17,15 @@ summary::-webkit-details-marker { display: none; }
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-md);
   min-height: 52px; border-radius: var(--radius-pill); padding: var(--space-sm) var(--space-lg);
   font-weight: 640; font-size: var(--text-md); background: var(--action); color: var(--action-ink);
-  transition: filter var(--dur-micro) var(--ease-out);
+  background-image: var(--action-sheen, none); background-size: 220% 100%; background-position: 0 0;
+  box-shadow: inset 0 1px 0 rgb(255 250 220 / .7), inset 0 -1px 0 rgb(90 60 0 / .35), 0 2px 10px rgb(0 0 40 / .25);
+  transition: filter var(--dur-micro) var(--ease-out), background-position .6s var(--ease-out);
 }
 .button:focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
 .controls button:disabled { background: var(--night); color: var(--quiet); cursor: not-allowed; }
 .button:active { filter: brightness(.9); }
+@media (hover: hover) { .button:hover { background-position: 100% 0; } }
+.mast, .hero, .page-head, .membership, footer, :root { --action-sheen: var(--gold-metal); }
 .mast { position: fixed; top: 24px; inset-inline: 0; margin-inline: auto; width: min(91%, 1560px); z-index: 10; }
 .bar, .links, .brand, .club summary, .horizon, .controls, .location, .progress { display: flex; align-items: center; }
 .bar {
@@ -79,13 +81,13 @@ summary::-webkit-details-marker { display: none; }
 .progress { font-variant-numeric: tabular-nums; gap: var(--space-md); font-size: var(--text-sm); margin-left: var(--space-sm); color: var(--quiet); }
 .progress b { font-weight: 640; color: var(--white); }
 .progress span { width: 86px; height: 2px; background: var(--line); }
-.progress span::after { content: ""; display: block; width: calc(100% / 3); height: 100%; background: var(--color-accent); transform: translateX(var(--offset, 0%)); transition: transform .3s var(--ease-out); }
+.progress span::after { content: ""; display: block; width: calc(100% / 3); height: 100%; background: var(--gold-metal); transform: translateX(var(--offset, 0%)); transition: transform .3s var(--ease-out); }
 .location { gap: var(--space-xs); color: var(--mist); font-size: .9375rem; font-weight: 520; }
-.location .icon { color: var(--color-accent); width: 18px; }
+.location .icon { color: var(--gold-bright); width: 18px; }
 
 @media (hover: hover) and (pointer: fine) {
   .button:hover { filter: brightness(1.1); }
-  .links :is(a,summary):hover { color: var(--color-accent); }
+  .links :is(a,summary):hover { color: var(--gold-bright); }
   .controls button:hover { background: var(--white); color: var(--night); }
 }
 @media (max-width: 75rem) {
@@ -101,7 +103,7 @@ summary::-webkit-details-marker { display: none; }
   .join { margin-left: auto; }
   .navigation { order: 1; }
   .navigation > summary { width: 44px; height: 44px; display: grid; place-items: center; }
-  .navigation[open] > summary { color: var(--color-accent); }
+  .navigation[open] > summary { color: var(--gold-bright); }
   .links {
     position: absolute; top: calc(100% + 8px); inset-inline-end: 0; width: min(100%, 360px);
     display: block; padding: var(--space-md) var(--space-lg); background: var(--bar-blue); border: 1px solid var(--line);
@@ -246,7 +248,7 @@ footer { color: var(--white); background: var(--abyss); padding-block: var(--spa
 .backdrop { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 60%; height: 100%; object-fit: cover; mask-image: linear-gradient(90deg, var(--clear), var(--night) 52%); }
 .backdrop.ferry { object-position: 100% 50%; width: 54%; }
 .page-head:has(.backdrop)::before { content: ""; position: absolute; inset: 0 0 auto; height: 190px; z-index: -1; background: linear-gradient(var(--shade), var(--clear)); }
-.links [aria-current], .club:has([aria-current]) > summary { box-shadow: inset 0 -2px var(--color-accent); }
+.links [aria-current], .club:has([aria-current]) > summary { background: var(--gold-metal) bottom / 100% 2px no-repeat; }
 .footer-links [aria-current] { color: var(--quiet); }
 .join[aria-current] { box-shadow: 0 0 0 3px var(--bar-blue), 0 0 0 5px var(--color-accent); }
 
@@ -281,7 +283,12 @@ main h3 { font-size: clamp(1.125rem, 1.5vw, 1.5rem); letter-spacing: -.02em; lin
 .board li:first-child { grid-column: 1 / -1; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap-columns) clamp(32px, 5vw, 96px); align-items: end; padding-bottom: clamp(44px, 4vw, 72px); border-bottom: 1px solid var(--color-rule); }
 .portrait { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: var(--tile, var(--color-deep)); }
 .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.portrait.initials { display: grid; place-items: center; color: var(--color-accent); font-size: clamp(2.25rem, 4vw, 4rem); font-weight: 520; letter-spacing: -.02em; box-shadow: inset 0 0 0 1px var(--line); }
+.portrait.initials { display: grid; place-items: center; color: var(--gold-bright); font-size: clamp(2.25rem, 4vw, 4rem); font-weight: 520; letter-spacing: -.02em; box-shadow: inset 0 0 0 1px var(--line); }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  /* Gold initials: the sheen runs through the letters, the tile stays behind them */
+  .portrait.initials { background: var(--gold-metal), var(--tile, var(--color-deep)); -webkit-background-clip: text, border-box; background-clip: text, border-box; color: transparent;
+    background-size: 72% 42%, auto; background-position: center; background-repeat: no-repeat; }
+}
 .board .role { margin-top: var(--space-lg); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--color-muted); }
 .board h2 { margin-top: var(--space-xs); font-size: clamp(1.25rem, 1.55vw, 1.625rem); line-height: 1.25; letter-spacing: -.02em; font-weight: 600; text-wrap: balance; }
 .board h2 small { display: block; margin-bottom: var(--space-3xs); font-size: var(--text-sm); font-weight: 500; letter-spacing: 0; color: var(--color-muted); }
@@ -452,18 +459,12 @@ article .page-head h1 { font-size: clamp(1.875rem, 4.6vw, 5rem); line-height: 1.
   .board h2 { font-size: 1.125rem; }
   .board .role { margin-top: var(--space-md); font-size: .6875rem; letter-spacing: .08em; }
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --tile: #16365a;
-    --alarm: #ff9aae;
-    --color-paper: #091f36;
-    --color-paper-2: #102b46;
-    --color-ink: #edf5fa;
-    --color-muted: #c3d2e1;
-    --color-rule: #3a526a;
-    --color-focus: var(--color-accent);
-    --action: var(--color-accent);
-    --action-ink: var(--color-accent-ink);
-    --step: var(--color-accent);
-  }
-}
+
+/* Opening: the club's logo film plays on its navy, then compass and lettering sail into the bar */
+.intro { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #000080; pointer-events: none; animation: intro-out .5s 7s both; }
+.intro-film { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(max(100vw, 116.9vh), 120.4vw); max-width: none; height: auto; aspect-ratio: 1024 / 876; }
+.intro-logo { position: absolute; left: 0; top: 0; max-width: none; opacity: 0; filter: url(#reverse-mark); transform-origin: 0 0; }
+html:not(.intro-done) .mast :is(.mark, .word) img { animation: intro-hold 7.2s backwards; }
+.intro-done .intro { display: none; }
+@keyframes intro-hold { 0%, 99.9% { opacity: 0; } }
+@keyframes intro-out { to { opacity: 0; visibility: hidden; } }

@@ -47,6 +47,12 @@ The database starts with the content of the previous website (board, events, rep
 
 To start over, stop the server and delete `data/nvr.sqlite` and `data/key`.
 
+## Static pages on Vercel
+
+    bash dev/build-static.sh / static
+
+Writes the public pages into `static/` with root links; `vercel.json` serves that folder without a build step. Forms show a note instead of sending until the backend runs on Vercel. Rebuild and commit `static/` after every change to the site.
+
 ## Static preview on GitHub Pages
 
     bash dev/build-static.sh

@@ -1,13 +1,13 @@
 ---
 name: Nautischer Verein Rostock e.V.
-description: Light lettering and warm gold over the Warnemünde approach at night.
+description: White lettering and metallic gold on the club navy #000080.
 colors:
-  main: "#057cb3"
-  accent: "#efc078"
-  light: "#7d93aa"
-  dark: "#061932"
-  deep: "#0e2643"
-  white: "#f9fcff"
+  main: "#000080"
+  accent: "#d4af37"
+  light: "#7373b3"
+  dark: "#000080"
+  deep: "#0d0d8f"
+  white: "#ffffff"
 typography:
   display:
     fontFamily: "Manrope, sans-serif"
@@ -131,25 +131,26 @@ Below the waterline, generous margins and fine rules give reports and figures ro
 
 ## Colors
 
-Night navy with a warm gold accent and cool blue-grey neutrals, taken over from the earlier ChatGPT version of the site. `public/tokens.css` defines them; the admin area (`public/admin/admin.css`) and the newsletter e-mail (`app/mail.php`) use the same values.
+The brand guide sets two colours, navy #000080 and white; metallic gold is kept as the accent. Every neutral is a tint or shade of the navy. `public/tokens.css` defines them; the admin area (`public/admin/admin.css`) and the newsletter e-mail (`app/mail.php`) use the same values.
 
 | Role | Hex | Use |
 |---|---|---|
-| `night` / `dark` | #061932 | Page headers, membership section, footer |
-| `bar-blue` / `deep` | #0e2643 | Navigation bar, portrait tiles, admin primary buttons |
-| `abyss` | #031125 | Deepest shade in the hero |
-| `accent` (gold) | #efc078 | Buttons with `accent-ink` #102137, current page, initials, highlights on dark |
-| `ink` | #081f3a | Text on light surfaces |
-| `muted` | #475b70 | Secondary text |
-| `paper` / `paper-2` | #fafcfd / #eef4f7 | Light backgrounds |
-| `rule` | #c9d6df | Hairlines |
-| `main` / `focus` | #057cb3 | Focus outlines and step numbers on light surfaces |
-| `light` | #7d93aa | Field outlines (3:1 on white) |
-| `mist`, `quiet` | #e1eaf5, #becbdc | Light text on dark surfaces |
+| `night` / `dark` | #000080 | Page headers, membership section, footer |
+| `bar-blue` / `deep` | #0d0d8f | Navigation bar, portrait tiles, admin primary buttons |
+| `abyss` | #000050 | Deepest shade in the hero |
+| `accent` (gold) | #d4af37 | Buttons with `accent-ink` #000080, current page, initials, highlights on dark |
+| `ink` | #00004d | Text on light surfaces |
+| `muted` | #4d4d80 | Secondary text |
+| `paper` / `paper-2` | #ffffff / #f0f0f8 | Light backgrounds |
+| `rule` | #d1d1e8 | Hairlines |
+| `main` / `focus` | #000080 | Focus outlines and step numbers on light surfaces |
+| `light` | #7373b3 | Field outlines (4.3:1 on white) |
+| `mist`, `quiet` | #e4e4f5, #c2c2e0 | Light text on dark surfaces |
 
-- Buttons are gold with dark ink everywhere (9.6:1). Gold as text works only on navy (10.5:1), never on white.
+- Gold is metallic, never flat on large surfaces: `--gold-metal` (a sheen from #b8912f through #fff0b0) fills buttons, the image progress bar, the current-page underline and initials; the sheen slides across a button on hover. Thin lines and small icons use `--gold-bright` #e8c766.
+- Buttons are gold with navy ink everywhere (7.6:1). Gold as text works only on navy (7.6:1), never on white (2.1:1).
 - Supporting links keep the colour of the surrounding text with an underline.
-- Dark mode (end of `public/style.css`): paper #091f36, paper-2 #102b46, ink #edf5fa, muted #c3d2e1, rule #3a526a, focus gold.
+- Light mode only: the site sets `color-scheme: light` and ignores the visitor's dark-mode preference. Navy sections carry the dark moments.
 
 ## Typography
 
@@ -178,6 +179,7 @@ Reserve full rounding for the bar and actions. Use circles for image controls an
 
 ## Components
 
+- **Opening** plays the club's logo film (`assets/intro.webm` / `.mp4`, made from the supplied GIF) once per browser session on the brand navy. When it ends, the compass and the lettering take the film's place and glide into the bar's brand. Skipped when the visitor prefers reduced motion; it clears itself after seven seconds if scripts fail.
 - **Navigation** floats 24px from the top on desktop. Keep the brand left and the joining action right. Links turn gold on hover. The current page carries a gold underline. Escape closes the innermost open menu and restores focus.
 - **Actions** pair a label with an arrow. The application, header and discovery links have minimum desktop heights of 52px, 48px and 54px respectively. Brighten on hover, darken on press and inset a 3px focus outline.
 - **Image controls** step through views manually with buttons or left and right arrow keys. The location updates with the scene. The rings fill white on hover. At 40rem hide the counter and shrink controls to 44px.

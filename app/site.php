@@ -79,7 +79,7 @@ function page(string $section, string $title, string $description, string $conte
     $html = strtr(file_get_contents(APP . '/views/site/_layout.html'), [
         '{{title}}' => e($title === CLUB ? $title : "$title | Nautischer Verein Rostock"), '{{description}}' => e($description),
         '{{content}}' => $content, '{{tail}}' => $section === '' && !$inside ? file_get_contents(APP . '/views/site/_pretext.html') : '',
-        '{{home}}' => '/', '{{root}}' => '/', '{{version}}' => (string) filemtime(PUB . '/style.css'),
+        '{{home}}' => '/', '{{root}}' => '/', '{{version}}' => (string) max(array_map('filemtime', [PUB . '/tokens.css', PUB . '/base.css', PUB . '/style.css', PUB . '/site.js'])),
     ]);
     $html = str_replace('FLB 40‑3', 'FLB&nbsp;40‑3', $html);
     if ($section !== '') {

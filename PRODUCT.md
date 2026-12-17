@@ -17,7 +17,7 @@ Introduce the Nautischer Verein Rostock e.V., help people find meetings and trai
 The contact and membership forms store requests on the club's server and notify info@nv-rostock.de without personal details. Newsletter sign-up uses double opt-in. Public pages set no cookies. Page and report addresses match the previous website, so existing links keep working. Statutes, reports and photographs are stored locally. No invented upcoming events or membership claims.
 
 ## Brand Commitments
-Night navy #061932 with a gold accent #efc078, as in the earlier ChatGPT version. Font Manrope. Use the supplied customcolor compass and wordmark. TT-Line ferry, newest local ultimAItech hero as reference. No Inter or Montserrat.
+Brand navy #000080 and white from the branding guidelines, with metallic gold #d4af37 as the accent. Font Manrope. Use the supplied customcolor compass and wordmark. TT-Line ferry, newest local ultimAItech hero as reference. No Inter or Montserrat.
 
 ## Evidence on Hand
 https://nv-rostock.de/ and its German navigation, public articles and fees. The supplied marks are in public/assets/. Source credits and generation notes in SOURCES.md.

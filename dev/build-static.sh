@@ -11,6 +11,8 @@ SITE=http://127.0.0.1:48170
 curl -sf -o /dev/null "$SITE/" || { echo "Start the local server first: docker compose -f dev/compose.yaml up -d web mail"; exit 1; }
 rm -rf "$OUT" && mkdir -p "$OUT"
 wget -q -r -l inf -nH -e robots=off --reject-regex '/(admin|newsletter)(/|$)' -P "$OUT" "$SITE/" || true
+# The crawl does not follow <video><source>, so fetch the opening film directly.
+for f in intro.webm intro.mp4 intro.webp; do curl -sf -o "$OUT/assets/$f" "$SITE/assets/$f"; done
 python3 - "$OUT" "$BASE" <<'PY'
 import pathlib, re, sys
 out, base = pathlib.Path(sys.argv[1]), sys.argv[2]
