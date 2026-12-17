@@ -1,26 +1,30 @@
 :root {
-  /* Palette of the earlier ChatGPT version: night navy, gold accent, cool blue-grey neutrals. */
-  --color-main: #057cb3;
-  --color-accent: #efc078;
-  --color-light: #7d93aa;
-  --color-dark: #061932;
-  --color-deep: #0e2643;
-  --white: #f9fcff;
-  --color-paper: #fafcfd;
-  --color-paper-2: #eef4f7;
-  --color-ink: #081f3a;
-  --color-muted: #475b70;
-  --color-rule: #c9d6df;
-  --color-accent-ink: #102137;
-  --color-focus: #057cb3;
-  --night: #061932;
-  --abyss: #031125;
-  --bar-blue: #0e2643;
-  --mist: #e1eaf5;
-  --quiet: #becbdc;
-  --line: rgb(230 244 255 / .25);
-  --ring: rgb(245 250 255 / .64);
-  --shade: rgb(5 23 46 / .35);
+  color-scheme: light;
+  /* Brand palette: navy #000080 and white, with metallic gold #d4af37 as the accent. Every other tone is a tint or shade of the navy. */
+  --color-main: #000080;
+  --color-accent: #d4af37;
+  /* Metallic gold: a flat colour cannot shine, so surfaces and large figures take this sheen; the darkest stop keeps navy text above 5:1. */
+  --gold-bright: #e8c766;
+  --gold-metal: linear-gradient(115deg, #b8912f 0%, #e6c55e 20%, #fff0b0 36%, #d4af37 50%, #b8912f 66%, #ebcf72 84%, #c99a2e 100%);
+  --color-light: #7373b3;
+  --color-dark: #000080;
+  --color-deep: #0d0d8f;
+  --white: #ffffff;
+  --color-paper: #ffffff;
+  --color-paper-2: #f0f0f8;
+  --color-ink: #00004d;
+  --color-muted: #4d4d80;
+  --color-rule: #d1d1e8;
+  --color-accent-ink: #000080;
+  --color-focus: #000080;
+  --night: #000080;
+  --abyss: #000050;
+  --bar-blue: #0d0d8f;
+  --mist: #e4e4f5;
+  --quiet: #c2c2e0;
+  --line: rgb(255 255 255 / .25);
+  --ring: rgb(255 255 255 / .64);
+  --shade: rgb(0 0 64 / .35);
   --clear: transparent;
   --action: var(--color-accent);
   --action-ink: var(--color-accent-ink);

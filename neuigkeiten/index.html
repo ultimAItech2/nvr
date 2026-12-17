@@ -6,12 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Neuigkeiten | Nautischer Verein Rostock</title>
   <meta name="description" content="Neues aus dem Verein und Berichte von vergangenen Veranstaltungen.">
-  <meta name="theme-color" content="#061932">
+  <meta name="theme-color" content="#000080">
+  <meta name="color-scheme" content="light">
   <meta property="og:title" content="Neuigkeiten | Nautischer Verein Rostock">
   <meta property="og:description" content="Neues aus dem Verein und Berichte von vergangenen Veranstaltungen.">
   <link rel="icon" href="/nvr/assets/kompass.png">
-  <link rel="stylesheet" href="/nvr/style.css?v=1797450675">
-  <script defer src="/nvr/site.js?v=1797450675"></script>
+  <link rel="stylesheet" href="/nvr/tokens.css?v=1797523729">
+  <link rel="stylesheet" href="/nvr/base.css?v=1797523729">
+  <link rel="stylesheet" href="/nvr/style.css?v=1797523729">
+  <script defer src="/nvr/site.js?v=1797523729"></script>
+  <script>try{if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-done')}catch(e){}</script>
 </head>
 <body id="anfang">
   <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -23,6 +27,14 @@
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
   </svg>
+  <div class="intro" aria-hidden="true">
+    <video class="intro-film" autoplay muted playsinline preload="auto" width="1024" height="876" poster="/nvr/assets/intro.webp">
+      <source src="/nvr/assets/intro.webm" type="video/webm">
+      <source src="/nvr/assets/intro.mp4" type="video/mp4">
+    </video>
+    <img class="intro-logo" src="/nvr/assets/kompass.png" width="1200" height="867" alt="">
+    <img class="intro-logo" src="/nvr/assets/schriftzug.png" width="3125" height="1875" alt="">
+  </div>
   <header class="mast">
     <nav class="bar" aria-label="Hauptnavigation">
       <a class="brand" href="/nvr/" aria-label="Nautischer Verein Rostock e.V., Startseite">
