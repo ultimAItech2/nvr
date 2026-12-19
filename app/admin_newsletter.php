@@ -141,7 +141,7 @@ function newsletter_send(string $id): void
         if ($action === 'start' && $letter['status'] === 'entwurf') {
             db()->beginTransaction();
             foreach (newsletter_recipients($letter['audience']) as $email => $token) {
-                query('INSERT OR IGNORE INTO deliveries (newsletter_id, email, token) VALUES (?, ?, ?)', [$id, $email, $token]);
+                query('INSERT INTO deliveries (newsletter_id, email, token) VALUES (?, ?, ?) ON CONFLICT DO NOTHING', [$id, $email, $token]);
             }
             update('newsletters', (int) $id, ['status' => 'sendet']);
             db()->commit();
@@ -175,12 +175,13 @@ function newsletter_send(string $id): void
 function send_batch(array $letter): void
 {
     @set_time_limit(120);
-    db()->exec('BEGIN IMMEDIATE');
-    $batch = rows("SELECT * FROM deliveries WHERE newsletter_id = ? AND status = 'wartet' ORDER BY id LIMIT " . BATCH, [$letter['id']]);
+    // SQLite locks the whole file; Postgres locks the claimed rows and skips rows another tab holds.
+    is_pg() ? db()->beginTransaction() : db()->exec('BEGIN IMMEDIATE');
+    $batch = rows("SELECT * FROM deliveries WHERE newsletter_id = ? AND status = 'wartet' ORDER BY id LIMIT " . BATCH . (is_pg() ? ' FOR UPDATE SKIP LOCKED' : ''), [$letter['id']]);
     foreach ($batch as $d) {
         update('deliveries', (int) $d['id'], ['status' => 'unterwegs', 'at' => time()]);
     }
-    db()->exec('COMMIT');
+    is_pg() ? db()->commit() : db()->exec('COMMIT');
     foreach ($batch as $d) {
         try {
             send_newsletter_mail($letter, $d['email'], $d['token']);

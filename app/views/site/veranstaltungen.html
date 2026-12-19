@@ -2,20 +2,30 @@
       <img class="backdrop" src="{{root}}assets/news/lotsenkonferenz-saal.webp" width="1600" height="1200" alt="" fetchpriority="high">
       <div class="container">
         <h1>Veranstaltungen</h1>
-        <p>Vorträge, Unternehmensbesuche und Ausfahrten. Die meisten Termine sind offen für alle nautisch Interessierten, ob Mitglied oder nicht.</p>
+        <p>Vorträge, Unternehmensbesuche und Ausfahrten in Rostock und Umgebung: das Programm des Vereins und alles, was schon war.</p>
       </div>
     </header>
 
-    <section class="container spread" aria-labelledby="kommend">
-      <h2 id="kommend">Nächste Termine</h2>
-      <div>{{events_upcoming}}
-        {{newsletter_form}}</div>
+    <section class="container programme" aria-labelledby="kommend">
+      <div class="programme-main">
+        <h2 id="kommend">Nächste Termine</h2>
+        {{events_upcoming}}
+      </div>
+      <aside class="programme-side" aria-label="Teilnahme und Newsletter">
+        <div class="guest-note">
+          <h3>Gäste willkommen</h3>
+          <p>Die meisten Termine sind offen für alle nautisch Interessierten, ob Mitglied oder nicht. Veranstaltungen für Mitglieder sind als solche gekennzeichnet.</p>
+        </div>
+        {{newsletter_form}}
+      </aside>
     </section>
 
     <section class="journal" aria-labelledby="rueckblick">
       <div class="container archive">
-        <h2 id="rueckblick">Rückblick</h2>
-        <p class="prose">Unser Programm seit Herbst 2024, so wie es angekündigt war.</p>
+        <div class="archive-head">
+          <h2 id="rueckblick">Rückblick</h2>
+          <p class="prose">Unser Programm seit Herbst 2024, so wie es angekündigt war.</p>
+        </div>
 {{events_archive}}
       </div>
     </section>

@@ -10,14 +10,16 @@
     </section>
 
     <section class="journal" aria-labelledby="weitere">
-      <div class="container spread">
-        <div>
-          <h2 id="weitere">Weitere Berichte</h2>
-          <p class="prose">Nachrichten aus der internationalen Seefahrt sammelt der <a href="https://www.ndr.de/nachrichten/info/Schifffahrt,schifffahrt131.html">NDR</a>.</p>
-          {{newsletter_form}}
-        </div>
-        <ul class="news detailed">
+      <div class="container news-archive">
+        <h2 id="weitere">Weitere Berichte</h2>
 {{news_archive}}
-        </ul>
       </div>
+    </section>
+
+    <section class="container news-signup" aria-labelledby="dranbleiben">
+      <div>
+        <h2 id="dranbleiben">Nichts verpassen</h2>
+        <p class="prose">Neue Berichte und Termine schicken wir Ihnen per E‑Mail. Nachrichten aus der internationalen Seefahrt sammelt der <a href="https://www.ndr.de/nachrichten/info/Schifffahrt,schifffahrt131.html">NDR</a>.</p>
+      </div>
+      {{newsletter_form}}
     </section>

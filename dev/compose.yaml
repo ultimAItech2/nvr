@@ -20,6 +20,22 @@ services:
       NVR_DATA: /tmp/nvr-test
     volumes: ["..:/site"]
     tmpfs: ["/tmp"]
+  # Same test with Postgres instead of SQLite, as on Vercel: SVC=test-pg bash tests/smoke.sh
+  test-pg:
+    build: .
+    user: "${UID:-1000}:${GID:-1000}"
+    ports: ["127.0.0.1:48173:8080"]
+    environment:
+      NVR_MAIL: smtp://mail:1025
+      NVR_DATA: /tmp/nvr-test
+      NVR_DATABASE_URL: postgres://nvr:nvr@pg:5432/nvr
+    volumes: ["..:/site"]
+    tmpfs: ["/tmp"]
+    depends_on: [pg]
+  pg:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: nvr, POSTGRES_PASSWORD: nvr, POSTGRES_DB: nvr }
+    tmpfs: ["/var/lib/postgresql/data"]
   mail:
     image: axllent/mailpit:latest
     ports: ["127.0.0.1:48171:8025"]

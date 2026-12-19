@@ -10,7 +10,7 @@ const IDLE = 7200; // signed out after two hours without activity
 
 function admin(string $path): void
 {
-    header("Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; style-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'");
+    header("Content-Security-Policy: default-src 'self'; img-src 'self' data: blob: https://*.public.blob.vercel-storage.com; style-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'");
     header('Cache-Control: no-store');
     header('X-Robots-Tag: noindex, nofollow');
     start_session();
@@ -77,8 +77,58 @@ function start_session(): void
     session_set_cookie_params(['path' => '/admin', 'httponly' => true, 'samesite' => 'Strict', 'secure' => is_https()]);
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');
+    if (is_pg()) {
+        session_set_save_handler(new DatabaseSessions(), true);
+    }
     session_start();
     $_SESSION['csrf'] ??= token();
+}
+
+/** Sessions in the database, for hosts where each request may run on a fresh machine (Vercel). */
+final class DatabaseSessions implements SessionHandlerInterface, SessionUpdateTimestampHandlerInterface
+{
+    public function open(string $path, string $name): bool
+    {
+        return true;
+    }
+
+    public function close(): bool
+    {
+        return true;
+    }
+
+    public function read(string $id): string|false
+    {
+        return (string) value('SELECT data FROM sessions WHERE id = ? AND at > ?', [hash('sha256', $id), time() - IDLE]);
+    }
+
+    public function write(string $id, string $data): bool
+    {
+        query('INSERT INTO sessions (id, data, at) VALUES (?, ?, ?) ON CONFLICT (id) DO UPDATE SET data = excluded.data, at = excluded.at', [hash('sha256', $id), $data, time()]);
+        return true;
+    }
+
+    public function destroy(string $id): bool
+    {
+        query('DELETE FROM sessions WHERE id = ?', [hash('sha256', $id)]);
+        return true;
+    }
+
+    public function gc(int $max_lifetime): int|false
+    {
+        return query('DELETE FROM sessions WHERE at < ?', [time() - max($max_lifetime, IDLE)])->rowCount();
+    }
+
+    /** Strict mode: an id the server did not hand out is replaced by a new one. */
+    public function validateId(string $id): bool
+    {
+        return (bool) value('SELECT 1 FROM sessions WHERE id = ? AND at > ?', [hash('sha256', $id), time() - IDLE]);
+    }
+
+    public function updateTimestamp(string $id, string $data): bool
+    {
+        return $this->write($id, $data);
+    }
 }
 
 function current_user(): ?array
@@ -138,14 +188,18 @@ function password_problem(string $password, string $repeat): string
 
 function setup(bool $post): void
 {
+    // Where files are not kept (Vercel) the code comes from the environment variable NVR_SETUP_CODE.
     $file = data_dir() . '/einrichtungscode.txt';
-    if (!is_file($file)) {
+    $code = strtoupper(trim((string) getenv('NVR_SETUP_CODE')));
+    if ($code === '' && !is_file($file)) {
         file_put_contents($file, strtoupper(substr(token(), 0, 12)) . "\n", LOCK_EX);
         chmod($file, 0600);
     }
+    $code = $code ?: trim(file_get_contents($file));
+    $where = getenv('NVR_SETUP_CODE') ? 'in der Umgebungsvariablen <code>NVR_SETUP_CODE</code> des Vercel-Projekts' : 'auf dem Server in der Datei <code>data/einrichtungscode.txt</code>';
     $error = '';
     if ($post) {
-        $error = !hash_equals(trim(file_get_contents($file)), strtoupper(line('code'))) ? 'Der Einrichtungscode stimmt nicht.'
+        $error = strlen($code) < 12 || !hash_equals($code, strtoupper(line('code'))) ? 'Der Einrichtungscode stimmt nicht.'
             : (!is_email(line('email')) ? 'Bitte geben Sie eine gültige E-Mail-Adresse ein.'
             : (line('name') === '' ? 'Bitte geben Sie Ihren Namen ein.' : password_problem(post('password', 200), post('repeat', 200))));
         if (!$error && throttled('setup', 10, 3600)) {
@@ -155,7 +209,7 @@ function setup(bool $post): void
         if (!$error) {
             $id = insert('users', ['email' => line('email'), 'name' => line('name'), 'role' => 'admin', 'session_key' => token(),
                 'password_hash' => password_hash(post('password', 200), PASSWORD_DEFAULT), 'created_at' => now()]);
-            unlink($file);
+            @unlink($file);
             sign_in(row('SELECT * FROM users WHERE id = ?', [$id]));
             log_activity('Verwaltungsbereich eingerichtet');
             flash('Willkommen. Ihr Zugang ist eingerichtet.');
@@ -163,7 +217,7 @@ function setup(bool $post): void
         }
     }
     admin_page('Verwaltung einrichten', ($error ? '<p class="alert bad" role="alert">' . e($error) . '</p>' : '')
-        . '<p>Legen Sie den ersten Zugang an. Den Einrichtungscode finden Sie auf dem Server in der Datei <code>data/einrichtungscode.txt</code>. Er gilt nur für diesen ersten Zugang.</p>'
+        . '<p>Legen Sie den ersten Zugang an. Den Einrichtungscode finden Sie ' . $where . '. Er gilt nur für diesen ersten Zugang.</p>'
         . '<form method="post" class="stack">' . csrf() . field('Einrichtungscode', 'code', '', 'required autocomplete="off"') . field('Ihr Name', 'name', line('name'), 'required autocomplete="name"')
         . field('E-Mail-Adresse', 'email', line('email'), 'type="email" required autocomplete="email"') . password_fields() . '<button class="btn primary">Zugang anlegen</button></form>', bare: true);
 }
@@ -373,26 +427,30 @@ function dashboard(array $user): void
     $cards = '';
     if ($admin) {
         $open = (int) value("SELECT count(*) FROM requests WHERE status = 'neu'");
-        $cards .= stat_card('/admin/anfragen', 'Neue Anfragen', (string) $open, $open ? 'warten auf Bearbeitung' : 'alles erledigt', $open ? 'attention' : '');
-        $cards .= stat_card('/admin/mitglieder', 'Mitglieder', (string) value("SELECT count(*) FROM members WHERE status = 'aktiv'"), 'aktiv');
+        $cards .= stat_card('/admin/anfragen', 'Neue Anfragen', (string) $open, $open ? 'warten auf Bearbeitung' : 'alles erledigt', $open ? 'attention' : '', 'inbox');
+        $cards .= stat_card('/admin/mitglieder', 'Mitglieder', (string) value("SELECT count(*) FROM members WHERE status = 'aktiv'"), 'aktiv', '', 'people');
     }
-    $cards .= stat_card('/admin/newsletter', 'Newsletter-Empfänger', (string) count(newsletter_recipients('newsletter')), 'Mitglieder und Abonnenten');
-    $cards .= stat_card('/admin/termine', 'Nächster Termin', $next ? short_date($next['date']) : '–', $next ? $next['title'] : 'Kein Termin angekündigt');
-    $body = "<div class=\"stats\">$cards</div>";
+    $cards .= stat_card('/admin/newsletter', 'Newsletter-Empfänger', (string) count(newsletter_recipients('newsletter')), 'Mitglieder und Abonnenten', '', 'mail');
+    $cards .= stat_card('/admin/termine', 'Nächster Termin', $next ? short_date($next['date']) : '–', $next ? $next['title'] : 'Kein Termin angekündigt', '', 'calendar');
+    $quick = ['/admin/termine/neu' => ['Termin anlegen', 'calendar'], '/admin/berichte/neu' => ['Bericht schreiben', 'news'], '/admin/newsletter/neu' => ['Newsletter schreiben', 'mail']];
+    if ($admin) {
+        $quick['/admin/mitglieder/neu'] = ['Mitglied eintragen', 'people'];
+    }
+    $body = "<div class=\"stats\">$cards</div><nav class=\"quick\" aria-label=\"Schnellzugriff\">" . implode('', array_map(fn($href, $q) => "<a href=\"$href\">" . admin_icon($q[1]) . '<span>' . $q[0] . '</span>' . admin_icon('plus') . '</a>', array_keys($quick), $quick)) . '</nav><div class="dash">';
     if ($admin) {
         $latest = rows("SELECT * FROM requests ORDER BY CASE status WHEN 'neu' THEN 0 ELSE 1 END, id DESC LIMIT 6");
         $body .= '<section class="panel"><div class="panel-head"><h2>Letzte Anfragen</h2><a href="/admin/anfragen">Alle Anfragen</a></div>' . ($latest ? requests_table($latest) : '<p class="empty">Noch keine Anfragen.</p>') . '</section>';
     }
     $log = rows('SELECT * FROM activity' . ($admin ? '' : ' WHERE private = 0') . ' ORDER BY id DESC LIMIT 8');
     $body .= '<section class="panel"><div class="panel-head"><h2>Zuletzt geändert</h2></div>' . ($log ? '<ul class="log">' . implode('', array_map(fn($a) => '<li><time>' . e(date('d.m. H:i', strtotime($a['at'])))
-        . '</time><span>' . e($a['text']) . '</span><small>' . e($a['user_name']) . '</small></li>', $log)) . '</ul>' : '<p class="empty">Noch keine Änderungen.</p>') . '</section>';
+        . '</time><span>' . e($a['text']) . '</span><small>' . e($a['user_name']) . '</small></li>', $log)) . '</ul>' : '<p class="empty">Noch keine Änderungen.</p>') . '</section></div>';
     $hour = (int) date('G');
     admin_page(($hour < 11 ? 'Moin' : ($hour < 18 ? 'Hallo' : 'Guten Abend')) . ', ' . explode(' ', $user['name'])[0], $body);
 }
 
-function stat_card(string $href, string $label, string $number, string $note, string $class = ''): string
+function stat_card(string $href, string $label, string $number, string $note, string $class = '', string $icon = ''): string
 {
-    return "<a class=\"stat $class\" href=\"$href\"><span>" . e($label) . '</span><strong>' . e($number) . '</strong><small>' . e($note) . '</small></a>';
+    return "<a class=\"stat $class\" href=\"$href\">" . ($icon ? '<i class="stat-icon">' . admin_icon($icon) . '</i>' : '') . '<span>' . e($label) . '</span><strong>' . e($number) . '</strong><small>' . e($note) . '</small></a>';
 }
 
 /* ---------- accounts ---------- */

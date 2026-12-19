@@ -13,3 +13,6 @@ archive/
 !public/uploads/*/.gitkeep
 # Static preview, built by dev/build-static.sh
 static-preview/
+.vercel
+.env*
+out/

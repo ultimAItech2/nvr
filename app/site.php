@@ -110,7 +110,7 @@ function all_news(): array
 
 function img(array $image, bool $lazy = true): string
 {
-    return '<img src="/' . e($image['file']) . "\" width=\"$image[width]\" height=\"$image[height]\" alt=\"" . e($image['alt']) . '"' . ($lazy ? ' loading="lazy"' : '') . '>';
+    return '<img src="' . e(media($image['file'])) . "\" width=\"$image[width]\" height=\"$image[height]\" alt=\"" . e($image['alt']) . '"' . ($lazy ? ' loading="lazy"' : '') . '>';
 }
 
 function news_rows(array $items, bool $teaser = false): string
@@ -124,9 +124,49 @@ function block_news_latest(): string
     return news_rows(array_slice(all_news(), 0, 3));
 }
 
+function block_news_cards(): string
+{
+    return implode('', array_map('news_card', array_slice(all_news(), 0, 3)));
+}
+
+/** First picture of every report, keyed by report id. */
+function news_covers(): array
+{
+    static $covers;
+    if ($covers === null) {
+        $covers = [];
+        foreach (rows('SELECT * FROM news_images ORDER BY news_id, position') as $image) {
+            $covers[$image['news_id']] ??= $image;
+        }
+    }
+    return $covers;
+}
+
+function news_card(array $item): string
+{
+    $image = news_covers()[$item['id']] ?? null;
+    $tall = $image && $image['height'] > $image['width'];
+    $cover = $image
+        ? '<div class="card-cover' . ($tall ? ' poster' : '') . '">' . img($image) . '</div>'
+        : '<div class="card-cover plain" aria-hidden="true"><span>Aus dem Verein</span>' . '<b>' . substr($item['date'], 0, 4) . '</b></div>';
+    return '<li class="news-card" data-year="' . substr($item['date'], 0, 4) . '"><a href="' . news_url($item) . "\">$cover<div class=\"card-body\"><time datetime=\"$item[date]\">"
+        . long_date($item['date']) . '</time><h3>' . e($item['title']) . '</h3>' . ($item['teaser'] ? '<p>' . e($item['teaser']) . '</p>' : '')
+        . '<span class="read">Bericht lesen ' . icon('arrow') . '</span></div></a></li>';
+}
+
 function block_news_archive(): string
 {
-    return news_rows(array_slice(all_news(), 1), true);
+    $items = array_slice(all_news(), 1);
+    if (!$items) {
+        return '';
+    }
+    $years = array_unique(array_map(fn($n) => substr($n['date'], 0, 4), $items));
+    $filters = '<button type="button" aria-pressed="true" data-year="">Alle</button>';
+    foreach ($years as $year) {
+        $filters .= "<button type=\"button\" aria-pressed=\"false\" data-year=\"$year\">$year</button>";
+    }
+    return '<div class="news-tools"><p class="news-count"><b>' . count($items) . '</b> Berichte</p><div class="filters year-filter" role="group" aria-label="Nach Jahr filtern" hidden>' . $filters
+        . '</div></div><p class="filter-status visually-hidden" role="status"></p><ul class="news-grid">' . implode('', array_map('news_card', $items)) . '</ul>';
 }
 
 function block_news_lead(): string
@@ -135,24 +175,32 @@ function block_news_lead(): string
     if (!$item) {
         return '<p class="prose">Noch keine Berichte.</p>';
     }
-    $image = row('SELECT * FROM news_images WHERE news_id = ? ORDER BY position LIMIT 1', [$item['id']]);
-    return '<a class="lead-story' . ($image ? '' : ' text-only') . '" href="' . news_url($item) . '">' . ($image ? img($image, false) : '') . "<div><time datetime=\"$item[date]\">"
-        . long_date($item['date']) . '</time><h2>' . e($item['title']) . '</h2><p>' . e($item['teaser']) . '</p><b>Bericht lesen ' . icon('arrow') . '</b></div></a>';
+    $image = news_covers()[$item['id']] ?? null;
+    return '<a class="lead-story' . ($image ? '' : ' text-only') . '" href="' . news_url($item) . '">' . ($image ? '<div class="lead-cover">' . img($image, false) . '</div>' : '')
+        . '<div class="lead-text"><p class="kind">Neuester Bericht</p><time datetime="' . $item['date'] . '">' . long_date($item['date']) . '</time><h2>' . e($item['title']) . '</h2><p>'
+        . e($item['teaser']) . '</p><span class="button">Bericht lesen ' . icon('arrow') . '</span></div></a>';
 }
 
 function article(array $item): string
 {
     $images = rows('SELECT * FROM news_images WHERE news_id = ? ORDER BY position', [$item['id']]);
-    $pictures = $images ? '<div class="pictures count-' . min(count($images), 4) . '">' . implode('', array_map(fn($i) => '<figure>' . img($i) . '</figure>', $images)) . '</div>' : '';
+    $pictures = $images ? '<div class="gallery count-' . min(count($images), 3) . '">' . implode('', array_map(fn($i) => '<figure><a class="zoom" href="' . e(media($i['file'])) . '">' . img($i)
+        . '<span class="zoom-hint">' . icon('up-right') . '<span class="visually-hidden">Bild vergrößern</span></span></a></figure>', $images)) . '</div>' : '';
     $newer = row('SELECT * FROM news WHERE published = 1 AND (date, id) > (?, ?) ORDER BY date, id LIMIT 1', [$item['date'], $item['id']]);
-    $older = row('SELECT * FROM news WHERE published = 1 AND (date, id) < (?, ?) ORDER BY date DESC, id DESC LIMIT 1', [$item['date'], $item['id']]);
-    $near = '';
-    foreach (['Neuerer Bericht' => $newer, 'Älterer Bericht' => $older] as $label => $other) {
-        $near .= $other ? '<a href="' . news_url($other) . "\"><small>$label</small><span>" . e($other['title']) . '</span></a>' : '';
-    }
-    return '<article><header class="page-head plain"><div class="container"><a class="back-link" href="/neuigkeiten/">' . icon('arrow') . ' Neuigkeiten</a><h1>' . e($item['title'])
-        . "</h1><p><time datetime=\"$item[date]\">" . long_date($item['date']) . '</time></p></div></header><div class="container story"><div class="story-text">' . markup($item['body'])
-        . "</div>$pictures</div></article><nav class=\"container near\" aria-label=\"Weitere Berichte\">$near</nav>";
+    $older = rows('SELECT * FROM news WHERE published = 1 AND (date, id) < (?, ?) ORDER BY date DESC, id DESC LIMIT ?', [$item['date'], $item['id'], $newer ? 2 : 3]);
+    $more = array_filter(array_merge([$newer], $older));
+    $count = count($images);
+    $aside = '<aside class="story-aside" aria-label="Zum Bericht"><dl><div><dt>Veröffentlicht</dt><dd><time datetime="' . $item['date'] . '">' . long_date($item['date']) . '</time></dd></div>'
+        . ($count ? '<div><dt>Bilder</dt><dd>' . ($count === 1 ? '1 Foto' : "$count Fotos") . '</dd></div>' : '') . '</dl>'
+        . '<a class="chip-link" href="/neuigkeiten/">' . icon('arrow') . ' Alle Neuigkeiten</a>'
+        . '<p>Neue Berichte per E-Mail: <a href="/neuigkeiten/#newsletter">Newsletter abonnieren</a></p></aside>';
+    return '<article><header class="page-head plain story-head"><div class="container"><a class="back-link" href="/neuigkeiten/">' . icon('arrow') . ' Neuigkeiten</a>'
+        . '<p class="story-date"><time datetime="' . $item['date'] . '">' . long_date($item['date']) . '</time></p><h1>' . e($item['title']) . '</h1>'
+        . ($item['teaser'] ? '<p class="story-lead">' . e($item['teaser']) . '</p>' : '') . '</div></header>'
+        . '<div class="container story"><div class="story-text">' . markup($item['body']) . "</div>$aside$pictures</div></article>"
+        . ($more ? '<section class="journal more-news" aria-labelledby="mehr"><div class="container"><h2 id="mehr">Weitere Berichte</h2><ul class="news-grid">' . implode('', array_map('news_card', $more))
+        . '</ul></div></section>' : '')
+        . '<dialog class="lightbox" aria-label="Bild"><button type="button" class="lightbox-close" aria-label="Schließen">×</button><img alt=""></dialog>';
 }
 
 /* ---------- events ---------- */
@@ -179,29 +227,97 @@ function event_rows(array $events, int $level = 3, bool $upcoming = false): stri
     return "<ul class=\"events\">$html</ul>";
 }
 
+const WEEKDAYS = ['So.', 'Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.'];
+
+/** Date tile for the programme: weekday, day and month, or the month alone when no day is set. */
+function date_tile(string $date): string
+{
+    $month = mb_substr(MONTHS[(int) substr($date, 5, 2) - 1], 0, 3);
+    if (strlen($date) === 7) {
+        return "<time class=\"date-tile month-only\" datetime=\"$date\"><small>" . substr($date, 0, 4) . "</small><b>$month</b></time>";
+    }
+    return "<time class=\"date-tile\" datetime=\"$date\"><small>" . WEEKDAYS[(int) date('w', strtotime($date))] . '</small><b>' . (int) substr($date, 8, 2) . "</b><span>$month</span></time>";
+}
+
+function event_kind(string $type): string
+{
+    return strtolower(preg_replace('~[^a-z]+~i', '-', strtr($type, ['ä' => 'ae', 'ö' => 'oe', 'ü' => 'ue', 'Ä' => 'ae', 'Ö' => 'oe', 'Ü' => 'ue', 'ß' => 'ss'])));
+}
+
+function agenda_item(array $event, int $level, bool $upcoming): string
+{
+    $time = $event['time'] ? $event['time'] . ($event['end_time'] ? "–$event[end_time]" : '') . ' Uhr' : '';
+    $facts = ($time ? '<li>' . icon('clock') . "<span>$time</span></li>" : '')
+        . ($event['place'] ? '<li>' . icon('pin') . '<span>' . e($event['place']) . '</span></li>' : '')
+        . ($upcoming && strlen($event['date']) === 7 ? '<li>' . icon('calendar') . '<span>Genauer Termin folgt</span></li>' : '');
+    $actions = '';
+    if ($upcoming && strlen($event['date']) === 10) {
+        $actions .= "<a class=\"chip-link\" href=\"/veranstaltungen/$event[id].ics\">" . icon('calendar') . ' In den Kalender</a>';
+    }
+    if ($event['report']) {
+        $actions .= '<a class="chip-link" href="' . e($event['report']) . '">Zum Bericht ' . icon('arrow') . '</a>';
+    }
+    $title = e($event['title']);
+    $kind = event_kind($event['type']);
+    return "<li class=\"agenda-item\" data-kind=\"$kind\">" . date_tile($event['date']) . '<div class="agenda-body">'
+        . ($event['type'] ? "<p class=\"kind kind-$kind\">" . e($event['type']) . '</p>' : '')
+        . "<h$level>$title</h$level>" . ($event['text'] ? '<div class="agenda-text">' . markup($event['text']) . '</div>' : '')
+        . ($facts ? "<ul class=\"event-facts\">$facts</ul>" : '') . '</div>'
+        . ($actions ? "<div class=\"agenda-actions\">$actions</div>" : '') . '</li>';
+}
+
 function block_events_upcoming(): string
 {
     $events = events(false);
-    return $events ? event_rows($events, 3, true) : '<p class="statement">Aktuell sind keine Termine angekündigt.</p><p class="prose">Neue Termine stehen hier, sobald sie feststehen. Mit unserem Newsletter erfahren Sie davon per E-Mail.</p>';
+    if (!$events) {
+        $last = events(true)[0] ?? null;
+        return '<div class="agenda-empty">' . icon('calendar') . '<div><h3>Aktuell sind keine Termine angekündigt.</h3>'
+            . '<p>Das neue Programm steht hier, sobald es feststeht. Mit dem Newsletter erfahren Sie davon zuerst.</p>'
+            . ($last ? '<p class="last-event">Zuletzt: <a href="#rueckblick">' . e($last['title']) . ', ' . long_date($last['date']) . '</a></p>' : '')
+            . '</div></div>';
+    }
+    return '<ol class="agenda upcoming">' . implode('', array_map(fn($ev) => agenda_item($ev, 3, true), $events)) . '</ol>';
 }
 
 function block_events_short(): string
 {
-    $events = array_slice(events(false), 0, 2);
-    return $events ? str_replace('class="events"', 'class="events brief"', event_rows($events, 3)) : '<p>Aktuell sind keine Termine angekündigt.</p>';
+    $events = array_slice(events(false), 0, 3);
+    if (!$events) {
+        $last = events(true)[0] ?? null;
+        return '<div class="agenda-empty">' . icon('calendar') . '<div><h3>Aktuell sind keine Termine angekündigt.</h3>'
+            . '<p>Das neue Programm steht auf der Seite Veranstaltungen, sobald es feststeht.</p>'
+            . ($last ? '<p class="last-event">Zuletzt: <a href="/veranstaltungen/#rueckblick">' . e($last['title']) . ', ' . long_date($last['date']) . '</a></p>' : '')
+            . '</div></div>';
+    }
+    return '<ol class="agenda upcoming">' . implode('', array_map(fn($ev) => agenda_item($ev, 3, true), $events)) . '</ol>';
 }
 
 function block_events_archive(): string
 {
     $years = [];
+    $kinds = [];
     foreach (events(true) as $event) {
         $years[substr($event['date'], 0, 4)][] = $event;
+        if ($event['type']) {
+            $kinds[event_kind($event['type'])] = $event['type'];
+        }
     }
+    if (!$years) {
+        return '';
+    }
+    $filters = '<button type="button" aria-pressed="true" data-kind="">Alle</button>';
+    foreach ($kinds as $kind => $type) {
+        $filters .= "<button type=\"button\" aria-pressed=\"false\" data-kind=\"$kind\">" . e($type) . '</button>';
+    }
+    $jump = '';
     $html = '';
     foreach ($years as $year => $events) {
-        $html .= "<section class=\"year\" aria-labelledby=\"jahr-$year\"><h3 id=\"jahr-$year\">$year</h3>" . event_rows($events, 4) . '</section>';
+        $jump .= "<a href=\"#jahr-$year\">$year</a>";
+        $html .= "<section class=\"year\" aria-labelledby=\"jahr-$year\"><h3 id=\"jahr-$year\">$year <small>" . count($events) . ' Termine</small></h3><ol class="agenda past">'
+            . implode('', array_map(fn($ev) => agenda_item($ev, 4, false), $events)) . '</ol></section>';
     }
-    return $html;
+    return '<div class="archive-tools"><div class="filters" role="group" aria-label="Nach Art filtern" hidden>' . $filters . '</div>'
+        . "<nav class=\"year-jump\" aria-label=\"Jahre\">$jump</nav></div><p class=\"filter-status visually-hidden\" role=\"status\"></p>$html";
 }
 
 function calendar_file(array $event): void
@@ -235,7 +351,7 @@ function people(string $section): array
 function portrait(array $person): string
 {
     if ($person['photo']) {
-        return '<span class="portrait"><img src="/' . e($person['photo']) . '" width="800" height="1000" alt="' . e("Porträt von $person[name]") . '" loading="lazy"></span>';
+        return '<span class="portrait"><img src="' . e(media($person['photo'])) . '" width="800" height="1000" alt="' . e("Porträt von $person[name]") . '" loading="lazy"></span>';
     }
     return '<span class="portrait initials" aria-hidden="true">' . e(initials($person['name'])) . '</span>';
 }
@@ -243,10 +359,10 @@ function portrait(array $person): string
 function block_board(): string
 {
     $html = '';
-    foreach (people('vorstand') as $person) {
-        $html .= '<li>' . portrait($person) . '<div><p class="role">' . e($person['role']) . '</p><h2>' . ($person['title'] ? '<small>' . e($person['title']) . '</small> ' : '') . e($person['name']) . '</h2>'
+    foreach (people('vorstand') as $i => $person) {
+        $html .= '<li class="member-card' . ($i === 0 ? ' chair' : '') . '">' . portrait($person) . '<div class="member-text"><p class="role">' . e($person['role']) . '</p><h2>' . ($person['title'] ? '<small>' . e($person['title']) . '</small> ' : '') . e($person['name']) . '</h2>'
             . ($person['bio'] ? '<p class="bio">' . nl2br(e($person['bio'])) . '</p>' : '')
-            . ($person['email'] ? '<a class="text-link" href="mailto:' . e($person['email']) . '" aria-label="E-Mail an ' . e($person['name']) . '">' . str_replace('@', '@<wbr>', e($person['email'])) . '</a>' : '') . '</div></li>';
+            . ($person['email'] ? '<a class="mail-link" href="mailto:' . e($person['email']) . '" aria-label="E-Mail an ' . e($person['name']) . '"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span>' . str_replace('@', '@<wbr>', e($person['email'])) . '</span></a>' : '') . '</div></li>';
     }
     return $html;
 }
@@ -303,7 +419,7 @@ function receive_request(string $kind): array
         $data['type'] = line('type');
         $data['newsletter'] = post('newsletter') ? 1 : 0;
         if (!in_array($data['type'], ['einzel', 'ausbildung', 'korporativ'], true)) {
-            $errors['type'] = 'Bitte wählen Sie einen Status.';
+            $errors['type'] = 'Bitte wählen Sie eine Art der Mitgliedschaft.';
         }
         foreach (['first_name' => 'den Vornamen', 'last_name' => 'den Nachnamen', 'street' => 'die Straße', 'house_no' => 'die Hausnummer', 'zip' => 'die Postleitzahl', 'city' => 'den Ort', 'phone' => 'die Telefonnummer'] as $field => $label) {
             if ($data[$field] === '') {

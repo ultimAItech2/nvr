@@ -26,33 +26,73 @@ document.addEventListener('keydown', event => {
 new IntersectionObserver(([entry]) => header.classList.toggle('solid', !entry.isIntersecting),
   {rootMargin: '-100px 0px 0px'}).observe(document.querySelector('.hero, .page-head'));
 
-// Harbour views on the homepage
-const controls = document.querySelector('.controls');
-if (controls) {
-  const images = [...document.querySelectorAll('.view')];
-  let selected = 0;
-  function selectImage(step) {
-    selected = (selected + images.length + step) % images.length;
-    images.forEach((image, index) => {
-      image.classList.toggle('active', index === selected);
-      image.setAttribute('aria-hidden', String(index !== selected));
+// Review of past events: filter by kind, hide years without a match
+const filters = document.querySelector('.archive-tools .filters');
+if (filters) {
+  const buttons = [...filters.querySelectorAll('button')];
+  const status = document.querySelector('.filter-status');
+  filters.hidden = false;
+  filters.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const kind = button.dataset.kind;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    let shown = 0;
+    document.querySelectorAll('.year').forEach(year => {
+      let count = 0;
+      year.querySelectorAll('.agenda-item').forEach(item => {
+        item.hidden = kind !== '' && item.dataset.kind !== kind;
+        if (!item.hidden) count++;
+      });
+      year.hidden = count === 0;
+      year.querySelector('h3 small').textContent = count === 1 ? '1 Termin' : count + ' Termine';
+      document.querySelector(`.year-jump a[href="#${year.getAttribute('aria-labelledby')}"]`).hidden = count === 0;
+      shown += count;
     });
-    document.querySelector('.location span').textContent = images[selected].dataset.place;
-    document.querySelector('.progress b').textContent = String(selected + 1).padStart(2, '0');
-    controls.style.setProperty('--offset', selected * 100 + '%');
-  }
-  controls.hidden = false;
-  controls.querySelectorAll('button').forEach((button, index) =>
-    button.addEventListener('click', () => selectImage(index ? 1 : -1)));
-  controls.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft') selectImage(-1);
-    if (event.key === 'ArrowRight') selectImage(1);
+    status.textContent = shown === 1 ? '1 Termin angezeigt' : shown + ' Termine angezeigt';
   });
+}
+
+// Reports: filter the card grid by year
+const yearFilter = document.querySelector('.year-filter');
+if (yearFilter) {
+  const buttons = [...yearFilter.querySelectorAll('button')];
+  const cards = [...document.querySelectorAll('.news-card')];
+  const count = document.querySelector('.news-count b');
+  const status = document.querySelector('.filter-status');
+  yearFilter.hidden = false;
+  yearFilter.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    let shown = 0;
+    cards.forEach(card => {
+      card.hidden = button.dataset.year !== '' && card.dataset.year !== button.dataset.year;
+      if (!card.hidden) shown++;
+    });
+    count.textContent = shown;
+    status.textContent = shown === 1 ? '1 Bericht angezeigt' : shown + ' Berichte angezeigt';
+  });
+}
+
+// Report photos: open full size in a dialog; without JavaScript the link opens the file
+const lightbox = document.querySelector('.lightbox');
+if (lightbox && lightbox.showModal) {
+  const big = lightbox.querySelector('img');
+  document.querySelectorAll('.zoom').forEach(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    const small = link.querySelector('img');
+    big.src = link.href;
+    big.alt = small.alt;
+    lightbox.showModal();
+  }));
+  lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
+  lightbox.addEventListener('click', event => { if (event.target === lightbox) lightbox.close(); });
 }
 
 // Opening: when the logo film ends, the compass and lettering take its place and sail into the bar
 (function () {
-  const intro = document.querySelector('.intro');
+  const intro = document.querySelector('.opening');
   const root = document.documentElement;
   if (!intro || root.classList.contains('intro-done')) return;
   const film = intro.querySelector('.intro-film');
@@ -92,3 +132,15 @@ if (controls) {
   if (playing) playing.catch(land);
   setTimeout(land, 6500);
 })();
+
+// Copy the IBAN with one click.
+document.querySelectorAll('[data-copy]').forEach((button) => {
+  if (!navigator.clipboard) return;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const text = document.getElementById(button.dataset.copy).textContent.replace(/\s+/g, '');
+    try { await navigator.clipboard.writeText(text); button.textContent = 'Kopiert'; }
+    catch { button.textContent = 'Nicht möglich'; }
+    setTimeout(() => { button.textContent = 'Kopieren'; }, 2000);
+  });
+});

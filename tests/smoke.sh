@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # End-to-end check against the throwaway test server (dev/compose.yaml, service "test").
 # Starts it with an empty database, drives every flow over HTTP and reads mail from Mailpit.
-# Usage: bash tests/smoke.sh
+# Usage: bash tests/smoke.sh            (SQLite, as on shared hosting)
+#        SVC=test-pg bash tests/smoke.sh  (Postgres, as on Vercel)
 set -u
 cd "$(dirname "$0")/.."
-B=http://127.0.0.1:48172
+SVC=${SVC:-test}
+[ "$SVC" = test-pg ] && B=http://127.0.0.1:48173 || B=http://127.0.0.1:48172
 M=http://127.0.0.1:48171/api/v1
 T=$(mktemp -d)
 # Pictures uploaded during the test land in public/uploads like real ones; remove them afterwards.
@@ -24,7 +26,11 @@ mail_link() { # newest mail to $1 containing a link that matches $2
   curl -s "$M/message/$id" | python3 -c "import json,sys,re; m=json.load(sys.stdin); print((re.findall(r'$2', m['Text']) or [''])[0])"
 }
 
-dc restart test >/dev/null 2>&1; sleep 2
+if [ "$SVC" = test-pg ]; then
+  dc up -d pg test-pg >/dev/null 2>&1; sleep 3
+  dc exec -T pg psql -q -U nvr -c 'DROP SCHEMA public CASCADE; CREATE SCHEMA public;' >/dev/null
+fi
+dc restart $SVC >/dev/null 2>&1; sleep 2
 curl -s -X DELETE "$M/messages" >/dev/null
 for _ in 1 2 3 4 5 6 7 8 9 10; do [ "$(code $B/)" = 200 ] && break; sleep 1; done
 
@@ -53,12 +59,12 @@ curl -s -d 'email=keine-adresse' $B/newsletter/ -o /dev/null -w '%{http_code}' >
 echo "== first-time setup"
 J=$T/admin.jar
 ok "$(curl -s -c $J -b $J $B/admin/ | grep -c 'Verwaltung einrichten')" 1 "setup page while no account exists"
-SETUP=$(dc exec -T test cat /tmp/nvr-test/einrichtungscode.txt | tr -d '\r\n')
+SETUP=$(dc exec -T $SVC cat /tmp/nvr-test/einrichtungscode.txt | tr -d '\r\n')
 PW=$(head -c 24 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 20)
 C=$(csrf $J $B/admin/)
 ok "$(code -c $J -b $J --data-urlencode csrf=$C --data-urlencode code=$SETUP --data-urlencode name='Test Verwaltung' --data-urlencode email=admin@example.org --data-urlencode password=kurz --data-urlencode repeat=kurz $B/admin/)" 200 "short password refused"
 ok "$(code -c $J -b $J --data-urlencode csrf=$C --data-urlencode code=$SETUP --data-urlencode name='Test Verwaltung' --data-urlencode email=admin@example.org --data-urlencode password=$PW --data-urlencode repeat=$PW $B/admin/)" 303 "setup creates the first account"
-ok "$(dc exec -T test sh -c 'test -e /tmp/nvr-test/einrichtungscode.txt && echo still || echo gone')" gone "setup code is used up"
+ok "$(dc exec -T $SVC sh -c 'test -e /tmp/nvr-test/einrichtungscode.txt && echo still || echo gone')" gone "setup code is used up"
 ok "$(curl -s -b $J $B/admin/ | grep -c 'Neue Anfragen')" 1 "dashboard after setup"
 curl -s -D "$T/h" -o /dev/null -b $J $B/admin/; has "$T/h" "Content-Security-Policy" "admin sends CSP"
 ok "$(code -b $J -d 'x=1' $B/admin/benutzer/neu)" 400 "POST without CSRF token refused"
@@ -98,7 +104,7 @@ curl -s -b $J -c $J $B/admin/mitglieder/neu > /dev/null; C=$(csrf $J $B/admin/mi
 curl -s -b $J -c $J --data-urlencode csrf=$C -d 'first_name=X&number=100' $B/admin/mitglieder/neu > "$T/p"; has "$T/p" "schon vergeben" "duplicate member number refused"
 
 echo "== board: portrait upload"
-dc exec -T test php -r '$i=imagecreatetruecolor(1200,900); imagefill($i,0,0,imagecolorallocate($i,40,90,160)); imagejpeg($i,"/tmp/p.jpg");' && dc exec -T test cat /tmp/p.jpg > "$T/p.jpg"
+dc exec -T $SVC php -r '$i=imagecreatetruecolor(1200,900); imagefill($i,0,0,imagecolorallocate($i,40,90,160)); imagejpeg($i,"/tmp/p.jpg");' && dc exec -T $SVC cat /tmp/p.jpg > "$T/p.jpg"
 printf 'GIF89a<?php echo 1; ?>' > "$T/evil.jpg"; printf '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>' > "$T/x.svg"
 PID=$(curl -s -b $J $B/admin/vorstand | grep -o '/admin/vorstand/[0-9]\+' | head -1 | grep -o '[0-9]*$')
 post_person() { C=$(csrf $J $B/admin/vorstand/$PID); curl -s -b $J -c $J -F csrf=$C -F section=vorstand -F 'title=M.Sc.' -F 'name=Dirk Kahnke' -F role=Vorsitzender -F email=dirk.kahnke@nv-rostock.de -F visible=1 "$@" $B/admin/vorstand/$PID; }
@@ -107,12 +113,12 @@ post_person -F "photo=@$T/x.svg;type=image/svg+xml" > "$T/p"; has "$T/p" "JPG, P
 post_person -F "photo=@$T/p.jpg;type=image/jpeg" -o /dev/null
 PHOTO=$(curl -s $B/vorstand/ | grep -o 'uploads/portraits/[a-f0-9]*\.webp' | head -1)
 [ -n "$PHOTO" ]; ok $? 0 "portrait shown on the board page"
-curl -s "$B/$PHOTO" -o "$T/w.webp"; ok "$(dc exec -T test php -r "print_r(getimagesize('/site/public/$PHOTO')[0].'x'.getimagesize('/site/public/$PHOTO')[1]);")" "720x900" "portrait cut to 4:5"
+curl -s "$B/$PHOTO" -o "$T/w.webp"; ok "$(dc exec -T $SVC php -r "print_r(getimagesize('/site/public/$PHOTO')[0].'x'.getimagesize('/site/public/$PHOTO')[1]);")" "720x900" "portrait cut to 4:5"
 C=$(csrf $J $B/admin/vorstand); curl -s -o /dev/null -b $J -c $J --data-urlencode csrf=$C -d "id=$PID&move=down" $B/admin/vorstand
 curl -s $B/vorstand/ | grep -o '<h2>\(<small>[^<]*</small> \)\?[^<]*</h2>' | head -1 > "$T/p"; hasnt "$T/p" "Kahnke" "reordering changes who is first"
 C=$(csrf $J $B/admin/vorstand); curl -s -o /dev/null -b $J -c $J --data-urlencode csrf=$C -d "id=$PID&move=up" $B/admin/vorstand
 post_person -F remove_photo=1 -o /dev/null
-dc exec -T test sh -c "test -e /site/public/$PHOTO && echo still || echo gone" > "$T/r"; ok "$(cat $T/r)" gone "removed portrait file is deleted"
+dc exec -T $SVC sh -c "test -e /site/public/$PHOTO && echo still || echo gone" > "$T/r"; ok "$(cat $T/r)" gone "removed portrait file is deleted"
 
 echo "== events and reports"
 C=$(csrf $J $B/admin/termine/neu)
@@ -159,7 +165,7 @@ curl -s -b $J -c $J -H 'Accept: application/json' --data-urlencode csrf=$C -d ac
 sleep 1; ok "$(mails | python3 -c "import json,sys; print(sum(m['Subject']=='Test-Newsletter Dezember' for m in json.load(sys.stdin)['messages']))")" 3 "three newsletters in the mailbox"
 ID=$(mails | python3 -c "import json,sys; print(next(m['ID'] for m in json.load(sys.stdin)['messages'] if m['To'][0]['Address']=='leserin@example.org'))")
 curl -s "$M/message/$ID/headers" > "$T/h"; has "$T/h" "List-Unsubscribe-Post" "one-click unsubscribe header"
-curl -s "$M/message/$ID" > "$T/m"; has "$T/m" 'http://127.0.0.1:48172/veranstaltungen/' "relative links become absolute"
+curl -s "$M/message/$ID" > "$T/m"; has "$T/m" "$B/veranstaltungen/" "relative links become absolute"
 C=$(csrf $J $B/admin/newsletter/$NID/senden); curl -s -o /dev/null -b $J -c $J --data-urlencode csrf=$C -d action=batch $B/admin/newsletter/$NID/senden
 sleep 1; ok "$(mails | python3 -c "import json,sys; print(sum(m['Subject']=='Test-Newsletter Dezember' for m in json.load(sys.stdin)['messages']))")" 3 "never sent twice"
 OUT=$(python3 -c "import json,sys,re; print(re.findall(r'http://[^ \n]*/newsletter/abmelden/[a-f0-9]+/', json.load(open('$T/m'))['Text'])[0])")

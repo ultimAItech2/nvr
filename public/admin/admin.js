@@ -2,7 +2,10 @@
 document.documentElement.classList.add('js');
 
 // On phones the menu scrolls sideways: show the current section.
-document.querySelector('.side nav [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+{ // Centre the current section in the phone tab bar without scrolling the page.
+  const nav = document.querySelector('.side nav'), here = nav?.querySelector('[aria-current]');
+  if (here && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = here.offsetLeft - (nav.clientWidth - here.offsetWidth) / 2;
+}
 
 // Ask once more before deleting.
 document.addEventListener('submit', (event) => {

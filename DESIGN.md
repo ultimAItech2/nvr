@@ -9,6 +9,12 @@ colors:
   deep: "#0d0d8f"
   white: "#ffffff"
 typography:
+  name:
+    fontFamily: "Instrument Serif, Georgia, serif"
+    fontSize: "min(28cqh, 15.5cqw)"
+    fontWeight: 400
+    lineHeight: .8
+    letterSpacing: "-.012em"
   display:
     fontFamily: "Manrope, sans-serif"
     fontSize: "clamp(4rem, 6.85vw, 7.5rem)"

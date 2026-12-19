@@ -11,10 +11,10 @@
   <meta property="og:title" content="Mitglied werden | Nautischer Verein Rostock">
   <meta property="og:description" content="Antrag auf Mitgliedschaft im Nautischen Verein Rostock e.V.">
   <link rel="icon" href="/assets/kompass.png">
-  <link rel="stylesheet" href="/tokens.css?v=1797523729">
-  <link rel="stylesheet" href="/base.css?v=1797523729">
-  <link rel="stylesheet" href="/style.css?v=1797523729">
-  <script defer src="/site.js?v=1797523729"></script>
+  <link rel="stylesheet" href="/tokens.css?v=1797681025">
+  <link rel="stylesheet" href="/base.css?v=1797681025">
+  <link rel="stylesheet" href="/style.css?v=1797681025">
+  <script defer src="/site.js?v=1797681025"></script>
   <script>try{if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-done')}catch(e){}</script>
 </head>
 <body id="anfang">
@@ -26,8 +26,13 @@
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></symbol>
+    <symbol id="instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4m8-4v4"/></symbol>
   </svg>
-  <div class="intro" aria-hidden="true">
+  <div class="opening" aria-hidden="true">
     <video class="intro-film" autoplay muted playsinline preload="auto" width="1024" height="876" poster="/assets/intro.webp">
       <source src="/assets/intro.webm" type="video/webm">
       <source src="/assets/intro.mp4" type="video/mp4">
@@ -65,52 +70,67 @@
     <header class="page-head plain">
       <div class="container">
         <h1>Mitglied werden</h1>
-        <p>Füllen Sie den Antrag aus. Danach melden wir uns, um Ihre Aufnahme zu bestätigen.</p>
+        <p>Werden Sie Teil der maritimen Gemeinschaft in Rostock.</p>
+        <ol class="join-steps">
+          <li><span>1</span>Antrag ausfüllen</li>
+          <li><span>2</span>Der Vorstand entscheidet über die Aufnahme</li>
+          <li><span>3</span>Wir melden uns bei Ihnen</li>
+        </ol>
       </div>
     </header>
 
-    <div class="container spread">
-      <section aria-labelledby="kurz">
+    <div class="container join-page">
+      <aside class="join-side" aria-labelledby="kurz">
         <h2 id="kurz">Gut zu wissen</h2>
-        <dl class="facts">
-          <div><dt>Einzelmitglied</dt><dd>30 € im Jahr</dd></div>
-          <div><dt>In Ausbildung oder Studium</dt><dd>Frei, mit Bescheinigung</dd></div>
-          <div><dt>Korporatives Mitglied</dt><dd>75 € im Jahr</dd></div>
-        </dl>
-        <div class="references"><a href="/assets/satzung.pdf">Satzung (PDF, 78 KB)</a><a href="/mitgliedschaft/">Alles zur Mitgliedschaft</a></div>
-      </section>
-      <section aria-labelledby="antrag">
+        <p>Mitglieder nehmen an unseren monatlichen Vorträgen, dem Nautischen Essen und den Veranstaltungen des Deutschen Nautischen Vereins teil.</p>
+        <ul class="join-links">
+          <li><a href="/assets/satzung.pdf"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><span>Satzung lesen<small>PDF, 78 KB</small></span></a></li>
+          <li><a href="/mitgliedschaft/"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><span>Alles zur Mitgliedschaft<small>Beiträge und Leistungen</small></span></a></li>
+          <li><a href="/kontakt/"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg><span>Fragen zum Antrag?<small>Schreiben Sie uns</small></span></a></li>
+        </ul>
+      </aside>
+      <section class="join-form" aria-labelledby="antrag">
         <h2 id="antrag">Ihr Antrag</h2>
         <form class="form" method="post">
-          <div class="trap" aria-hidden="true"><label>Dieses Feld bitte leer lassen<input name="website" tabindex="-1" autocomplete="off"></label></div>          <label>Status
-            <select name="type" required>
-              <option value="">Bitte wählen</option>
-              <option value="einzel">Einzelmitglied (30 Euro)</option>
-              <option value="ausbildung">In Ausbildung oder Studium (frei)</option>
-              <option value="korporativ">Korporatives Mitglied (75 Euro)</option>
-            </select>
-          </label>
-          <div class="pair">
-            <label>Vorname<input name="first_name" autocomplete="given-name" required value=""></label>
-            <label>Nachname<input name="last_name" autocomplete="family-name" required value=""></label>
-          </div>
-          <label>Firma <small>optional</small><input name="company" autocomplete="organization" value=""></label>
-          <div class="pair wide-first">
-            <label>Straße<input name="street" autocomplete="address-line1" required value=""></label>
-            <label>Hausnummer<input name="house_no" required value=""></label>
-          </div>
-          <div class="pair wide-last">
-            <label>Postleitzahl<input name="zip" autocomplete="postal-code" required value=""></label>
-            <label>Ort<input name="city" autocomplete="address-level2" required value=""></label>
-          </div>
-          <div class="pair">
-            <label>Telefonnummer<input type="tel" name="phone" autocomplete="tel" required value=""></label>
-            <label>E-Mail-Adresse<input type="email" name="email" autocomplete="email" required value=""></label>
-          </div>
-          <label>Möchten Sie uns noch eine Nachricht hinterlassen? <small>optional</small><textarea name="message" rows="4" maxlength="5000"></textarea></label>
-          <label class="check"><input type="checkbox" name="consent" value="1" required><span>Ich erkläre meine Bereitschaft, Mitglied des Nautischen Vereins Rostock e.V. zu werden. Ich habe die <a href="/assets/satzung.pdf">Vereinssatzung</a> gelesen und akzeptiert.</span></label>
-          <label class="check"><input type="checkbox" name="newsletter" value="1"><span>Ich möchte den Newsletter mit Terminen und Berichten per E-Mail erhalten. Abmelden kann ich mich jederzeit. <small>optional</small></span></label>
-          <p class="hint">Sind Sie in Ausbildung oder Studium? Dann senden Sie bitte zusätzlich eine Bescheinigung an <a href="mailto:info@nv-rostock.de">info@nv-rostock.de</a>. Wie wir mit Ihren Daten umgehen, steht unter <a href="/impressum/#datenschutz">Datenschutz</a>.</p>
+          <div class="trap" aria-hidden="true"><label>Dieses Feld bitte leer lassen<input name="website" tabindex="-1" autocomplete="off"></label></div>          <fieldset class="step">
+            <legend><span>1</span>Art der Mitgliedschaft</legend>
+            <div class="plans">
+              <label class="plan"><input type="radio" name="type" value="einzel" required><span class="plan-name">Einzelmitglied</span><span class="plan-price">30 €</span><small>im Jahr</small></label>
+              <label class="plan"><input type="radio" name="type" value="ausbildung" required><span class="plan-name">In Ausbildung oder Studium</span><span class="plan-price">0 €</span><small>mit Bescheinigung</small></label>
+              <label class="plan"><input type="radio" name="type" value="korporativ" required><span class="plan-name">Korporatives Mitglied</span><span class="plan-price">75 €</span><small>Vereine, Organisationen, Unternehmen</small></label>
+            </div>
+            <p class="student-note">Bitte senden Sie zusätzlich eine Ausbildungs- oder Studienbescheinigung an <a href="mailto:info@nv-rostock.de">info@nv-rostock.de</a>.</p>
+          </fieldset>
+          <fieldset class="step">
+            <legend><span>2</span>Ihre Angaben</legend>
+            <div class="pair">
+              <label>Vorname<input name="first_name" autocomplete="given-name" required value=""></label>
+              <label>Nachname<input name="last_name" autocomplete="family-name" required value=""></label>
+            </div>
+            <label>Firma <small>optional</small><input name="company" autocomplete="organization" value=""></label>
+            <div class="pair">
+              <label>Telefonnummer<input type="tel" name="phone" autocomplete="tel" required value=""></label>
+              <label>E-Mail-Adresse<input type="email" name="email" autocomplete="email" required value=""></label>
+            </div>
+          </fieldset>
+          <fieldset class="step">
+            <legend><span>3</span>Anschrift</legend>
+            <div class="pair wide-first">
+              <label>Straße<input name="street" autocomplete="address-line1" required value=""></label>
+              <label>Hausnummer<input name="house_no" required value=""></label>
+            </div>
+            <div class="pair wide-last">
+              <label>Postleitzahl<input name="zip" autocomplete="postal-code" inputmode="numeric" required value=""></label>
+              <label>Ort<input name="city" autocomplete="address-level2" required value=""></label>
+            </div>
+          </fieldset>
+          <fieldset class="step">
+            <legend><span>4</span>Bestätigen</legend>
+            <label>Möchten Sie uns noch eine Nachricht hinterlassen? <small>optional</small><textarea name="message" rows="3" maxlength="5000"></textarea></label>
+            <label class="check"><input type="checkbox" name="consent" value="1" required><span>Ich erkläre meine Bereitschaft, Mitglied des Nautischen Vereins Rostock e.V. zu werden. Ich habe die <a href="/assets/satzung.pdf">Vereinssatzung</a> gelesen und akzeptiert.</span></label>
+            <label class="check"><input type="checkbox" name="newsletter" value="1"><span>Ich möchte den Newsletter mit Terminen und Berichten per E-Mail erhalten. Abmelden kann ich mich jederzeit. <small>optional</small></span></label>
+          </fieldset>
+          <p class="hint">Wie wir mit Ihren Daten umgehen, steht unter <a href="/impressum/#datenschutz">Datenschutz</a>.</p>
           <button class="button" type="submit">Antrag senden <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
         </form>
       </section>

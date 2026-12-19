@@ -1,0 +1,16 @@
+# Never uploaded to Vercel: local database and secrets, tests, tool state, the old static copies.
+.env*
+data/
+archive/
+dev/
+tests/
+static/
+static-preview/
+out/
+public/uploads/
+.claude/
+.gstack/
+.hallmark/
+.impeccable/
+.playwright-mcp/
+*.md

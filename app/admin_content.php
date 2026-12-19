@@ -182,7 +182,7 @@ function news_page(string $id): void
     $n = $item ?? ['date' => date('Y-m-d'), 'title' => '', 'slug' => '', 'teaser' => '', 'body' => '', 'published' => 1];
     $pictures = '';
     foreach ($images as $i => $image) {
-        $pictures .= '<li><img src="/' . e($image['file']) . "\" alt=\"\" width=\"160\" height=\"" . (int) round(160 * $image['height'] / $image['width']) . '" loading="lazy"><div class="stack">'
+        $pictures .= '<li><img src="' . e(media($image['file'])) . "\" alt=\"\" width=\"160\" height=\"" . (int) round(160 * $image['height'] / $image['width']) . '" loading="lazy"><div class="stack">'
             . "<div class=\"field\"><label for=\"alt$image[id]\">Bildbeschreibung</label><input id=\"alt$image[id]\" name=\"alt[$image[id]]\" value=\"" . e($image['alt']) . '"' . ($image['alt'] ? '' : ' class="needs" placeholder="Was ist zu sehen?"') . '></div><div class="row">'
             . "<label class=\"check\"><input type=\"radio\" name=\"cover\" value=\"$image[id]\"" . ($i === 0 ? ' checked' : '') . '><span>Titelbild</span></label>'
             . "<label class=\"check\"><input type=\"checkbox\" name=\"remove[$image[id]]\" value=\"1\"><span>Entfernen</span></label></div></div></li>";

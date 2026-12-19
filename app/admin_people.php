@@ -36,7 +36,7 @@ function requests_table(array $items): string
 function requests_list(): void
 {
     $show = $_GET['zeigen'] ?? 'offen';
-    $where = ['offen' => "status IN ('neu', 'offen')", 'antraege' => "kind = 'antrag'", 'nachrichten' => "kind = 'nachricht'", 'alle' => '1'][$show] ?? "status IN ('neu', 'offen')";
+    $where = ['offen' => "status IN ('neu', 'offen')", 'antraege' => "kind = 'antrag'", 'nachrichten' => "kind = 'nachricht'", 'alle' => '1 = 1'][$show] ?? "status IN ('neu', 'offen')";
     $items = rows("SELECT * FROM requests WHERE $where ORDER BY CASE status WHEN 'neu' THEN 0 WHEN 'offen' THEN 1 ELSE 2 END, id DESC");
     $tabs = tabs('/admin/anfragen', ['offen' => 'Offen', 'antraege' => 'Mitgliedsanträge', 'nachrichten' => 'Nachrichten', 'alle' => 'Alle'], $show);
     admin_page('Anfragen', '<p class="intro">Mitgliedsanträge und Nachrichten aus den Formularen der Website.</p>' . $tabs
@@ -140,7 +140,7 @@ function members_list(): void
     $q = trim((string) ($_GET['suche'] ?? ''));
     $status = $_GET['status'] ?? 'aktiv';
     $type = $_GET['art'] ?? '';
-    $where = ['1'];
+    $where = ['1 = 1'];
     $args = [];
     if (isset(MEMBER_STATES[$status])) {
         $where[] = 'status = ?';
@@ -151,10 +151,11 @@ function members_list(): void
         $args[] = $type;
     }
     if ($q !== '') {
-        $where[] = "(first_name || ' ' || last_name || ' ' || company || ' ' || email || ' ' || city || ' ' || coalesce(number, '')) LIKE ?";
+        // LIKE ignores case in SQLite; Postgres needs ILIKE for the same.
+        $where[] = "(first_name || ' ' || last_name || ' ' || company || ' ' || email || ' ' || city || ' ' || coalesce(CAST(number AS TEXT), '')) " . (is_pg() ? 'ILIKE' : 'LIKE') . ' ?';
         $args[] = '%' . str_replace(['%', '_'], '', $q) . '%';
     }
-    $members = rows('SELECT * FROM members WHERE ' . implode(' AND ', $where) . ' ORDER BY last_name COLLATE NOCASE, first_name COLLATE NOCASE, company', $args);
+    $members = rows('SELECT * FROM members WHERE ' . implode(' AND ', $where) . ' ORDER BY lower(last_name), lower(first_name), company', $args);
     $html = '';
     foreach ($members as $m) {
         $html .= '<tr><td class="num">' . e($m['number']) . "</td><td><a href=\"/admin/mitglieder/$m[id]\">" . e(trim("$m[last_name], $m[first_name]", ', ') ?: $m['company']) . '</a>'
@@ -383,7 +384,7 @@ function people_list_page(): void
         $people = rows('SELECT * FROM people WHERE section = ? ORDER BY position, id', [$section]);
         $items = '';
         foreach ($people as $i => $p) {
-            $items .= "<li id=\"p$p[id]\"" . ($p['visible'] ? '' : ' class="hidden-person"') . '>' . ($p['photo'] ? '<img class="thumb" src="/' . e($p['photo']) . '" alt="" width="64" height="80">' : '<span class="thumb initials">' . e(initials($p['name'])) . '</span>')
+            $items .= "<li id=\"p$p[id]\"" . ($p['visible'] ? '' : ' class="hidden-person"') . '>' . ($p['photo'] ? '<img class="thumb" src="' . e(media($p['photo'])) . '" alt="" width="64" height="80">' : '<span class="thumb initials">' . e(initials($p['name'])) . '</span>')
                 . "<a href=\"/admin/vorstand/$p[id]\"><strong>" . e(trim("$p[title] $p[name]")) . '</strong><small>' . e($p['role'] ?: '–') . '</small></a>' . ($p['visible'] ? '' : badge('Ausgeblendet', 'muted'))
                 . '<form method="post" class="order">' . csrf() . "<input type=\"hidden\" name=\"id\" value=\"$p[id]\">"
                 . '<button name="move" value="up" class="icon-btn" aria-label="' . e($p['name']) . ' nach oben"' . ($i ? '' : ' disabled') . '>' . admin_icon('up') . '</button>'
@@ -444,7 +445,7 @@ function person_page(string $id): void
         $person = $data + ($person ?? ['photo' => '']);
     }
     $p = $person ?? ['section' => $_GET['bereich'] ?? 'vorstand', 'title' => '', 'name' => '', 'role' => '', 'email' => '', 'bio' => '', 'photo' => '', 'visible' => 1];
-    $picture = $p['photo'] ? '<img src="/' . e($p['photo']) . '" alt="" width="400" height="500">' : '<span class="initials">' . e(initials($p['name'] ?: '?')) . '</span>';
+    $picture = $p['photo'] ? '<img src="' . e(media($p['photo'])) . '" alt="" width="400" height="500">' : '<span class="initials">' . e(initials($p['name'] ?: '?')) . '</span>';
     $body = ($error ? '<p class="alert bad" role="alert">' . e($error) . '</p>' : '') . '<form method="post" enctype="multipart/form-data" class="person-form">' . csrf()
         . '<div class="card photo-card"><h2>Porträt</h2><div class="cropper" data-cropper><div class="frame">' . $picture . '</div><div class="crop-tools" hidden><label for="zoom">Ausschnitt vergrößern</label><input id="zoom" type="range" min="1" max="3" step="0.01" value="1"><p class="hint">Bild mit der Maus oder dem Finger verschieben.</p></div></div>'
         . '<div class="field"><label for="f-photo" class="btn">' . admin_icon('upload') . ($p['photo'] ? 'Anderes Foto wählen' : 'Foto hochladen') . '</label><input id="f-photo" class="file-hidden" type="file" name="photo" accept="image/jpeg,image/png,image/webp"></div>'

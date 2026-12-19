@@ -9,18 +9,33 @@
       <ul class="board">{{board}}</ul>
     </section>
 
-    <div class="journal">
-      <div class="container spread even">
-        <section aria-labelledby="beirat">
-          <h2 id="beirat">Beirat</h2>
-          <p class="prose">Unterstützt den Vorstand mit Erfahrung und Rat.</p>
-          <ul class="council">{{council}}</ul>
-        </section>
-        <section aria-labelledby="pruefer">
-          <h2 id="pruefer">Kassenprüfer</h2>
-          <p class="prose">Kontrolliert die Kassenführung und berichtet der Mitgliederversammlung.</p>
-          <ul class="council">{{auditors}}</ul>
-          <p class="small-print">Wahl, Amtszeit und Aufgaben der Gremien regelt die <a href="{{root}}assets/satzung.pdf">Satzung (PDF, 78 KB)</a>.</p>
-        </section>
+    <section class="journal" aria-labelledby="gremien">
+      <div class="container lessons">
+        <div class="aims-head">
+          <h2 id="gremien">Beirat und Kassenprüfung</h2>
+          <p class="prose">Wahl, Amtszeit und Aufgaben der Gremien regelt die <a href="{{root}}assets/satzung.pdf">Satzung (PDF, 78 KB)</a>.</p>
+        </div>
+        <div class="committees">
+          <section class="committee" aria-labelledby="beirat">
+            <h3 id="beirat">Beirat</h3>
+            <p>Unterstützt den Vorstand mit Erfahrung und Rat.</p>
+            <ul class="council">{{council}}</ul>
+          </section>
+          <section class="committee" aria-labelledby="pruefer">
+            <h3 id="pruefer">Kassenprüfer</h3>
+            <p>Kontrolliert die Kassenführung und berichtet der Mitgliederversammlung.</p>
+            <ul class="council">{{auditors}}</ul>
+          </section>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <section class="container support" aria-labelledby="schreiben">
+      <div class="contact-band">
+        <div>
+          <h2 id="schreiben">Ein Anliegen an den Vorstand?</h2>
+          <p>Schreiben Sie uns über das Kontaktformular oder direkt an eines der Vorstandsmitglieder.</p>
+        </div>
+        <a class="button" href="{{root}}kontakt/">Nachricht schreiben <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>

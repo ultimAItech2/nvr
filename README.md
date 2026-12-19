@@ -47,11 +47,36 @@ The database starts with the content of the previous website (board, events, rep
 
 To start over, stop the server and delete `data/nvr.sqlite` and `data/key`.
 
-## Static pages on Vercel
+## Running on Vercel
+
+The whole site, forms and administration included, runs on Vercel (team ultimAItech, project `nvr`, https://nvr-nine.vercel.app). The same code runs there as on shared hosting; only where data is kept differs:
+
+| | Shared hosting | Vercel |
+|---|---|---|
+| PHP | Apache, `public/index.php` | community runtime `vercel-php`, `api/index.php` loads `public/index.php` |
+| Database | SQLite `data/nvr.sqlite` | Neon Postgres (`DATABASE_URL`), tables from `app/schema_pg.sql` |
+| Uploaded pictures | `public/uploads/` | Vercel Blob store `nvr-uploads` (`BLOB_READ_WRITE_TOKEN`) |
+| Admin sign-ins | PHP session files | table `sessions` |
+| Secret key, setup code | `data/key`, `data/einrichtungscode.txt` | environment variables `NVR_KEY`, `NVR_SETUP_CODE` |
+
+`vercel.json` copies `public/` (without `index.php` and `uploads/`) as static files and sends every other address to `api/index.php`. `.vercelignore` keeps the local database, secrets, tests and old copies out of the upload. `DATABASE_URL` and `BLOB_READ_WRITE_TOKEN` came with the Neon and Blob integrations.
+
+Environment variables of the project (Settings › Environment Variables):
+
+- `NVR_URL`: address used in e-mail links, now `https://nvr-nine.vercel.app`. Change it when the domain moves.
+- `NVR_MAIL`: **required for any e-mail** (notifications, invitations, password reset, newsletter), e.g. `smtps://info%40nv-rostock.de:PASSWORT@w01ee58f.kasserver.com:465`. Vercel has no mail server of its own. Add it with `vercel env add NVR_MAIL production --sensitive`.
+- Optional: `NVR_NOTIFY`, `NVR_FROM`, `NVR_FROM_NAME`, otherwise the values in `app/config.example.php`.
+- `NVR_KEY`, `NVR_SETUP_CODE`: set once, keep them. The setup code is also in the local, untracked file `data/einrichtungscode-vercel.txt`.
+
+Deploy: `vercel deploy --prod` from this folder. Vercel accepts at most 4.5 MB per request, so pictures there are limited to 4 MB each.
+
+Test both databases locally: `bash tests/smoke.sh` (SQLite) and `SVC=test-pg bash tests/smoke.sh` (Postgres, service `test-pg` in `dev/compose.yaml`).
+
+## Static pages (no longer served by Vercel)
 
     bash dev/build-static.sh / static
 
-Writes the public pages into `static/` with root links; `vercel.json` serves that folder without a build step. Forms show a note instead of sending until the backend runs on Vercel. Rebuild and commit `static/` after every change to the site.
+Writes the public pages into `static/` with root links and forms that only show a note. Vercel served this folder before the full site moved there; it is kept as a plain copy.
 
 ## Static preview on GitHub Pages
 

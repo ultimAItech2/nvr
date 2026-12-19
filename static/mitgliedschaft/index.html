@@ -11,10 +11,10 @@
   <meta property="og:title" content="Mitgliedschaft | Nautischer Verein Rostock">
   <meta property="og:description" content="Beiträge, Leistungen und der Weg in den Nautischen Verein Rostock e.V.">
   <link rel="icon" href="/assets/kompass.png">
-  <link rel="stylesheet" href="/tokens.css?v=1797523729">
-  <link rel="stylesheet" href="/base.css?v=1797523729">
-  <link rel="stylesheet" href="/style.css?v=1797523729">
-  <script defer src="/site.js?v=1797523729"></script>
+  <link rel="stylesheet" href="/tokens.css?v=1797681025">
+  <link rel="stylesheet" href="/base.css?v=1797681025">
+  <link rel="stylesheet" href="/style.css?v=1797681025">
+  <script defer src="/site.js?v=1797681025"></script>
   <script>try{if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-done')}catch(e){}</script>
 </head>
 <body id="anfang">
@@ -26,8 +26,13 @@
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></symbol>
+    <symbol id="instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4m8-4v4"/></symbol>
   </svg>
-  <div class="intro" aria-hidden="true">
+  <div class="opening" aria-hidden="true">
     <video class="intro-film" autoplay muted playsinline preload="auto" width="1024" height="876" poster="/assets/intro.webp">
       <source src="/assets/intro.webm" type="video/webm">
       <source src="/assets/intro.mp4" type="video/mp4">
@@ -71,58 +76,60 @@
       </div>
     </header>
 
-    <section class="container training" aria-labelledby="vorteile">
-      <figure>
-        <img src="/assets/news/besuch-aus-monaco.webp" width="1800" height="1350" alt="Gruppenbild mit acht Männern nach einem Vortragsabend">
-        <figcaption>Vortragsabend mit Vereinsmitglied Dr. Mathias Jonas, November 2024</figcaption>
-      </figure>
+    <section class="container intro-split benefits-intro" aria-labelledby="vorteile">
       <div>
+        <span class="kind">Mitglied im Verein</span>
         <h2 id="vorteile">Was Sie erwartet</h2>
-        <ul class="aims small">
-          <li>Wechselnde Vorträge, jeden Monat mit Gleichgesinnten</li>
-          <li>Zugang zu den Veranstaltungen des <a href="https://dnvev.de/">Deutschen Nautischen Vereins</a></li>
-          <li>Unser Nautisches Essen mit Vertretern der maritimen Branche und der Lokalpolitik</li>
-        </ul>
+        <figure class="benefits-photo">
+          <img src="/assets/news/besuch-aus-monaco.webp" width="1800" height="1350" alt="Gruppenbild mit acht Männern nach einem Vortragsabend" loading="lazy">
+          <figcaption>Vortragsabend mit Vereinsmitglied Dr. Mathias Jonas, November 2024</figcaption>
+        </figure>
       </div>
+      <ul class="benefits">
+        <li><span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg></span><div><h3>Monatliche Vorträge</h3><p>Wechselnde Themen aus der Seefahrt, jeden Monat mit Gleichgesinnten.</p></div></li>
+        <li><span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></span><div><h3>Deutscher Nautischer Verein</h3><p>Zugang zu den Veranstaltungen des <a href="https://dnvev.de/">Deutschen Nautischen Vereins</a>.</p></div></li>
+        <li><span class="benefit-icon"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg></span><div><h3>Nautisches Essen</h3><p>Mit Vertretern der maritimen Branche und der Lokalpolitik.</p></div></li>
+      </ul>
     </section>
 
     <section class="membership" aria-labelledby="beitraege">
-      <div class="container spread">
-        <div>
+      <div class="container">
+        <div class="fees-head">
           <h2 id="beitraege">Beiträge</h2>
-          <p class="prose">Für Auszubildende und Studierende ist die Mitgliedschaft kostenfrei. Bitte senden Sie eine entsprechende Bescheinigung an <a href="mailto:info@nv-rostock.de">info@nv-rostock.de</a>.</p>
+          <p class="prose">Jährlicher Mitgliedsbeitrag. Für Auszubildende und Studierende ist die Mitgliedschaft kostenfrei, bitte senden Sie dafür eine Bescheinigung an <a href="mailto:info@nv-rostock.de">info@nv-rostock.de</a>.</p>
         </div>
-        <div>
-          <table>
-            <caption>Jährlicher Mitgliedsbeitrag</caption>
-            <tbody>
-              <tr><th scope="row">Einzelmitglied</th><td>30 €</td></tr>
-              <tr><th scope="row">In Ausbildung oder Studium</th><td>Frei</td></tr>
-              <tr><th scope="row">Korporatives Mitglied<small>Vereine, Organisationen und Unternehmen</small></th><td>75 €</td></tr>
-            </tbody>
-          </table>
-          <dl class="facts bank">
-            <div><dt>Konto</dt><dd>Nautischer Verein Rostock e.V.</dd></div>
-            <div><dt>IBAN</dt><dd>DE05 1305 0000 0460 0011 32</dd></div>
-            <div><dt>SWIFT</dt><dd>NOLADE21ROS, Ostseesparkasse Rostock</dd></div>
+        <ul class="fee-cards">
+          <li><h3>Einzelmitglied</h3><p class="fee"><b>30 €</b> im Jahr</p><p>Für alle, die sich für die Seefahrt interessieren.</p></li>
+          <li class="fee-free"><h3>In Ausbildung oder Studium</h3><p class="fee"><b>0 €</b> kostenfrei</p><p>Mit Ausbildungs- oder Studienbescheinigung.</p></li>
+          <li><h3>Korporatives Mitglied</h3><p class="fee"><b>75 €</b> im Jahr</p><p>Für Vereine, Organisationen und Unternehmen.</p></li>
+        </ul>
+        <div class="bank">
+          <h3>Bankverbindung</h3>
+          <dl>
+            <div><dt>Kontoinhaber</dt><dd>Nautischer Verein Rostock e.V.</dd></div>
+            <div><dt>IBAN</dt><dd><span id="iban">DE05 1305 0000 0460 0011 32</span> <button class="copy" type="button" data-copy="iban" hidden>Kopieren</button></dd></div>
+            <div><dt>BIC</dt><dd>NOLADE21ROS, Ostseesparkasse Rostock</dd></div>
           </dl>
+          <a class="button" href="/mitglied-werden/">Mitglied werden <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
     </section>
 
-    <section class="container spread" aria-labelledby="ablauf">
-      <h2 id="ablauf">Vom Antrag zur Aufnahme</h2>
-      <div>
-        <ol class="steps">
-          <li><h3>Antrag senden</h3><p>Die Aufnahme beantragen Sie schriftlich über unser <a href="/mitglied-werden/">Antragsformular</a>.</p></li>
-          <li><h3>Entscheidung des Vorstands</h3><p>Über die Aufnahme entscheidet der Vorstand.</p></li>
-          <li><h3>Bestätigung</h3><p>Wir melden uns bei Ihnen, um Ihre Aufnahme in den Verein zu bestätigen.</p></li>
+    <section class="journal" aria-labelledby="ablauf">
+      <div class="container lessons">
+        <h2 id="ablauf">Vom Antrag zur Aufnahme</h2>
+        <ol class="lesson-cards">
+          <li><span class="step">01</span><h3>Antrag senden</h3><p>Die Aufnahme beantragen Sie schriftlich über unser <a href="/mitglied-werden/">Antragsformular</a>.</p></li>
+          <li><span class="step">02</span><h3>Entscheidung des Vorstands</h3><p>Über die Aufnahme entscheidet der Vorstand.</p></li>
+          <li><span class="step">03</span><h3>Bestätigung</h3><p>Wir melden uns bei Ihnen, um Ihre Aufnahme in den Verein zu bestätigen.</p></li>
         </ol>
-        <details class="disclosure">
-          <summary>Wie kann ich austreten? <span aria-hidden="true"></span></summary>
-          <p>Schriftlich beim Vorstand, spätestens zwei Monate vor Jahresschluss. Der Beitrag für das laufende Jahr bleibt fällig (§ 5 der Satzung).</p>
-        </details>
-        <div class="references"><a href="/assets/satzung.pdf">Satzung (PDF, 78 KB)</a><a href="/kontakt/">Frage zur Mitgliedschaft stellen</a></div>
+        <div class="membership-more">
+          <details class="disclosure">
+            <summary>Wie kann ich austreten? <span aria-hidden="true"></span></summary>
+            <p>Schriftlich beim Vorstand, spätestens zwei Monate vor Jahresschluss. Der Beitrag für das laufende Jahr bleibt fällig (§ 5 der Satzung).</p>
+          </details>
+          <div class="chip-row"><a class="chip-link" href="/assets/satzung.pdf">Satzung (PDF, 78 KB)</a><a class="chip-link" href="/kontakt/">Frage zur Mitgliedschaft stellen <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </div>
       </div>
     </section>
 

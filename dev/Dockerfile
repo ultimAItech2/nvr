@@ -1,7 +1,7 @@
-# Local preview only. Mirrors shared hosting: Apache with PHP, SQLite and GD.
+# Local preview only. Mirrors shared hosting: Apache with PHP, SQLite and GD (plus pdo_pgsql for the Vercel test).
 FROM php:8.3-apache
-RUN apt-get update && apt-get install -y --no-install-recommends libwebp-dev libjpeg62-turbo-dev libpng-dev \
- && docker-php-ext-configure gd --with-webp --with-jpeg && docker-php-ext-install gd \
+RUN apt-get update && apt-get install -y --no-install-recommends libwebp-dev libjpeg62-turbo-dev libpng-dev libpq-dev \
+ && docker-php-ext-configure gd --with-webp --with-jpeg && docker-php-ext-install gd pdo_pgsql \
  && rm -rf /var/lib/apt/lists/* \
  && a2enmod rewrite headers \
  && sed -i 's#/var/www/html#/site/public#g' /etc/apache2/sites-available/000-default.conf \

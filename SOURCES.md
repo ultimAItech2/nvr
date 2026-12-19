@@ -3,6 +3,8 @@
 The original site is https://nv-rostock.de/. The content, destinations, fee schedule and current events state were checked on 16 December 2026. Updates are manual.
 
 - public/assets/kompass.png, public/assets/schriftzug.png, public/assets/vereinslogo.png are the icon, text and full PNG files supplied from customcolor, unmodified. On dark surfaces a CSS filter reverses them.
+- public/assets/instrument-serif.woff2 is Instrument Serif by Rodrigo Fuenzalida and Jordan Egstad, a Latin subset from Google Fonts, used only for the club name on the homepage. See public/assets/InstrumentSerif-OFL.txt.
+- public/assets/nils-holgersson-faehre.webp is the ferry cut out of public/assets/nils-holgersson.webp (same size, transparent around the ship) so it can stand in front of the club name.
 - public/assets/manrope.woff2 is the local ultimAItech Manrope Latin font. See public/assets/Manrope-OFL.txt.
 - public/assets/warnemuende.webp is the [club's crop](https://nv-rostock.de/wp-content/uploads/2024/04/TT%E2%80%93Line_Nils_Holgersson_Warnemuende-1-scaled.jpeg) of [TT–Line Nils Holgersson Warnemünde 03](https://commons.wikimedia.org/wiki/File:TT%E2%80%93Line_Nils_Holgersson_Warnem%C3%BCnde_03.JPG) by Hajotthu, converted to WebP. The new dusk view, public/assets/nils-holgersson.webp, is an illustrative reinterpretation based on this photo. Both under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - public/assets/hafen.webp from [the club’s harbour photo](https://nv-rostock.de/wp-content/uploads/2024/05/49833072521_5e6642b992_o-Kopie.jpg), converted to WebP. Confirm publication rights with the club.

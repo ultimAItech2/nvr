@@ -6,47 +6,60 @@
       </div>
     </header>
 
-    <section class="container spread" aria-labelledby="idee">
-      <h2 id="idee">Vor dem ersten Praktikum</h2>
+    <section class="container intro-split" aria-labelledby="idee">
+      <div>
+        <p class="kind">Vor dem ersten Praktikum</p>
+        <h2 id="idee">Gut vorbereitet an Bord</h2>
+      </div>
       <div>
         <p class="statement">Rostocker Seefahrtstudierende sollen erfolgreich in ihr erstes Bordpraktikum starten.</p>
         <p class="prose">Deshalb können sie bei uns schon in den ersten zwei Semestern die Grundlagen der Seemannschaft erlernen. Erfahrene Kapitäninnen, Kapitäne und Seeleute erklären Grundbegriffe rund ums Schiff, zeigen den Umgang mit Leinen und geben Tipps, wie man auch den ersten Sturm meistert.</p>
       </div>
+      <ul class="at-a-glance" aria-label="Auf einen Blick">
+        <li><small>Für wen</small><span>Seefahrtstudierende im ersten und zweiten Semester</span></li>
+        <li><small>Mit wem</small><span>Erfahrene Kapitäninnen, Kapitäne und Seeleute</span></li>
+        <li><small>Wo</small><span>An Bord des 40 Meter langen Feuerlöschboots FLB 40‑3</span></li>
+      </ul>
     </section>
 
     <section class="journal" aria-labelledby="inhalte">
       <div class="container lessons">
         <h2 id="inhalte">Was Studierende lernen</h2>
-        <div>
-          <section><h3>Voraussetzungen</h3><p>Wie finde ich einen Praktikumsplatz, was brauche ich für den Start und was ist überhaupt ein Training Record Book?</p></section>
-          <section><h3>Theorie</h3><p>Backbord, Steuerbord, Bug und Heck statt links, rechts, vorn und hinten.</p></section>
-          <section><h3>Praxis</h3><p>Knoten, Ausguck und Rudergehen gehören zum Handwerkszeug der Seeleute.</p></section>
-        </div>
+        <ol class="lesson-cards">
+          <li><span class="step">01</span><h3>Voraussetzungen</h3><p>Wie finde ich einen Praktikumsplatz, was brauche ich für den Start und was ist überhaupt ein Training Record Book?</p></li>
+          <li><span class="step">02</span><h3>Theorie</h3><p>Backbord, Steuerbord, Bug und Heck statt links, rechts, vorn und hinten.</p></li>
+          <li><span class="step">03</span><h3>Praxis</h3><p>Knoten, Ausguck und Rudergehen gehören zum Handwerkszeug der Seeleute.</p></li>
+        </ol>
       </div>
     </section>
 
     <section class="boat" aria-labelledby="boot">
       <img src="{{root}}assets/flb-40-3.webp" width="2000" height="880" loading="lazy" alt="Das rote Feuerlöschboot FLB 40‑3 spiegelt sich auf der Warnow">
-      <div class="container spread">
-        <h2 id="boot">Praxis lernt man an Bord</h2>
+      <div class="container intro-split">
+        <div>
+          <p class="kind">Partner</p>
+          <h2 id="boot">Praxis lernt man an Bord</h2>
+        </div>
         <div>
           <p class="prose">Der Verein Traditionsschiff FLB 40‑3 e.V. unterstützt uns mit seinem 40 Meter langen Feuerlöschboot. Es bietet ideale Voraussetzungen zum Lernen.</p>
-          <div class="references">
-            <a href="https://www.loeschboot-traditionsschiff.de/">Zum Partnerverein</a>
-            <a href="{{root}}2026/03/08/studierende-zu-gast-auf-dem-flb-40-3/">Bericht: Studierende zu Gast an Bord</a>
+          <div class="chip-row">
+            <a class="chip-link" href="https://www.loeschboot-traditionsschiff.de/">Zum Partnerverein <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+            <a class="chip-link" href="{{root}}2026/03/08/studierende-zu-gast-auf-dem-flb-40-3/">Bericht: Studierende zu Gast an Bord <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="container training" aria-labelledby="helfen">
-      <figure>
-        <img src="{{root}}assets/news/studierende-flb.webp" width="1600" height="1200" loading="lazy" alt="Studierende stehen im Kreis auf dem grünen Deck des Feuerlöschboots">
-        <figcaption>Studierende der Hochschule Wismar an Bord, März 2026</figcaption>
-      </figure>
-      <div>
-        <h2 id="helfen">Ausbildungsfahrten unterstützen</h2>
-        <p class="prose">Möchten Sie den Studierenden eine Fahrt mit dem Feuerlöschboot ermöglichen? Ob materiell, finanziell oder mit Ihrer Erfahrung aus der Seefahrt: Schreiben Sie uns.</p>
-        <a class="button" href="{{root}}kontakt/">Unterstützung anbieten <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <section class="container support" id="unterstuetzen" aria-labelledby="helfen">
+      <div class="support-panel">
+        <figure>
+          <img src="{{root}}assets/news/studierende-flb.webp" width="1600" height="1200" loading="lazy" alt="Studierende stehen im Kreis auf dem grünen Deck des Feuerlöschboots">
+          <figcaption>Studierende der Hochschule Wismar an Bord, März 2026</figcaption>
+        </figure>
+        <div>
+          <h2 id="helfen">Ausbildungsfahrten unterstützen</h2>
+          <p>Möchten Sie den Studierenden eine Fahrt mit dem Feuerlöschboot ermöglichen? Ob materiell, finanziell oder mit Ihrer Erfahrung aus der Seefahrt: Schreiben Sie uns.</p>
+          <a class="button" href="{{root}}kontakt/">Unterstützung anbieten <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
       </div>
     </section>

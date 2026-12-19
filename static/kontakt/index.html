@@ -11,10 +11,10 @@
   <meta property="og:title" content="Kontakt | Nautischer Verein Rostock">
   <meta property="og:description" content="So erreichen Sie den Nautischen Verein Rostock e.V.">
   <link rel="icon" href="/assets/kompass.png">
-  <link rel="stylesheet" href="/tokens.css?v=1797523729">
-  <link rel="stylesheet" href="/base.css?v=1797523729">
-  <link rel="stylesheet" href="/style.css?v=1797523729">
-  <script defer src="/site.js?v=1797523729"></script>
+  <link rel="stylesheet" href="/tokens.css?v=1797681025">
+  <link rel="stylesheet" href="/base.css?v=1797681025">
+  <link rel="stylesheet" href="/style.css?v=1797681025">
+  <script defer src="/site.js?v=1797681025"></script>
   <script>try{if(sessionStorage.getItem('intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-done')}catch(e){}</script>
 </head>
 <body id="anfang">
@@ -26,8 +26,13 @@
     <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></symbol>
+    <symbol id="instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4m8-4v4"/></symbol>
   </svg>
-  <div class="intro" aria-hidden="true">
+  <div class="opening" aria-hidden="true">
     <video class="intro-film" autoplay muted playsinline preload="auto" width="1024" height="876" poster="/assets/intro.webp">
       <source src="/assets/intro.webm" type="video/webm">
       <source src="/assets/intro.mp4" type="video/mp4">
@@ -65,22 +70,29 @@
     <header class="page-head plain">
       <div class="container">
         <h1>Kontakt</h1>
-        <p>Wir freuen uns über Ihre Nachricht.</p>
+        <p>Fragen zum Verein, zu Veranstaltungen oder zur Mitgliedschaft? Wir freuen uns über Ihre Nachricht.</p>
       </div>
     </header>
 
-    <div class="container spread">
-      <section aria-labelledby="direkt">
+    <div class="container contact-page">
+      <section class="contact-ways" aria-labelledby="direkt">
         <h2 id="direkt">Direkt erreichen</h2>
-        <dl class="facts">
-          <div><dt>E-Mail</dt><dd><a href="mailto:info@nv-rostock.de">info@nv-rostock.de</a></dd></div>
-          <div><dt>Telefon</dt><dd><a href="tel:+4938196984576">+49 381 9698 4576</a></dd></div>
-          <div><dt>Post</dt><dd>Nautischer Verein Rostock e.V.<br>c/o Dr.-Ing. Thomas Böcker<br>Hortensienhof 9<br>18107 Elmenhorst/Lichtenhagen</dd></div>
-          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/nautischer_verein_rostock/">nautischer_verein_rostock</a></dd></div>
-        </dl>
+        <ul class="ways">
+          <li><a href="mailto:info@nv-rostock.de"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span><small>E-Mail</small>info@nv-rostock.de</span></a></li>
+          <li><a href="tel:+4938196984576"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg><span><small>Telefon</small>+49 381 9698 4576</span></a></li>
+          <li><a href="https://www.instagram.com/nautischer_verein_rostock/"><svg class="icon" aria-hidden="true"><use href="#instagram"/></svg><span><small>Instagram</small>nautischer_verein_rostock</span></a></li>
+          <li><div><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><address><small>Post</small>Nautischer Verein Rostock e.V.<br>c/o Dr.-Ing. Thomas Böcker<br>Hortensienhof 9<br>18107 Elmenhorst/Lichtenhagen</address></div></li>
+        </ul>
+        <h3 class="shortcuts-title">Häufige Anliegen</h3>
+        <ul class="shortcuts">
+          <li><a href="/mitglied-werden/">Mitglied werden <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+          <li><a href="/veranstaltungen/">Termine und Vorträge <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+          <li><a href="/seemannschaft-lernen/#unterstuetzen">Ausbildungsfahrten unterstützen <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        </ul>
       </section>
-      <section aria-labelledby="nachricht">
+      <section class="contact-form" aria-labelledby="nachricht">
         <h2 id="nachricht">Nachricht schreiben</h2>
+        <p class="form-intro">Ihre Nachricht kommt direkt beim Verein an. Pflichtfelder sind Ihre E‑Mail-Adresse und die Nachricht.</p>
         <form class="form" method="post">
           <div class="trap" aria-hidden="true"><label>Dieses Feld bitte leer lassen<input name="website" tabindex="-1" autocomplete="off"></label></div>          <div class="pair">
             <label>Vorname <small>optional</small><input name="first_name" autocomplete="given-name" value=""></label>

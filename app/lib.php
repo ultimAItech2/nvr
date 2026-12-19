@@ -14,7 +14,8 @@ const MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'A
 
 function data_dir(): string
 {
-    $dir = getenv('NVR_DATA') ?: APP . '/../data';
+    // On Vercel only /tmp is writable; nothing kept there has to last (database, key and setup code come from the environment).
+    $dir = getenv('NVR_DATA') ?: (on_vercel() ? '/tmp/nvr' : APP . '/../data');
     if (!is_dir($dir)) {
         mkdir($dir, 0700, true);
         file_put_contents("$dir/.htaccess", "Require all denied\n");
@@ -32,16 +33,39 @@ function config(string $key): string
         if (!is_file($file) && preg_match('/^(127\.0\.0\.1|localhost)(:\d+)?$/', $_SERVER['HTTP_HOST'] ?? '')) {
             $config['url'] = 'http://' . $_SERVER['HTTP_HOST'];
         }
-        if (getenv('NVR_MAIL')) {
-            $config['mail'] = getenv('NVR_MAIL');
+        // Hosts without a config file (Vercel) set these as environment variables.
+        foreach (['url' => 'NVR_URL', 'notify' => 'NVR_NOTIFY', 'from' => 'NVR_FROM', 'from_name' => 'NVR_FROM_NAME', 'mail' => 'NVR_MAIL'] as $name => $variable) {
+            if (getenv($variable)) {
+                $config[$name] = getenv($variable);
+            }
         }
+        $config['url'] = rtrim($config['url'], '/');
     }
     return $config[$key];
 }
 
+/** True on Vercel, where a proxy in front of PHP sets the client address and protocol. */
+function on_vercel(): bool
+{
+    return getenv('VERCEL') === '1';
+}
+
 function is_https(): bool
 {
-    return ($_SERVER['HTTPS'] ?? '') === 'on' || ($_SERVER['SERVER_PORT'] ?? '') === '443';
+    return ($_SERVER['HTTPS'] ?? '') === 'on' || ($_SERVER['SERVER_PORT'] ?? '') === '443'
+        || (on_vercel() && ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+}
+
+/** Postgres when a database address is set (Vercel with Neon), SQLite in data/ otherwise. */
+function database_url(): string
+{
+    $url = getenv('NVR_DATABASE_URL') ?: getenv('DATABASE_URL') ?: '';
+    return preg_match('~^postgres(ql)?://~', $url) ? $url : '';
+}
+
+function is_pg(): bool
+{
+    return database_url() !== '';
 }
 
 function db(): PDO
@@ -49,6 +73,9 @@ function db(): PDO
     static $pdo;
     if ($pdo) {
         return $pdo;
+    }
+    if (is_pg()) {
+        return $pdo = pg_connect_pdo();
     }
     $file = data_dir() . '/nvr.sqlite';
     $pdo = new PDO('sqlite:' . $file, null, null, [
@@ -65,6 +92,33 @@ function db(): PDO
         }
         $pdo->exec('COMMIT');
         @chmod($file, 0600);
+    }
+    return $pdo;
+}
+
+function pg_connect_pdo(): PDO
+{
+    $url = parse_url(database_url());
+    parse_str($url['query'] ?? '', $options);
+    $dsn = 'pgsql:host=' . $url['host'] . ';port=' . ($url['port'] ?? 5432) . ';dbname=' . ltrim($url['path'] ?? '/postgres', '/')
+        . ';sslmode=' . ($options['sslmode'] ?? 'prefer')
+        // Neon finds the database by the host name (SNI); the libpq in vercel-php is too old for that, so name it outright.
+        . (preg_match('~^(ep-[a-z0-9-]+?)(-pooler)?\.~', $url['host'], $neon) ? ";options='endpoint=$neon[1]'" : '');
+    // Emulated prepares: a pooled connection (PgBouncer) cannot keep server-side prepared statements.
+    $pdo = new PDO($dsn, rawurldecode($url['user'] ?? ''), rawurldecode($url['pass'] ?? ''), [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, PDO::ATTR_EMULATE_PREPARES => true,
+    ]);
+    $pdo->exec("SET TIME ZONE 'Europe/Berlin'");
+    if (!$pdo->query("SELECT to_regclass('public.users')")->fetchColumn()) {
+        $pdo->beginTransaction();
+        // Two first requests at once: the second waits here and then finds the tables.
+        $pdo->exec('SELECT pg_advisory_xact_lock(4711)');
+        if (!$pdo->query("SELECT to_regclass('public.users')")->fetchColumn()) {
+            $pdo->exec(file_get_contents(APP . '/schema_pg.sql'));
+            require_once APP . '/seed.php';
+            seed($pdo);
+        }
+        $pdo->commit();
     }
     return $pdo;
 }
@@ -94,7 +148,15 @@ function value(string $sql, array $args = []): mixed
 /** Column names come from the code, never from a request. */
 function insert(string $table, array $data): int
 {
-    query("INSERT INTO $table (" . implode(', ', array_keys($data)) . ') VALUES (' . implode(', ', array_fill(0, count($data), '?')) . ')', array_values($data));
+    $sql = "INSERT INTO $table (" . implode(', ', array_keys($data)) . ') VALUES (' . implode(', ', array_fill(0, count($data), '?')) . ')';
+    if ($table === 'throttle') { // the one table without an id
+        query($sql, array_values($data));
+        return 0;
+    }
+    if (is_pg()) {
+        return (int) query("$sql RETURNING id", array_values($data))->fetchColumn();
+    }
+    query($sql, array_values($data));
     return (int) db()->lastInsertId();
 }
 
@@ -226,17 +288,27 @@ function throttle_hit(string $bucket): void
 /** Addresses are stored hashed with a local key and for one day at most. */
 function bucket(string $name): string
 {
+    return hash_hmac('sha256', mb_strtolower($name), secret_key());
+}
+
+/** NVR_KEY where files do not last (Vercel), otherwise a key file made on first use. */
+function secret_key(): string
+{
+    if (getenv('NVR_KEY')) {
+        return getenv('NVR_KEY');
+    }
     $file = data_dir() . '/key';
     if (!is_file($file)) {
         file_put_contents($file, token(), LOCK_EX);
         chmod($file, 0600);
     }
-    return hash_hmac('sha256', mb_strtolower($name), file_get_contents($file));
+    return file_get_contents($file);
 }
 
 function client_ip(): string
 {
-    return $_SERVER['REMOTE_ADDR'] ?? '';
+    // Behind Vercel's proxy REMOTE_ADDR is always 127.0.0.1; the proxy passes the visitor's address on.
+    return on_vercel() ? ($_SERVER['HTTP_X_REAL_IP'] ?? '') : ($_SERVER['REMOTE_ADDR'] ?? '');
 }
 
 /* ---------- pictures ---------- */
@@ -245,8 +317,10 @@ function client_ip(): string
  *  With $ratio (width / height) the middle of the picture is cut to that shape. */
 function store_image(array $upload, string $folder, int $max, float $ratio = 0): array
 {
-    if (($upload['error'] ?? 4) === UPLOAD_ERR_INI_SIZE || ($upload['size'] ?? 0) > 15_000_000) {
-        throw new InvalidArgumentException('Das Bild ist zu groß. Bitte wählen Sie eine Datei unter 15 MB.');
+    // Vercel accepts at most 4.5 MB per request, all pictures of one form together.
+    $limit = blob_token() ? 4 : 15;
+    if (in_array($upload['error'] ?? 4, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true) || ($upload['size'] ?? 0) > $limit * 1_000_000) {
+        throw new InvalidArgumentException("Das Bild ist zu groß. Bitte wählen Sie eine Datei unter $limit MB.");
     }
     if (($upload['error'] ?? 4) !== UPLOAD_ERR_OK || !is_uploaded_file($upload['tmp_name'])) {
         throw new InvalidArgumentException('Das Bild konnte nicht hochgeladen werden. Bitte versuchen Sie es noch einmal.');
@@ -278,6 +352,11 @@ function store_image(array $upload, string $folder, int $max, float $ratio = 0):
     $target = imagecreatetruecolor($width, $height);
     imagefill($target, 0, 0, imagecolorallocate($target, 255, 255, 255));
     imagecopyresampled($target, $source, 0, 0, $x, $y, $width, $height, $w, $h);
+    if (blob_token()) {
+        ob_start();
+        imagewebp($target, null, 84);
+        return [blob_put("$folder/" . bin2hex(random_bytes(10)) . '.webp', (string) ob_get_clean(), 'image/webp'), $width, $height];
+    }
     if (!is_dir(PUB . "/uploads/$folder")) {
         mkdir(PUB . "/uploads/$folder", 0755, true);
     }
@@ -293,5 +372,55 @@ function delete_image(string $path): void
 {
     if (preg_match('~^uploads/(portraits|news)/[a-f0-9]{20}\.webp$~', $path)) {
         @unlink(PUB . "/$path");
+    } elseif (blob_token() && preg_match('~^https://[a-z0-9]+\.public\.blob\.vercel-storage\.com/(portraits|news)/[a-f0-9]{20}\.webp$~', $path)) {
+        try {
+            blob_request('POST', '/delete', json_encode(['urls' => [$path]]), ['content-type: application/json']);
+        } catch (RuntimeException $error) {
+            error_log('Blob delete failed: ' . $error->getMessage()); // an orphaned picture does no harm
+        }
     }
+}
+
+/** Address for an <img>: uploads on Vercel Blob are full URLs, everything else lies below the web root. */
+function media(string $path): string
+{
+    return str_starts_with($path, 'https://') ? $path : '/' . $path;
+}
+
+/* ---------- Vercel Blob (pictures on Vercel, where the disk is not kept) ---------- */
+
+function blob_token(): string
+{
+    return (string) getenv('BLOB_READ_WRITE_TOKEN');
+}
+
+/** Stores a public file under a fixed name and returns its URL. */
+function blob_put(string $pathname, string $body, string $type): string
+{
+    try {
+        $answer = blob_request('PUT', '/?' . http_build_query(['pathname' => $pathname]), $body,
+            ['x-vercel-blob-access: public', "x-content-type: $type", 'x-add-random-suffix: 0', 'x-cache-control-max-age: 31536000']);
+    } catch (RuntimeException) {
+        $answer = [];
+    }
+    if (!preg_match('~^https://[a-z0-9]+\.public\.blob\.vercel-storage\.com/~', $answer['url'] ?? '')) {
+        throw new InvalidArgumentException('Das Bild konnte nicht gespeichert werden. Bitte versuchen Sie es noch einmal.');
+    }
+    return $answer['url'];
+}
+
+function blob_request(string $method, string $path, string $body, array $headers): array
+{
+    $curl = curl_init('https://vercel.com/api/blob' . $path);
+    curl_setopt_array($curl, [
+        CURLOPT_CUSTOMREQUEST => $method, CURLOPT_POSTFIELDS => $body, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 30,
+        CURLOPT_HTTPHEADER => [...$headers, 'authorization: Bearer ' . blob_token(), 'x-api-version: 13'],
+    ]);
+    $answer = curl_exec($curl);
+    $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+    if ($answer === false || $status >= 300) {
+        error_log("Blob $method $path: HTTP $status " . mb_substr((string) $answer, 0, 300));
+        throw new RuntimeException('Der Bildspeicher hat nicht geantwortet');
+    }
+    return json_decode((string) $answer, true) ?: [];
 }

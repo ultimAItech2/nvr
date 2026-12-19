@@ -6,45 +6,53 @@
       </div>
     </header>
 
-    <section class="container spread" aria-labelledby="wer">
-      <h2 id="wer">Wer wir sind</h2>
+    <section class="container intro-split" aria-labelledby="wer">
+      <div>
+        <p class="kind">Seit 1990 in Rostock</p>
+        <h2 id="wer">Wer wir sind</h2>
+      </div>
       <div>
         <p class="statement">Im Verein treffen sich Akteure der maritimen Wirtschaft, Nautiker, Schiffsbetriebstechniker und alle, die sich für die Schifffahrt interessieren.</p>
         <p class="prose">Zu unseren regelmäßigen Veranstaltungen gehört in der Regel ein fundierter Impulsvortrag. Danach sprechen wir offen und konstruktiv über aktuelle maritime Themen und loten aus, was wir selbst mitgestalten können.</p>
-        <div class="references"><a href="{{root}}veranstaltungen/">Lernen Sie uns bei einer Veranstaltung kennen</a></div>
+        <div class="chip-row">
+          <a class="chip-link" href="{{root}}veranstaltungen/">Zu den Veranstaltungen <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="chip-link" href="{{root}}vorstand/">Vorstand und Beirat <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
       </div>
     </section>
 
     <section class="journal" aria-labelledby="wofuer">
-      <div class="container spread">
-        <div>
+      <div class="container lessons">
+        <div class="aims-head">
           <h2 id="wofuer">Wofür wir uns einsetzen</h2>
           <p class="prose">Im Ständigen Fachausschuss des <a href="https://dnvev.de/">Deutschen Nautischen Vereins</a> bringen wir den maritimen Sachverstand der Region ein. Von dort gelangt er in die politischen Entscheidungsgremien.</p>
         </div>
-        <ul class="aims">
-          <li>Schiffssicherheit und Sicherheit auf See</li>
-          <li>Ausbildung der Seeleute</li>
-          <li>Fortbestand des Schifffahrtsstandortes Rostock</li>
-        </ul>
+        <ol class="lesson-cards aim-cards">
+          <li><span class="step">01</span><h3>Schiffssicherheit und Sicherheit auf See</h3></li>
+          <li><span class="step">02</span><h3>Ausbildung der Seeleute</h3></li>
+          <li><span class="step">03</span><h3>Fortbestand des Schifffahrtsstandortes Rostock</h3></li>
+        </ol>
       </div>
     </section>
 
-    <section class="container training" aria-labelledby="fakten">
-      <figure>
-        <img src="{{root}}assets/news/vereinsabend-schiffsrecycling.webp" width="1800" height="1346" loading="lazy" alt="Zuhörende an Holztischen im Studentenclub Sumpf, unter der Decke hängen Flaggen">
-        <figcaption>Vereinsabend im Studentenclub Sumpf, April 2025</figcaption>
-      </figure>
-      <div>
-        <h2 id="fakten">Auf einen Blick</h2>
-        <dl class="facts">
-          <div><dt>Neugründung</dt><dd>18. Oktober 1990</dd></div>
-          <div><dt>Sitz</dt><dd>Rostock</dd></div>
-          <div><dt>Zweck</dt><dd>Gemeinnützig, Förderung der Schifffahrt und des Seewesens</dd></div>
-          <div><dt>Register</dt><dd>VR486, Amtsgericht Rostock</dd></div>
-        </dl>
-        <div class="references">
-          <a href="{{root}}vorstand/">Vorstand und Beirat</a>
-          <a href="{{root}}assets/satzung.pdf">Satzung (PDF, 78 KB)</a>
+    <section class="container support" aria-labelledby="fakten">
+      <div class="support-panel club-panel">
+        <figure>
+          <img src="{{root}}assets/news/vereinsabend-schiffsrecycling.webp" width="1800" height="1346" loading="lazy" alt="Zuhörende an Holztischen im Studentenclub Sumpf, unter der Decke hängen Flaggen">
+          <figcaption>Vereinsabend im Studentenclub Sumpf, April 2025</figcaption>
+        </figure>
+        <div>
+          <h2 id="fakten">Auf einen Blick</h2>
+          <dl class="club-facts">
+            <div><dt>Neugründung</dt><dd>18. Oktober 1990</dd></div>
+            <div><dt>Sitz</dt><dd>Rostock</dd></div>
+            <div><dt>Register</dt><dd>VR486, Amtsgericht Rostock</dd></div>
+            <div class="wide"><dt>Zweck</dt><dd>Gemeinnützig, Förderung der Schifffahrt und des Seewesens</dd></div>
+          </dl>
+          <div class="panel-actions">
+            <a class="button" href="{{root}}mitglied-werden/">Mitglied werden <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="panel-link" href="{{root}}assets/satzung.pdf">Satzung lesen (PDF, 78 KB)</a>
+          </div>
         </div>
       </div>
     </section>
